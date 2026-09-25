@@ -1,0 +1,287 @@
+{% load static %}
+<div class="sidebar-wrapper" data-layout="stroke-svg">
+    <div class="logo-wrapper">
+        <a href="">
+            <img class="img-fluid" src="{% static 'dashboard/images/logo.png' %}" style="height: 56px;" alt="Logo">
+        </a>
+        <div class="back-btn"><i class="fa fa-angle-left"></i></div>
+        <div class="toggle-sidebar">
+            <i class="status_toggle middle sidebar-toggle" data-feather="grid"></i>
+        </div>
+    </div>
+    <div class="logo-icon-wrapper">
+        <a href="">
+            <img class="img-fluid" src="{% static 'dashboard/images/logo-icon.png' %}" style="height:40px;"
+                 alt="Logo Icon">
+        </a>
+    </div>
+
+    <nav class="sidebar-main">
+        <div id="sidebar-menu">
+            <ul class="sidebar-links" id="simple-bar">
+
+                <!-- Dashboard -->
+                <li class="sidebar-main-title">
+                    <div>
+                        <h6>Dashboard</h6>
+                    </div>
+                </li>
+                {% if request.user.is_superuser or request.user.role == 'commissioner' %}
+                <li class="sidebar-list">
+                    <a class="sidebar-link sidebar-title link-nav" href="{% url 'analytics:commissioner_essi_dashboard' %}">
+                        <i data-feather="home"></i><span>Dashboard</span>
+                    </a>
+                </li>
+                {% elif request.user.role == 'vice_commissioner' %}
+                <li class="sidebar-list">
+                    <a class="sidebar-link sidebar-title link-nav" href="{% url 'analytics:vice_commissioner_essi_dashboard' %}">
+                        <i data-feather="home"></i><span>Dashboard</span>
+                    </a>
+                </li>
+                {% elif request.user.role == 'directorcontribution' %}
+                <li class="sidebar-list">
+                    <a class="sidebar-link sidebar-title link-nav" href="{% url 'analytics:director_contribution_essi_dashboard' %}">
+                        <i data-feather="home"></i><span>Dashboard</span>
+                    </a>
+                </li>
+                {% elif request.user.role == 'deputy_directorcontribution' %}
+                 <li class="sidebar-list">
+                    <a class="sidebar-link sidebar-title link-nav" href="{% url 'analytics:deputy_director_contribution_essi_dashboard' %}">
+                        <i data-feather="home"></i><span>Dashboard</span>
+                    </a>
+                </li>
+                {% elif request.user.role == 'deputy_directorareas' %}
+                 <li class="sidebar-list">
+                    <a class="sidebar-link sidebar-title link-nav" href="{% url 'analytics:deputy_director_areas_essi_dashboard' %}">
+                        <i data-feather="home"></i><span>Dashboard</span>
+                    </a>
+                </li>
+                {% elif request.user.role == 'assistant_director' %}
+                 <li class="sidebar-list">
+                    <a class="sidebar-link sidebar-title link-nav" href="{% url 'analytics:assistant_director_essi_dashboard' %}">
+                        <i data-feather="home"></i><span>Dashboard</span>
+                    </a>
+                </li>
+                {% elif request.user.role == 'co_registrar' %}
+                 <li class="sidebar-list">
+                    <a class="sidebar-link sidebar-title link-nav" href="{% url 'analytics:co_registrar_essi_dashboard' %}">
+                        <i data-feather="home"></i><span>Dashboard</span>
+                    </a>
+                </li>
+                {% elif request.user.role == 'co_contributor' %}
+                 <li class="sidebar-list">
+                    <a class="sidebar-link sidebar-title link-nav" href="{% url 'analytics:co_contributor_essi_dashboard' %}">
+                        <i data-feather="home"></i><span>Dashboard</span>
+                    </a>
+                </li>
+                {% elif request.user.role == 'owner' %}
+                 <li class="sidebar-list">
+                    <a class="sidebar-link sidebar-title link-nav" href="{% url 'analytics:owner_essi_dashboard' %}">
+                        <i data-feather="home"></i><span>Dashboard</span>
+                    </a>
+                </li>
+                {% elif request.user.role == 'branch_owner' %}
+                 <li class="sidebar-list">
+                    <a class="sidebar-link sidebar-title link-nav" href="{% url 'analytics:branchowner_essi_dashboard' %}">
+                        <i data-feather="home"></i><span>Dashboard</span>
+                    </a>
+                </li>
+                {% endif %}
+
+                <!-- Users & Core -->
+                {% if request.user.is_superuser or perms.users.view_user %}
+                <li class="sidebar-list">
+                    <a class="sidebar-link sidebar-title link-nav" href="{% url 'users:user_list' %}">
+                        <i data-feather="user"></i><span>Users</span>
+                    </a>
+                </li>
+                {% endif %}
+
+                <li class="sidebar-main-title">
+                    <div>
+                        <h6>Factory Management</h6>
+                    </div>
+                </li>
+
+                 {% if request.user.is_superuser or perms.factories.view_contractor %}
+                <li class="sidebar-list">
+                    <a class="sidebar-link sidebar-title link-nav" href="{% url 'factories:contractor_list' %}">
+                        <i data-feather="user-check"></i><span>Contractor</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% if request.user.is_superuser or perms.factories.view_factory %}
+                <li class="sidebar-list">
+                    <a class="sidebar-link sidebar-title link-nav" href="{% url 'factories:factory_list' %}">
+                        <i data-feather="package"></i><span>Factory</span>
+                    </a>
+                </li>
+                {% endif %}
+                 {% if not request.user.is_superuser or perms.factories.view_factory %}
+                <li class="sidebar-list">
+                    <a class="sidebar-link sidebar-title link-nav" href="{% url 'factories:factoryinspection_list' %}">
+                        <i data-feather="package"></i><span>Factory Inspections</span>
+                    </a>
+                </li>
+                {% endif %}
+                 {% if not request.user.is_superuser or perms.factories.view_factorydocument %}
+                <li class="sidebar-list">
+                    <a class="sidebar-link sidebar-title link-nav"
+                       href="{% url 'factories:document_list' %}">
+                        <i data-feather="package"></i><span>Factory Documents</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% if not request.user.is_superuser or perms.factories.view_factorycontribution %}
+                <li class="sidebar-list">
+                    <a class="sidebar-link sidebar-title link-nav"
+                       href="{% url 'factories:contribution_list' %}">
+                        <i data-feather="package"></i><span>Factory Contribution</span>
+                    </a>
+                </li>
+                {% endif %}
+
+
+
+                {% if request.user.is_superuser or perms.workers.view_worker or perms.workers.view_dependent %}
+                <li class="sidebar-main-title">
+                    <div><h6>Workers Management</h6></div>
+                </li>
+                {% if request.user.is_superuser or perms.workers.view_worker %}
+                <li class="sidebar-list">
+                    <a class="sidebar-link sidebar-title link-nav" href="{% url 'workers:worker_list' %}">
+                        <i data-feather="users"></i><span>Worker</span>
+                    </a>
+                </li>
+                {% endif %}
+
+                {% if request.user.is_superuser or perms.workers.view_dependent %}
+                <li class="sidebar-list">
+                    <a class="sidebar-link sidebar-title link-nav" href="{% url 'workers:dependent_list' %}">
+                        <i data-feather="users"></i><span>Dependent</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% endif %}
+
+                {% if request.user.is_superuser or perms.workers.view_worker or perms.benefits.view_benefittype or perms.benefits.view_cashbenefits or perms.benefits.view_medicalbenefits  or perms.benefits.view_medicalreimbursement %}
+
+                <!-- Benefits Management -->
+                <li class="sidebar-main-title">
+                    <div><h6>Benefits Management</h6></div>
+                </li>
+                {% if request.user.is_superuser or perms.workers.view_worker %}
+
+                <li class="sidebar-list">
+                    <a class="sidebar-link sidebar-title link-nav" href="{% url 'benefits:medicalunit_list' %}">
+                        <i data-feather="home"></i><span>Medical Unit</span>
+                    </a>
+                </li>
+                {% endif %}
+
+                {% if request.user.is_superuser or perms.benefits.view_benefittype %}
+
+                <li class="sidebar-list">
+                    <a class="sidebar-link sidebar-title link-nav" href="{% url 'benefits:benefittype_list' %}">
+                        <i data-feather="gift"></i><span>Benefit Type</span>
+                    </a>
+                </li>
+                {% endif %}
+
+                {% if request.user.is_superuser or perms.benefits.view_cashbenefits %}
+
+                <li class="sidebar-list">
+                    <a class="sidebar-link sidebar-title link-nav" href="{% url 'benefits:cashbenefits_list' %}">
+                        <i data-feather="dollar-sign"></i><span>Cash Benefits</span>
+                    </a>
+                </li>
+                {% endif %}
+
+                {% if request.user.is_superuser or perms.benefits.view_medicalbenefits %}
+
+                <li class="sidebar-list">
+                    <a class="sidebar-link sidebar-title link-nav" href="{% url 'benefits:medicalbenefits_list' %}">
+                        <i data-feather="heart"></i><span>Medical Benefits</span>
+                    </a>
+                </li>
+                {% endif %}
+
+                {% if request.user.is_superuser or perms.benefits.view_medicalreimbursement %}
+
+                <li class="sidebar-list">
+                    <a class="sidebar-link sidebar-title link-nav"
+                       href="{% url 'benefits:medicalreimbursement_list' %}">
+                        <i data-feather="file-text"></i><span>Reimbursement</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% endif %}
+
+
+
+                {% if request.user.is_superuser or perms.appeals.view_appeal %}
+                <!-- Appeal Management -->
+                <li class="sidebar-main-title">
+                    <div><h6>Appeal Management</h6></div>
+                </li>
+                <li class="sidebar-list">
+                    <a class="sidebar-link sidebar-title link-nav" href="{% url 'appeals:appeal_list' %}">
+                        <i data-feather="clipboard"></i><span>Appeals</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% if request.user.is_superuser or  perms.management.view_zone or perms.management.view_subzone or perms.management.view_district or perms.management.view_designation or perms.management.view_economicactivity  %}
+                    <!-- Factory Management -->
+                    <li class="sidebar-main-title">
+                        <div>
+                            <h6>Management</h6>
+                        </div>
+                    </li>
+
+                    {% if request.user.is_superuser or perms.management.view_zone %}
+                    <li class="sidebar-list">
+                        <a class="sidebar-link sidebar-title link-nav" href="{% url 'management:zone_list' %}">
+                            <i data-feather="grid"></i><span>Zone</span>
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    {% if request.user.is_superuser or perms.management.view_subzone %}
+                    <li class="sidebar-list">
+                        <a class="sidebar-link sidebar-title link-nav" href="{% url 'management:subzone_list' %}">
+                            <i data-feather="layers"></i><span>Sub Zone</span>
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    {% if request.user.is_superuser or perms.management.view_district %}
+                    <li class="sidebar-list">
+                        <a class="sidebar-link sidebar-title link-nav" href="{% url 'management:district_list' %}">
+                            <i data-feather="map"></i><span>District</span>
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    {% if request.user.is_superuser or perms.management.view_designation %}
+                    <li class="sidebar-list">
+                        <a class="sidebar-link sidebar-title link-nav" href="{% url 'management:designation_list' %}">
+                            <i data-feather="user-check"></i><span>Designation</span>
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    {% if request.user.is_superuser or perms.management.view_economicactivity %}
+                    <li class="sidebar-list">
+                        <a class="sidebar-link sidebar-title link-nav" href="{% url 'management:economicactivity_list' %}">
+                            <i data-feather="activity"></i><span>Economic Activity</span>
+                        </a>
+                    </li>
+                    {% endif %}
+
+                {% endif %}
+
+
+            </ul>
+        </div>
+    </nav>
+</div>

@@ -1,0 +1,37 @@
+{% extends 'account/base.html' %}
+{% load i18n %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block subtitle %}Login Now{% endblock %}
+
+{% block only-body %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12 p-0">
+            <div class="login-card login-dark">
+                <div>
+                    <div><a class="logo text-start" href="index.html"><img class="img-fluid for-dark"
+                                                                           src="{% static 'dashboard/images/logo-green.png' %}"
+                                                                           alt="looginpage"><img
+                            class="img-fluid for-light" src="{% static 'dashboard/images/logo-green.png' %}"
+                            alt="looginpage"></a></div>
+                    <div class="login-main">
+                        <div class="theme-form">
+                            <h4>Sign in to account</h4>
+                            <p>Enter your email & password to login</p>
+                            <form class="login row" id="login_form" method="POST" action="{% url 'account_login' %}">
+                                {% csrf_token %}
+                                {{ form|crispy }}
+                                <a class="mb-4 float-end" href="{% url 'account_reset_password' %}">Forgot password?</a>
+                                <div class="col-12 mt-2">
+                                    <button class="btn btn-primary w-100" type="submit">Sign In</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock only-body %}
