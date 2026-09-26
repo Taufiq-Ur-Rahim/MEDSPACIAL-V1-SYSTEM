@@ -93,6 +93,8 @@ INSTALLED_APPS = [
 
     # WEB APPS
     'src.apps.whisper.apps.WhisperConfig',
+    'src.apps.stripe.apps.StripeConfig',
+    'src.apps.chatbot.apps.ChatbotConfig',
 
     # mailchimp
     'mailchimp_transactional',

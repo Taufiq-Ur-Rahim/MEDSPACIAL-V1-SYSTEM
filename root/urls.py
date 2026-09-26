@@ -15,7 +15,7 @@ handler500 = handler500
 
 """ INTERNAL REQUIRED APPS ----------------------------------------------------------------------------------------- """
 urlpatterns += [
-    path('', include('src.api.urls')),
+    path('', include('src.external_api.urls')),
     path('', include('src.apps.whisper.urls')),
     path("chaining/", include("smart_selects.urls")),
 
@@ -24,9 +24,9 @@ urlpatterns += [
 """ EXTERNAL REQUIRED APPS ----------------------------------------------------------------------------------------- """
 urlpatterns += [
     path('admin/', admin.site.urls),
-    # path('accounts/', include('allauth.urls')),
-    # path('', include('src.services.accounts.urls'), name="accounts"),
-    # path('', include('src.services.analytics.urls'), name="analytics"),
+    path('accounts/', include('allauth.urls')),
+    path('', include('src.services.accounts.urls'), name="accounts"),
+    path('', include('src.services.analytics.urls'), name="analytics"),
     # path('', include('src.services.management.urls'), name="management"),
     # path('', include('src.services.appeals.urls'), name="appeals"),
     # path('', include('src.services.users.urls'), name="users"),
