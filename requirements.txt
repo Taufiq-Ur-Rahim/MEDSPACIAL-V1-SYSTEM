@@ -18,6 +18,8 @@ django-crispy-forms
 djangorestframework
 dj-rest-auth
 requests
+django-cities-light
+django-tinymce
 
 crispy-bootstrap5
 django-browser-reload
