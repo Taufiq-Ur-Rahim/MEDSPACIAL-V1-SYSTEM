@@ -86,6 +86,7 @@ INSTALLED_APPS = [
     'src.services.doctors.apps.DoctorsConfig',
     'src.services.students.apps.StudentsConfig',
     'src.services.teachers.apps.TeachersConfig',
+    'src.services.messages.apps.MessagesConfig',
     'src.services.organizations.apps.OrganizationsConfig',
     'src.services.finance.apps.FinanceConfig',
     'src.services.ai_assistants.apps.AI_AssistantsConfig',
@@ -95,6 +96,7 @@ INSTALLED_APPS = [
     'src.apps.whisper.apps.WhisperConfig',
     'src.apps.stripe.apps.StripeConfig',
     'src.apps.chatbot.apps.ChatbotConfig',
+    'src.apps.website.apps.WebsiteConfig',
 
     # mailchimp
     'mailchimp_transactional',

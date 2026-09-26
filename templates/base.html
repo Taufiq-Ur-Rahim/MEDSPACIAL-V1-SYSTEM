@@ -64,11 +64,7 @@
 <div class="page-wrapper compact-wrapper" id="pageWrapper">
     {% include 'include/header.html' %}
     <div class="page-body-wrapper">
-        {% if request.user.role == "owner" or request.user.role == "branch_owner" %}
-            {% include 'include/sidebar_factory.html' %}
-        {% else %}
             {% include 'include/sidebar.html' %}
-        {% endif %}
         <div class="page-body">
 <!--            <div class="container-fluid">-->
 <!--                <div class="page-title">-->

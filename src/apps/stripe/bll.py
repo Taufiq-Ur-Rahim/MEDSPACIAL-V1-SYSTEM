@@ -109,7 +109,7 @@ def update_product_list():
         for product in obj:
             product_id = product.get('id')
             product_name = product.get('name')
-            product_image = product.get('images')[0] if product.get('images') else None
+            product_image = product.get('img')[0] if product.get('img') else None
             product_description = product.get('description')
             product_default_price = product.get('default_price')
             product_metadata = product.get('metadata')

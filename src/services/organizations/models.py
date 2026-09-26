@@ -54,7 +54,7 @@ class Department(models.Model):
 # DONE : VERIFIED
 class Organization(models.Model):
     thumbnail_image = ResizedImageField(
-        upload_to='organizations/images/logo', null=True, blank=True, size=[250, 250], quality=75, force_format='PNG',
+        upload_to='organizations/img/logo', null=True, blank=True, size=[250, 250], quality=75, force_format='PNG',
         help_text='size of logo must be 250*250 and format must be png image file', crop=['middle', 'center']
     )
     name = models.CharField(max_length=255, verbose_name="Name", null=True, blank=False)
