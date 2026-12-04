@@ -2,20 +2,13 @@
 from django.views.generic import DetailView, ListView
 
 from .filters import AuditEventFilter
-from .mixins import (
-    GenericListViewMixin,
-    GenericDetailViewMixin,
-    GenericCreateViewMixin,
-    GenericUpdateViewMixin,
-    GenericDeleteViewMixin,
-    AuditOrganizationAccessMixin
-)
+from .mixins import AuditOrganizationAccessMixin
 from .models import AuditEvent
 
 
 class AuditEventListView(
     AuditOrganizationAccessMixin,
-    GenericListViewMixin,
+    ListView,
 ):
     model = AuditEvent
     template_name = "audit/audit_list.html"
@@ -51,7 +44,7 @@ class AuditEventListView(
 
 class AuditEventDetailView(
     AuditOrganizationAccessMixin,
-    GenericDetailViewMixin,
+    DetailView,
 ):
     model = AuditEvent
     template_name = "audit/audit_detail.html"

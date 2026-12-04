@@ -8,29 +8,6 @@ from src.services.organizations.models import (
     OrganizationMember,
 )
 
-from src.core.mixins import (
-    CustomListViewMixin,
-    CustomDetailViewMixin,
-    CustomCreateViewMixin,
-    CustomUpdateViewMixin,
-    CustomDeleteViewMixin,
-)
-
-class GenericListViewMixin(CustomListViewMixin):
-    permission_prefix = "audit"
-
-class GenericDetailViewMixin(CustomDetailViewMixin):
-    permission_prefix = "audit"
-
-class GenericCreateViewMixin(CustomCreateViewMixin):
-    permission_prefix = "audit"
-
-class GenericUpdateViewMixin(CustomUpdateViewMixin):
-    permission_prefix = "audit"
-
-class GenericDeleteViewMixin(CustomDeleteViewMixin):
-    permission_prefix = "audit"
-
 class AuditOrganizationAccessMixin(LoginRequiredMixin):
     """Organization-level audit history access control."""
 
