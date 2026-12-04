@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-4"><div class="d-flex justify-content-between"><div><h2>{{ technician.full_name }}</h2><p class="text-muted">{{ technician.designation|default:"Imaging Technician" }} · {{ technician.organization.name }}</p></div><div><a class="btn btn-primary" href="{% url 'technicians:technician_update' technician.pk %}">Edit</a> <a class="btn btn-outline-secondary" href="{% url 'technicians:technician_list' %}">Back</a></div></div>
+<div class="card card-body"><dl class="row mb-0">
+<dt class="col-sm-3">Employee ID</dt><dd class="col-sm-9">{{ technician.employee_id|default:"—" }}</dd>
+<dt class="col-sm-3">Qualification</dt><dd class="col-sm-9">{{ technician.qualification|default:"—"|linebreaksbr }}</dd>
+<dt class="col-sm-3">Certification</dt><dd class="col-sm-9">{{ technician.certification|default:"—" }} {{ technician.certification_number }}</dd>
+<dt class="col-sm-3">Department / designation</dt><dd class="col-sm-9">{{ technician.department|default:"—" }} / {{ technician.designation|default:"—" }}</dd>
+<dt class="col-sm-3">Modalities</dt><dd class="col-sm-9">{{ technician.modalities|join:", "|default:"—" }}</dd>
+<dt class="col-sm-3">Experience</dt><dd class="col-sm-9">{{ technician.years_of_experience }} years</dd>
+<dt class="col-sm-3">Contact</dt><dd class="col-sm-9">{{ technician.email|default:"—" }} / {{ technician.phone_number|default:"—" }}</dd>
+<dt class="col-sm-3">Status</dt><dd class="col-sm-9">{{ technician.get_status_display }}</dd>
+<dt class="col-sm-3">Biography</dt><dd class="col-sm-9">{{ technician.biography|default:"—"|linebreaksbr }}</dd>
+</dl></div></div>
+{% endblock %}

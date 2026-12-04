@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-4"><div class="card card-body">
+  <h3>Delete doctor profile?</h3><p>Are you sure you want to delete <strong>{{ doctor.full_name }}</strong> from {{ doctor.organization.name }}?</p>
+  <p class="text-warning">Deletion may be prevented if clinical records reference this profile. Prefer deactivation when historical attribution must be retained.</p>
+  <form method="post">{% csrf_token %}<button class="btn btn-danger" type="submit">Confirm Delete</button> <a class="btn btn-light" href="{% url 'doctors:doctor_detail' doctor.pk %}">Cancel</a></form>
+</div></div>
+{% endblock %}

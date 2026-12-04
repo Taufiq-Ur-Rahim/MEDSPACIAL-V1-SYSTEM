@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-4"><div class="card card-body"><h3>Delete technician profile?</h3><p>Are you sure you want to delete <strong>{{ technician.full_name }}</strong> from {{ technician.organization.name }}?</p><p class="text-warning">Prefer deactivation if imaging records need to retain this technician's attribution.</p><form method="post">{% csrf_token %}<button class="btn btn-danger" type="submit">Confirm Delete</button> <a class="btn btn-light" href="{% url 'technicians:technician_detail' technician.pk %}">Cancel</a></form></div></div>
+{% endblock %}

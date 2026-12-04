@@ -26,7 +26,10 @@ urlpatterns += [
     path('admin/', admin.site.urls),
     path('accounts/', include('allauth.urls')),
     path('', include('src.services.accounts.urls'), name="accounts"),
-    path("", include("src.services.users.urls"), name="users"),
+    path('', include("src.services.users.urls"), name="users"),
+    path('', include("src.services.organizations.urls"), name="organizations"),
+    path('', include("src.services.doctors.urls"), name="doctors"),
+    path('', include("src.services.technicians.urls"), name="technicians"),
     # path('inbox/notifications/', include('notifications.urls', namespace='notifications')),
 
 ]

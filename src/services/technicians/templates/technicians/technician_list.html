@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3"><div><h2>Imaging Technicians</h2><p class="text-muted mb-0">Manage imaging and technical staff.</p></div><a class="btn btn-primary" href="{% url 'technicians:technician_create' %}">Add Technician</a></div>
+  <form method="get" class="card card-body mb-3"><div class="row g-2">{% for field in filter_form %}<div class="col-md-3"><label class="form-label">{{ field.label }}</label>{{ field }}</div>{% endfor %}<div class="col-auto align-self-end"><button class="btn btn-outline-primary">Filter</button> <a class="btn btn-outline-secondary" href="{% url 'technicians:technician_list' %}">Reset</a></div></div></form>
+  <div class="card"><div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>Technician</th><th>Organization</th><th>Employee ID</th><th>Department</th><th>Modalities</th><th>Status</th><th></th></tr></thead><tbody>
+  {% for technician in technicians %}<tr><td><a href="{% url 'technicians:technician_detail' technician.pk %}">{{ technician.full_name }}</a></td><td>{{ technician.organization.name }}</td><td>{{ technician.employee_id|default:"—" }}</td><td>{{ technician.department|default:"—" }}</td><td>{{ technician.get_modalities_display|default:technician.modalities }}</td><td>{{ technician.get_status_display }}</td><td class="text-nowrap"><a class="btn btn-sm btn-outline-primary" href="{% url 'technicians:technician_update' technician.pk %}">Edit</a> <a class="btn btn-sm btn-outline-danger" href="{% url 'technicians:technician_delete' technician.pk %}">Delete</a></td></tr>
+  {% empty %}<tr><td colspan="7" class="text-center text-muted py-4">No technician profiles found.</td></tr>{% endfor %}</tbody></table></div></div>
+  {% if is_paginated %}<nav class="mt-3"><ul class="pagination">{% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>{% endif %}<li class="page-item active"><span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>{% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>{% endif %}</ul></nav>{% endif %}
+</div>
+{% endblock %}
