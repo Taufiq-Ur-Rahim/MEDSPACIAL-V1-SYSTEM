@@ -42,3 +42,6 @@ django-qrcode
 django-weasyprint
 openpyxl
 pyscard>=2.0.0
+
+
+pydicom>=3.0,<4.0

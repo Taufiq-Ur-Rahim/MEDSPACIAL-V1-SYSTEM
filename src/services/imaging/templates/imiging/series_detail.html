@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block title %}Imaging Series Details{% endblock %}
+
+{% block heading %}Imaging Series Details{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h3>Imaging Series</h3>
+            <p class="text-muted mb-0">
+                {{ series.series_description|default:"DICOM Series" }}
+            </p>
+        </div>
+
+        <a href="{% url 'imaging:series_list' %}"
+           class="btn btn-light">
+            Back to Imaging
+        </a>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-xl-6 col-lg-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Clinical Study</h5>
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-borderless">
+
+                        <tr>
+                            <th>Accession Number</th>
+                            <td>{{ series.study.accession_number }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Patient</th>
+                            <td>{{ series.study.patient.full_name }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Patient Number</th>
+                            <td>{{ series.study.patient.patient_number }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Study Description</th>
+                            <td>{{ series.study.study_description }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Study Modality</th>
+                            <td>{{ series.study.get_modality_display }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Study Date</th>
+                            <td>{{ series.study.study_date|date:"d M Y, H:i" }}</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-6 col-lg-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5>DICOM Series Metadata</h5>
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-borderless">
+
+                        <tr>
+                            <th>Modality</th>
+                            <td>{{ series.modality }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Series Number</th>
+                            <td>{{ series.series_number|default:"-" }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Rows</th>
+                            <td>{{ series.rows|default:"-" }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Columns</th>
+                            <td>{{ series.columns|default:"-" }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Pixel Spacing</th>
+                            <td>{{ series.pixel_spacing|default:"-" }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Slice Thickness</th>
+                            <td>{{ series.slice_thickness|default:"-" }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Instances</th>
+                            <td>{{ series.instance_count }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Total Size</th>
+                            <td>{{ series.total_size_bytes|filesizeformat }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Import Status</th>
+                            <td>{{ series.get_import_status_display }}</td>
+                        </tr>
+
+                    </table>
+
+                    {% if series.import_error %}
+                        <div class="alert alert-danger">
+                            {{ series.import_error }}
+                        </div>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="card-header">
+            <h5>DICOM Instances</h5>
+            <p class="text-muted mb-0">
+                Original files are available only through authorized downloads.
+            </p>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                    <tr>
+                        <th>Instance</th>
+                        <th>SOP Instance UID</th>
+                        <th>Dimensions</th>
+                        <th>Size</th>
+                        <th>SHA-256</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for instance in instances %}
+                        <tr>
+
+                            <td>{{ instance.instance_number|default:"-" }}</td>
+
+                            <td>
+                                <small>{{ instance.sop_instance_uid }}</small>
+                            </td>
+
+                            <td>
+                                {{ instance.rows|default:"-" }}
+                                ×
+                                {{ instance.columns|default:"-" }}
+                            </td>
+
+                            <td>
+                                {{ instance.file_size_bytes|filesizeformat }}
+                            </td>
+
+                            <td>
+                                <small>{{ instance.checksum_sha256|truncatechars:20 }}</small>
+                            </td>
+
+                            <td>
+                                <a href="{% url 'imaging:instance_download' series.pk instance.pk %}"
+                                   class="btn btn-sm btn-outline-primary">
+                                    Download
+                                </a>
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center">
+                                No DICOM instances found.
+                            </td>
+                        </tr>
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

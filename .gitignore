@@ -36,6 +36,9 @@ MANIFEST
 pip-log.txt
 pip-delete-this-directory.txt
 
+# Private medical imaging data
+private_imaging/
+
 # Unit test / coverage reports
 htmlcov/
 .tox/

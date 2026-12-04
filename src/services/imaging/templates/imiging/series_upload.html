@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Upload DICOM{% endblock %}
+
+{% block heading %}DICOM Upload{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h3>Upload DICOM Series</h3>
+        <p class="text-muted">
+            Import original DICOM files into an existing clinical Study.
+        </p>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-8 col-lg-10">
+
+            <div class="card">
+
+                <div class="card-header">
+                    <h5 class="mb-0">Imaging Import</h5>
+                </div>
+
+                <div class="card-body">
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <form method="post"
+                          enctype="multipart/form-data">
+
+                        {% csrf_token %}
+
+                        <div class="mb-4">
+                            <label class="form-label">
+                                Clinical Study
+                            </label>
+
+                            {{ form.study }}
+
+                            {% for error in form.study.errors %}
+                                <div class="text-danger small">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">
+                                DICOM Files
+                            </label>
+
+                            {{ form.files }}
+
+                            <div class="form-text">
+                                {{ form.files.help_text }}
+                            </div>
+
+                            {% for error in form.files.errors %}
+                                <div class="text-danger small">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="alert alert-info">
+                            <strong>Important:</strong>
+
+                            <ul class="mb-0 mt-2">
+                                <li>Upload one DICOM series at a time.</li>
+                                <li>Files must belong to the same DICOM Study and Series.</li>
+                                <li>Duplicate series and instances are rejected.</li>
+                                <li>Original files are stored privately.</li>
+                                <li>AI processing does not run during upload.</li>
+                            </ul>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+
+                            <a href="{% url 'imaging:series_list' %}"
+                               class="btn btn-light">
+                                Cancel
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                <i class="fa fa-upload me-2"></i>
+                                Import DICOM Series
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

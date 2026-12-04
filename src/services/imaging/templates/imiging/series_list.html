@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block title %}Imaging Series{% endblock %}
+
+{% block heading %}Imaging{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="mb-1">Imaging Series</h3>
+            <p class="text-muted mb-0">
+                DICOM imaging data associated with clinical studies.
+            </p>
+        </div>
+
+        <a href="{% url 'imaging:series_upload' %}"
+           class="btn btn-primary">
+            <i class="fa fa-upload me-2"></i>
+            Upload DICOM
+        </a>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-xl-4 col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="text-muted">Accessible Series</h6>
+                    <h3>{{ total_series }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+
+            <form method="get" class="row g-3">
+
+                <div class="col-md-4">
+                    <label class="form-label">Search</label>
+                    {{ filter_form.search }}
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Modality</label>
+                    {{ filter_form.modality }}
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Import Status</label>
+                    {{ filter_form.import_status }}
+                </div>
+
+                <div class="col-md-2 d-flex align-items-end">
+                    <button class="btn btn-primary w-100">
+                        Apply Filters
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">Imported Series</h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                    <tr>
+                        <th>Study</th>
+                        <th>Patient</th>
+                        <th>Modality</th>
+                        <th>Series</th>
+                        <th>Instances</th>
+                        <th>Size</th>
+                        <th>Status</th>
+                        <th>Uploaded</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for series in series_list %}
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    {{ series.study.accession_number }}
+                                </strong>
+                            </td>
+
+                            <td>
+                                {{ series.study.patient.full_name }}
+                                <small class="d-block text-muted">
+                                    {{ series.study.patient.patient_number }}
+                                </small>
+                            </td>
+
+                            <td>
+                                <span class="badge bg-info">
+                                    {{ series.get_modality_display|default:series.modality }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {{ series.series_description|default:"Unnamed Series" }}
+                                <small class="d-block text-muted">
+                                    {{ series.series_number|default:"-" }}
+                                </small>
+                            </td>
+
+                            <td>{{ series.instance_count }}</td>
+
+                            <td>
+                                {{ series.total_size_bytes|filesizeformat }}
+                            </td>
+
+                            <td>
+                                {% if series.import_status == "ready" %}
+                                    <span class="badge bg-success">Ready</span>
+                                {% elif series.import_status == "failed" %}
+                                    <span class="badge bg-danger">Failed</span>
+                                {% elif series.import_status == "validating" %}
+                                    <span class="badge bg-warning text-dark">Validating</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Received</span>
+                                {% endif %}
+                            </td>
+
+                            <td>{{ series.uploaded_at|date:"d M Y, H:i" }}</td>
+
+                            <td>
+                                <a href="{% url 'imaging:series_detail' series.pk %}"
+                                   class="btn btn-sm btn-outline-primary">
+                                    View
+                                </a>
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+                        <tr>
+                            <td colspan="9" class="text-center py-5">
+                                <h5>No imaging series found</h5>
+                                <p class="text-muted">
+                                    Upload a DICOM series to begin.
+                                </p>
+                            </td>
+                        </tr>
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+            </div>
+
+            {% if is_paginated %}
+                <nav class="mt-4">
+                    <ul class="pagination justify-content-center">
+
+                        {% if page_obj.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link"
+                                   href="?page={{ page_obj.previous_page_number }}">
+                                    Previous
+                                </a>
+                            </li>
+                        {% endif %}
+
+                        <li class="page-item active">
+                            <span class="page-link">
+                                {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+                            </span>
+                        </li>
+
+                        {% if page_obj.has_next %}
+                            <li class="page-item">
+                                <a class="page-link"
+                                   href="?page={{ page_obj.next_page_number }}">
+                                    Next
+                                </a>
+                            </li>
+                        {% endif %}
+
+                    </ul>
+                </nav>
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}
