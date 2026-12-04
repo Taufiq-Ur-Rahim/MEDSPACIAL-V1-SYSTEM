@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+
+{% block title %}{{ report.report_number }}{% endblock %}
+{% block heading %}Report Details{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="mb-1">{{ report.report_number }}</h3>
+            <p class="text-muted mb-0">
+                {{ report.study.study_description }}
+            </p>
+        </div>
+
+        <div class="d-flex gap-2">
+            <a href="{% url 'reports:report_list' %}"
+               class="btn btn-light">
+                Back
+            </a>
+
+            {% if can_manage_report and report.status == "draft" %}
+            <a href="{% url 'reports:report_update' report.pk %}"
+               class="btn btn-outline-primary">
+                Edit Draft
+            </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-xl-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h5 class="mb-0">Patient and Study</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-borderless mb-0">
+                        <tr>
+                            <th>Patient</th>
+                            <td>{{ report.study.patient.full_name }}</td>
+                        </tr>
+                        <tr>
+                            <th>Patient Number</th>
+                            <td>{{ report.study.patient.patient_number }}</td>
+                        </tr>
+                        <tr>
+                            <th>Accession Number</th>
+                            <td>{{ report.study.accession_number }}</td>
+                        </tr>
+                        <tr>
+                            <th>Organization</th>
+                            <td>{{ report.organization.name }}</td>
+                        </tr>
+                        <tr>
+                            <th>Modality</th>
+                            <td>{{ report.study.get_modality_display }}</td>
+                        </tr>
+                        <tr>
+                            <th>Study Date</th>
+                            <td>{{ report.study.study_date|date:"d M Y, H:i" }}</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h5 class="mb-0">Report Information</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-borderless mb-0">
+                        <tr>
+                            <th>Status</th>
+                            <td>
+                                {% if report.status == "final" %}
+                                <span class="badge bg-success">Final</span>
+                                {% else %}
+                                <span class="badge bg-warning text-dark">Draft</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Created By</th>
+                            <td>{{ report.created_by|default:"-" }}</td>
+                        </tr>
+                        <tr>
+                            <th>Created At</th>
+                            <td>{{ report.created_at|date:"d M Y, H:i" }}</td>
+                        </tr>
+                        <tr>
+                            <th>Finalized By</th>
+                            <td>{{ report.finalized_by|default:"-" }}</td>
+                        </tr>
+                        <tr>
+                            <th>Finalized At</th>
+                            <td>
+                                {% if report.finalized_at %}
+                                {{ report.finalized_at|date:"d M Y, H:i" }}
+                                {% else %}-{% endif %}
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">Clinical Report</h5>
+        </div>
+
+        <div class="card-body">
+            <div class="mb-4">
+                <h6 class="text-muted">Clinical History</h6>
+                <div>{{ report.clinical_history|default:"Not provided"|linebreaks }}</div>
+            </div>
+
+            <div class="mb-4">
+                <h6 class="text-muted">Technique</h6>
+                <div>{{ report.technique|default:"Not provided"|linebreaks }}</div>
+            </div>
+
+            <div class="mb-4">
+                <h6 class="text-muted">Comparison</h6>
+                <div>{{ report.comparison|default:"Not provided"|linebreaks }}</div>
+            </div>
+
+            <hr>
+
+            <div class="mb-4">
+                <h5>Findings</h5>
+                <div>{{ report.findings|linebreaks }}</div>
+            </div>
+
+            <hr>
+
+            <div class="mb-4">
+                <h5>Impression</h5>
+                <div>{{ report.impression|linebreaks }}</div>
+            </div>
+
+            <div class="mb-4">
+                <h6 class="text-muted">Recommendations</h6>
+                <div>{{ report.recommendations|default:"None"|linebreaks }}</div>
+            </div>
+
+            {% if report.report_notes %}
+            <hr>
+            <div>
+                <h6 class="text-muted">Internal Report Notes</h6>
+                <div>{{ report.report_notes|linebreaks }}</div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if can_manage_report and report.status == "draft" %}
+    <div class="card mb-4">
+        <div class="card-body d-flex justify-content-between align-items-center">
+            <div>
+                <h5 class="mb-1">Finalize Report</h5>
+                <p class="text-muted mb-0">
+                    Finalization locks the report content. The Study must be completed.
+                </p>
+            </div>
+
+            <form method="post"
+                  action="{% url 'reports:report_finalize' report.pk %}">
+                {% csrf_token %}
+                <button type="submit"
+                        class="btn btn-success"
+                        onclick="return confirm('Finalize this report? It will become read-only.');">
+                    <i class="fa fa-check me-2"></i>
+                    Finalize Report
+                </button>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">Report Addenda</h5>
+        </div>
+
+        <div class="card-body">
+            {% for addendum in addenda %}
+            <div class="border rounded p-3 mb-3">
+                <div class="d-flex justify-content-between mb-2">
+                    <strong>{{ addendum.created_by|default:"System user" }}</strong>
+                    <small class="text-muted">
+                        {{ addendum.created_at|date:"d M Y, H:i" }}
+                    </small>
+                </div>
+                {{ addendum.content|linebreaks }}
+            </div>
+            {% empty %}
+            <p class="text-muted mb-0">No addenda have been recorded.</p>
+            {% endfor %}
+
+            {% if can_manage_report and report.status == "final" %}
+            <hr>
+
+            <h6>Add a correction or supplementary note</h6>
+            <form method="post"
+                  action="{% url 'reports:report_addendum' report.pk %}">
+                {% csrf_token %}
+
+                {{ addendum_form.content }}
+
+                {% for error in addendum_form.content.errors %}
+                <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+
+                {% for error in addendum_form.non_field_errors %}
+                <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+
+                <button type="submit" class="btn btn-primary mt-3">
+                    Add Addendum
+                </button>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}
