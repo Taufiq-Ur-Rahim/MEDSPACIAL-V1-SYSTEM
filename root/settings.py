@@ -23,7 +23,7 @@ environ.Env.read_env(BASE_DIR / '.env')
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = env('SECRET_KEY')
+DEBUG = env.bool('DEBUG',default=True)
 SECRET_KEY = env('SECRET_KEY')
 ENVIRONMENT = env('ENVIRONMENT')
 SITE_ID = int(env('SITE_ID'))
@@ -58,6 +58,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django.contrib.humanize',
     'import_export',
+    'cities_light',
 
     # STARTER APPS
     'crispy_forms',
@@ -88,7 +89,6 @@ INSTALLED_APPS = [
     'src.services.users.apps.UsersConfig',
     'src.services.doctors.apps.DoctorsConfig',
     'src.services.organizations.apps.OrganizationsConfig',
-    'src.services.analytics.apps.AnalyticsConfig',
     'src.services.audit.apps.AuditConfig',
     'src.services.imaging.apps.ImagingConfig',
     'src.services.patients.apps.PatientsConfig',
@@ -98,7 +98,6 @@ INSTALLED_APPS = [
 
     # SRC.WEB APPS
     'src.apps.whisper.apps.WhisperConfig',
-    'src.apps.stripe.apps.StripeConfig',
 
     # mailchimp
     'mailchimp_transactional',

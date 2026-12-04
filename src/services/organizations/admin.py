@@ -37,4 +37,4 @@ class DepartmentAdmin(admin.ModelAdmin):
 
 @admin.register(OrganizationMember)
 class OrganizationMemberAdmin(admin.ModelAdmin):
-    list_display = ('organizations', 'user', 'role')
+    list_display = ('organization', 'user', 'role')

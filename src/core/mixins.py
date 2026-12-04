@@ -31,8 +31,6 @@ class CustomPermissionMixin:
     permission_action = ''
 
     def get_permission_name(self):
-        # noinspection PyUnresolved References
-        print(f'{self.permission_prefix}.{self.permission_action}_{self.model._meta.model_name}')
         return f'{self.permission_prefix}.{self.permission_action}_{self.model._meta.model_name}'
 
     def check_permission(self, user):
@@ -674,7 +672,7 @@ class CustomDetailViewMixin(CustomPermissionMixin, DetailView):
     def get_object(self):
         user = self.request.user
         pk = self.kwargs.get('pk')
-        lookup_attr = f"{user.role}_lookup"
+        lookup_attr = f"{getattr(user, 'role', '')}_lookup"
         lookup_field = getattr(self, lookup_attr, None)
         if lookup_field:
             return get_object_or_404(self.model, pk=pk, **{lookup_field: user})
@@ -772,20 +770,32 @@ class CustomUpdateViewMixin(CustomPermissionMixin, UpdateView):
 
 
 class CustomDeleteViewMixin(CustomPermissionMixin, View):
-    permission_action = 'delete'
+    permission_action = "delete"
     model = None
     redirect_url = None
     redirect_kwargs = {}
 
     def get(self, request, *args, **kwargs):
-        obj = get_object_or_404(self.model, pk=kwargs['pk'])
+        from django.http import HttpResponseNotAllowed
+        return HttpResponseNotAllowed(["POST"])
+
+    def post(self, request, *args, **kwargs):
+        obj = get_object_or_404(self.model, pk=kwargs["pk"])
         obj.delete()
-        messages.success(request, f"{self.model._meta.verbose_name} deleted successfully.")
-        try:
-            success_url = self.get_success_url()
-            return redirect(success_url)
-        except (NotImplementedError, AttributeError):
-            if self.redirect_url:
-                redirect_kwargs = self.redirect_kwargs or {}
-                return redirect(reverse(self.redirect_url, kwargs=redirect_kwargs))
-            raise ImproperlyConfigured("Either get_success_url must be implemented or redirect_url must be set")
+
+        messages.success(
+            request,
+            f"{self.model._meta.verbose_name} deleted successfully.",
+        )
+
+        if self.redirect_url:
+            return redirect(
+                reverse(
+                    self.redirect_url,
+                    kwargs=self.redirect_kwargs or {},
+                )
+            )
+
+        raise ImproperlyConfigured(
+            "redirect_url must be set for CustomDeleteViewMixin."
+        )

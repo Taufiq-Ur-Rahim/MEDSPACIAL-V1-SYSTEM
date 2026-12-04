@@ -1,4 +1,3 @@
-
 from django import forms
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
@@ -8,10 +7,6 @@ from src.services.users.models import User
 
 
 class AdminUserCreationForm(UserCreationForm):
-    """
-    Custom creation form supporting email-based authentication.
-    """
-
     email = forms.EmailField(required=True)
 
     class Meta:
@@ -19,10 +14,12 @@ class AdminUserCreationForm(UserCreationForm):
         fields = (
             "email",
             "username",
+            "platform_role",
+            "is_active",
         )
 
     def clean_email(self):
-        email = self.cleaned_data["email"].strip()
+        email = self.cleaned_data["email"].strip().lower()
 
         if User.objects.filter(email__iexact=email).exists():
             raise forms.ValidationError(
@@ -31,10 +28,18 @@ class AdminUserCreationForm(UserCreationForm):
 
         return email
 
+    def save(self, commit=True):
+        user = super().save(commit=False)
+        user.email = self.cleaned_data["email"].strip().lower()
+
+        if commit:
+            user.save()
+
+        return user
+
 
 @admin.register(User)
 class CustomUserAdmin(UserAdmin):
-
     add_form = AdminUserCreationForm
 
     list_display = (
@@ -132,10 +137,10 @@ class CustomUserAdmin(UserAdmin):
                 "fields": (
                     "email",
                     "username",
-                    "password1",
-                    "password2",
                     "platform_role",
                     "is_active",
+                    "password1",
+                    "password2",
                 ),
             },
         ),
@@ -145,13 +150,3 @@ class CustomUserAdmin(UserAdmin):
         "groups",
         "user_permissions",
     )
-
-    def get_form(self, request, obj=None, **kwargs):
-        """
-        Keep the custom user form compatible with Django admin.
-        """
-        return super().get_form(
-            request,
-            obj,
-            **kwargs,
-        )

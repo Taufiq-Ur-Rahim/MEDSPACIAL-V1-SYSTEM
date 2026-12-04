@@ -164,7 +164,7 @@ class OrganizationMember(models.Model):
     joined_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        unique_together = ("organizations", "user")
+        unique_together = ("organization", "user")
         verbose_name = _("Organization Member")
         verbose_name_plural = _("Organization Members")
 

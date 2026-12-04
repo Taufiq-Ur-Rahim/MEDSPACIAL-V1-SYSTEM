@@ -1,19 +1,11 @@
-
 from django.contrib.auth.models import AbstractUser
 from django.db import models
-
 from django_resized import ResizedImageField
 
 from src.core.bll import get_action_urls
 
 
 class User(AbstractUser):
-    """
-    Platform-level user identity.
-
-    Organization-specific roles and permissions are intentionally managed
-    through OrganizationMembership, not through this model.
-    """
 
     class PlatformRole(models.TextChoices):
         PLATFORM_ADMIN = "platform_admin", "Platform Administrator"
@@ -30,7 +22,6 @@ class User(AbstractUser):
         choices=PlatformRole.choices,
         default=PlatformRole.PLATFORM_USER,
         db_index=True,
-        help_text="Platform-level access role. Hospital roles are managed separately.",
     )
 
     profile_image = ResizedImageField(
@@ -46,13 +37,20 @@ class User(AbstractUser):
     phone_number = models.CharField(
         max_length=30,
         blank=True,
-        help_text="Optional contact number, including country code.",
     )
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = ["username"]
 
-    allowed_actions = ["detail"]
+    # Used by ModelViewSet and the shared object-list workflow.
+    allowed_actions = ["list", "create", "detail", "update", "delete"]
+
+    # Create uses a full page because account creation requires password fields.
+    # Update continues using your existing modal form workflow.
+    use_modal = {
+        "create": False,
+        "update": False,
+    }
 
     class Meta:
         ordering = ["-date_joined"]
@@ -81,7 +79,9 @@ class User(AbstractUser):
         ]
 
     def get_action_urls(self, user):
-        return get_action_urls(self, user, False)
+        # The template calls this on both the model class and model instances.
+        include_create = isinstance(self, type)
+        return get_action_urls(self, user, include_create)
 
     @property
     def is_platform_admin(self):

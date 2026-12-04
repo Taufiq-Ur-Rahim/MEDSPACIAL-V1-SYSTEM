@@ -26,13 +26,7 @@ urlpatterns += [
     path('admin/', admin.site.urls),
     path('accounts/', include('allauth.urls')),
     path('', include('src.services.accounts.urls'), name="accounts"),
-    path('', include('src.services.analytics.urls'), name="analytics"),
-    # path('', include('src.services.management.urls'), name="management"),
-    # path('', include('src.services.appeals.urls'), name="appeals"),
-    # path('', include('src.services.users.urls'), name="users"),
-    # path('', include('src.services.benefits.urls'), name="benefits"),
-    # path('', include('src.services.factories.urls'), name="factories"),
-    # path('', include('src.services.workers.urls'), name="workers"),
+    path("", include("src.services.users.urls"), name="users"),
     # path('inbox/notifications/', include('notifications.urls', namespace='notifications')),
 
 ]

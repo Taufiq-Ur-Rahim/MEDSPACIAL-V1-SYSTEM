@@ -1,53 +1,40 @@
-
 from django import forms
-from django.contrib.auth.forms import (
-    UserCreationForm,
-    PasswordChangeForm,
-)
+from django.contrib.auth.forms import UserCreationForm
 
 from src.services.users.models import User
 
 
 class UserRegistrationForm(UserCreationForm):
-    """
-    Creates a new platform-level user account.
-    """
-
     email = forms.EmailField(
         max_length=254,
         required=True,
+        widget=forms.EmailInput(attrs={
+            "class": "form-control",
+            "placeholder": "Email address",
+        }),
     )
 
     class Meta:
         model = User
-        fields = [
+        fields = (
             "email",
             "username",
             "first_name",
             "last_name",
             "phone_number",
             "platform_role",
-        ]
+        )
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        self.fields["email"].widget.attrs.update({
-            "class": "form-control",
-            "placeholder": "Email address",
-        })
-
         for field in self.fields.values():
-            field.widget.attrs.setdefault(
-                "class", "form-control"
-            )
+            field.widget.attrs.setdefault("class", "form-control")
 
-        self.fields["platform_role"].widget.attrs.update({
-            "class": "form-select",
-        })
+        self.fields["platform_role"].widget.attrs["class"] = "form-select"
 
     def clean_email(self):
-        email = self.cleaned_data["email"].strip()
+        email = self.cleaned_data["email"].strip().lower()
 
         if User.objects.filter(email__iexact=email).exists():
             raise forms.ValidationError(
@@ -58,8 +45,7 @@ class UserRegistrationForm(UserCreationForm):
 
     def save(self, commit=True):
         user = super().save(commit=False)
-
-        user.email = self.cleaned_data["email"].strip()
+        user.email = self.cleaned_data["email"].strip().lower()
         user.is_active = True
 
         if commit:
@@ -69,13 +55,9 @@ class UserRegistrationForm(UserCreationForm):
 
 
 class UserUpdateForm(forms.ModelForm):
-    """
-    Platform administrator account management form.
-    """
-
     class Meta:
         model = User
-        fields = [
+        fields = (
             "email",
             "username",
             "first_name",
@@ -84,40 +66,31 @@ class UserUpdateForm(forms.ModelForm):
             "profile_image",
             "platform_role",
             "is_active",
-        ]
+        )
 
         widgets = {
-            "email": forms.EmailInput(
+            "email": forms.EmailInput(attrs={"class": "form-control"}),
+            "username": forms.TextInput(attrs={"class": "form-control"}),
+            "first_name": forms.TextInput(attrs={"class": "form-control"}),
+            "last_name": forms.TextInput(attrs={"class": "form-control"}),
+            "phone_number": forms.TextInput(attrs={"class": "form-control"}),
+            "profile_image": forms.ClearableFileInput(
                 attrs={"class": "form-control"}
             ),
-            "username": forms.TextInput(
-                attrs={"class": "form-control"}
-            ),
-            "first_name": forms.TextInput(
-                attrs={"class": "form-control"}
-            ),
-            "last_name": forms.TextInput(
-                attrs={"class": "form-control"}
-            ),
-            "phone_number": forms.TextInput(
-                attrs={"class": "form-control"}
-            ),
-            "platform_role": forms.Select(
-                attrs={"class": "form-select"}
-            ),
+            "platform_role": forms.Select(attrs={"class": "form-select"}),
             "is_active": forms.CheckboxInput(
                 attrs={"class": "form-check-input"}
             ),
         }
 
     def clean_email(self):
-        email = self.cleaned_data["email"].strip()
+        email = self.cleaned_data["email"].strip().lower()
 
-        queryset = User.objects.filter(
+        duplicate = User.objects.filter(
             email__iexact=email
         ).exclude(pk=self.instance.pk)
 
-        if queryset.exists():
+        if duplicate.exists():
             raise forms.ValidationError(
                 "This email address is already registered."
             )
@@ -126,75 +99,40 @@ class UserUpdateForm(forms.ModelForm):
 
 
 class UserProfileForm(forms.ModelForm):
-    """
-    Allows an authenticated user to update their own profile.
-
-    Platform role and account permissions cannot be changed here.
-    """
+    """A user can edit their own profile, but not their platform role."""
 
     class Meta:
         model = User
-        fields = [
+        fields = (
             "profile_image",
             "username",
             "first_name",
             "last_name",
             "email",
             "phone_number",
-        ]
+        )
 
         widgets = {
-            "username": forms.TextInput(
+            "profile_image": forms.ClearableFileInput(
                 attrs={"class": "form-control"}
             ),
-            "first_name": forms.TextInput(
-                attrs={"class": "form-control"}
-            ),
-            "last_name": forms.TextInput(
-                attrs={"class": "form-control"}
-            ),
-            "email": forms.EmailInput(
-                attrs={"class": "form-control"}
-            ),
-            "phone_number": forms.TextInput(
-                attrs={"class": "form-control"}
-            ),
+            "username": forms.TextInput(attrs={"class": "form-control"}),
+            "first_name": forms.TextInput(attrs={"class": "form-control"}),
+            "last_name": forms.TextInput(attrs={"class": "form-control"}),
+            "email": forms.EmailInput(attrs={"class": "form-control"}),
+            "phone_number": forms.TextInput(attrs={"class": "form-control"}),
         }
 
     def clean_email(self):
-        email = self.cleaned_data["email"].strip()
+        email = self.cleaned_data["email"].strip().lower()
 
-        queryset = User.objects.filter(
+        duplicate = User.objects.filter(
             email__iexact=email
         ).exclude(pk=self.instance.pk)
 
-        if queryset.exists():
+        if duplicate.exists():
             raise forms.ValidationError(
                 "This email address is already in use."
             )
 
         return email
-
-
-class UserAccountStatusForm(forms.ModelForm):
-    """
-    Changes account activation status.
-    """
-
-    class Meta:
-        model = User
-        fields = ["is_active"]
-
-
-class UserPasswordChangeForm(PasswordChangeForm):
-    """
-    Password change form for authenticated users.
-    """
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-
-        for field in self.fields.values():
-            field.widget.attrs.update({
-                "class": "form-control",
-            })
