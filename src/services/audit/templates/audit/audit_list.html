@@ -1,0 +1,211 @@
+
+{% extends "base.html" %}
+
+{% block title %}Audit History{% endblock %}
+{% block heading %}Audit History{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h3 class="mb-1">Audit History</h3>
+        <p class="text-muted mb-0">
+            Review recorded security and organizational activities.
+        </p>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="text-muted">Total Events</h6>
+                    <h3>{{ total_events }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="text-muted">Warnings</h6>
+                    <h3>{{ warning_events }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="text-muted">Critical Events</h6>
+                    <h3>{{ critical_events }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="get" class="row g-3">
+
+                <div class="col-md-4">
+                    <label class="form-label">Search</label>
+                    {{ filter_form.search }}
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Action</label>
+                    {{ filter_form.action }}
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Severity</label>
+                    {{ filter_form.severity }}
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">From</label>
+                    {{ filter_form.date_from }}
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">To</label>
+                    {{ filter_form.date_to }}
+                </div>
+
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary">
+                        Apply Filters
+                    </button>
+
+                    <a href="{% url 'audit:audit_list' %}"
+                       class="btn btn-light">
+                        Reset
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">Recorded Events</h5>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Date / Time</th>
+                            <th>Organization</th>
+                            <th>Actor</th>
+                            <th>Event</th>
+                            <th>Action</th>
+                            <th>Severity</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for event in events %}
+                        <tr>
+                            <td>
+                                {{ event.created_at|date:"d M Y, H:i:s" }}
+                            </td>
+
+                            <td>
+                                {{ event.organization|default:"Platform" }}
+                            </td>
+
+                            <td>
+                                {{ event.actor|default:"System" }}
+                            </td>
+
+                            <td>
+                                <strong>{{ event.event_type }}</strong>
+                                <small class="d-block text-muted">
+                                    {{ event.description|truncatechars:70 }}
+                                </small>
+                            </td>
+
+                            <td>{{ event.get_action_display }}</td>
+
+                            <td>
+                                {% if event.severity == "critical" %}
+                                    <span class="badge bg-danger">
+                                        Critical
+                                    </span>
+                                {% elif event.severity == "warning" %}
+                                    <span class="badge bg-warning text-dark">
+                                        Warning
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-info">
+                                        Information
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <a href="{% url 'audit:audit_detail' event.pk %}"
+                                   class="btn btn-sm btn-outline-primary">
+                                    View
+                                </a>
+                            </td>
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="7" class="text-center py-5">
+                                <h5>No audit events found</h5>
+                                <p class="text-muted mb-0">
+                                    Recorded activities will appear here.
+                                </p>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+            {% if is_paginated %}
+            <nav class="mt-4">
+                <ul class="pagination justify-content-center">
+
+                    {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link"
+                           href="?page={{ page_obj.previous_page_number }}">
+                            Previous
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    <li class="page-item active">
+                        <span class="page-link">
+                            {{ page_obj.number }} /
+                            {{ page_obj.paginator.num_pages }}
+                        </span>
+                    </li>
+
+                    {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link"
+                           href="?page={{ page_obj.next_page_number }}">
+                            Next
+                        </a>
+                    </li>
+                    {% endif %}
+
+                </ul>
+            </nav>
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}
