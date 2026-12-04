@@ -16,44 +16,44 @@ app_name = "organizations"
 urlpatterns = [
     # Organization management
     path(
-        "",
+        "organization/",
         OrganizationListView.as_view(),
         name="organization_list",
     ),
     path(
-        "create/",
+        "organization/create/",
         OrganizationCreateView.as_view(),
         name="organization_create",
     ),
     path(
-        "<str:pk>/",
+        "organization/<str:pk>/",
         OrganizationDetailView.as_view(),
         name="organization_detail",
     ),
     path(
-        "<str:pk>/update/",
+        "organization/<str:pk>/update/",
         OrganizationUpdateView.as_view(),
         name="organization_update",
     ),
 
     # Organization member management
     path(
-        "<str:organization_pk>/members/",
+        "organization/<str:organization_pk>/members/",
         OrganizationMemberListView.as_view(),
         name="organization_member_list",
     ),
     path(
-        "<str:organization_pk>/members/create/",
+        "organization/<str:organization_pk>/members/create/",
         OrganizationMemberCreateView.as_view(),
         name="organization_member_create",
     ),
     path(
-        "<str:organization_pk>/members/<str:pk>/update/",
+        "organization/<str:organization_pk>/members/<str:pk>/update/",
         OrganizationMemberUpdateView.as_view(),
         name="organization_member_update",
     ),
     path(
-        "<str:organization_pk>/members/<str:pk>/delete/",
+        "organization/<str:organization_pk>/members/<str:pk>/delete/",
         OrganizationMemberDeleteView.as_view(),
         name="organization_member_delete",
     ),

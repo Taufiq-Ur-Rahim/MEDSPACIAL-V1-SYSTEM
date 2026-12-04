@@ -7,9 +7,9 @@ from .views import (
 app_name = "doctors"
 
 urlpatterns = [
-    path("", DoctorListView.as_view(), name="doctor_list"),
-    path("create/", DoctorCreateView.as_view(), name="doctor_create"),
-    path("<int:pk>/", DoctorDetailView.as_view(), name="doctor_detail"),
-    path("<int:pk>/update/", DoctorUpdateView.as_view(), name="doctor_update"),
-    path("<int:pk>/delete/", DoctorDeleteView.as_view(), name="doctor_delete"),
+    path("doctor/", DoctorListView.as_view(), name="doctor_list"),
+    path("doctor/create/", DoctorCreateView.as_view(), name="doctor_create"),
+    path("doctor/<int:pk>/", DoctorDetailView.as_view(), name="doctor_detail"),
+    path("doctor/<int:pk>/update/", DoctorUpdateView.as_view(), name="doctor_update"),
+    path("doctor/<int:pk>/delete/", DoctorDeleteView.as_view(), name="doctor_delete"),
 ]
