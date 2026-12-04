@@ -84,6 +84,9 @@ INSTALLED_APPS = [
     'src.core.apps.CoreConfig',
     'src.website.apps.WebsiteConfig',
 
+    # AI PLATFORM
+    "src.ai.ai_platform.apps.AIPlatformConfig",
+
     # SRC.SERVICES APPS
     'src.services.accounts',
     'src.services.users.apps.UsersConfig',
