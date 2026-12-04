@@ -1,43 +1,87 @@
+
 from django.urls import path
-from django.views.generic import TemplateView
 
-from src.services.users.views import CrossAuthView, UserUpdateView, UserDeleteView, \
-    UserDetailView, \
-    UserPasswordResetView, OrganizationSignupWizardView, OrganizationUpdateView, PharmacyUpdateView, \
-    UserAccountUpdateView, \
-    UserPasswordChangeView, BillerListView, BillerCreateView, PatientMedicalHistoryView, PatientSignupWizardView
+from src.services.users.views import (
+    CrossAuthView,
+    UserListView,
+    UserCreateView,
+    UserDetailView,
+    UserUpdateView,
+    UserDeleteView,
+    UserPasswordResetView,
+    UserAccountUpdateView,
+    UserPasswordChangeView,
+    UserPasswordChangeDoneView,
+)
 
-app_name = 'users'
+
+app_name = "users"
+
 
 urlpatterns = [
-    path('cross-auth/', CrossAuthView.as_view(), name='cross-auth'),
-    path('select-role/', TemplateView.as_view(template_name='users/role.html'), name='role'),
-    path('register-organizations/', OrganizationSignupWizardView.as_view(), name='organizations-signup'),
-    path('register-patient/', PatientSignupWizardView.as_view(), name='patient-signup'),
 
-]
+    # Authentication routing
+    path(
+        "cross-auth/",
+        CrossAuthView.as_view(),
+        name="cross-auth",
+    ),
 
-urlpatterns += [
-    # Insurance Providers
-    path("biller-list/", BillerListView.as_view(), name="user_list"),
-    path("biller-create/", BillerCreateView.as_view(), name="user_create"),
+    # Platform user management
+    path(
+        "users/",
+        UserListView.as_view(),
+        name="user_list",
+    ),
 
-]
-urlpatterns += [
-    # path('user/', UserListView.as_view(), name='user_list'),
-    # path('user/create/', UserCreateView.as_view(), name='user_create'),
-    path('user/detail/<int:pk>/', UserDetailView.as_view(), name='user_detail'),
-    path('patient/<int:pk>/detail/', PatientMedicalHistoryView.as_view(), name='patient_detail'),
+    path(
+        "users/create/",
+        UserCreateView.as_view(),
+        name="user_create",
+    ),
 
-    path('user/<str:pk>/password/reset/', UserPasswordResetView.as_view(), name='user-password-reset-view'),
-    path('user/update/<int:pk>/', UserUpdateView.as_view(), name='user_update'),
-    path('user/delete/<int:pk>/', UserDeleteView.as_view(), name='user_delete'),
+    path(
+        "users/<int:pk>/",
+        UserDetailView.as_view(),
+        name="user_detail",
+    ),
 
-]
-urlpatterns += [
-    path('organizations-update/', OrganizationUpdateView.as_view(), name='organization_update'),
-    path('pharmacy-update/', PharmacyUpdateView.as_view(), name='pharmacy_update'),
-    path('user-account-update/', UserAccountUpdateView.as_view(), name='account_update'),
-    path('password-change/', UserPasswordChangeView.as_view(), name='password_change'),
+    path(
+        "users/<int:pk>/update/",
+        UserUpdateView.as_view(),
+        name="user_update",
+    ),
+
+    path(
+        "users/<int:pk>/delete/",
+        UserDeleteView.as_view(),
+        name="user_delete",
+    ),
+
+    # Administrator password management
+    path(
+        "users/<int:pk>/password/reset/",
+        UserPasswordResetView.as_view(),
+        name="user_password_reset",
+    ),
+
+    # Personal account management
+    path(
+        "account/",
+        UserAccountUpdateView.as_view(),
+        name="account_update",
+    ),
+
+    path(
+        "account/password/change/",
+        UserPasswordChangeView.as_view(),
+        name="password_change",
+    ),
+
+    path(
+        "account/password/change/done/",
+        UserPasswordChangeDoneView.as_view(),
+        name="password_change_done",
+    ),
 
 ]
