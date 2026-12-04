@@ -1,21 +1,60 @@
 from django.urls import path
 
-from src.services.organization.views import DepartmentListView, DepartmentCreateView, DepartmentUpdateView, \
-    DepartmentDeleteView, OrganizationListView, OrganizationDetail
+from src.services.organizations.views import (
+    OrganizationListView,
+    OrganizationDetailView,
+    OrganizationCreateView,
+    OrganizationUpdateView,
+    OrganizationMemberListView,
+    OrganizationMemberCreateView,
+    OrganizationMemberUpdateView,
+    OrganizationMemberDeleteView,
+)
 
-app_name = 'organizations'
+app_name = "organizations"
 
-# -------------------------
-# Department Views
-# -------------------------
 urlpatterns = [
-    path('department/', DepartmentListView.as_view(), name='department_list'),
-    path('department/create/', DepartmentCreateView.as_view(), name='department_create'),
-    path('department/update/<str:pk>/', DepartmentUpdateView.as_view(), name='department_update'),
-    path('department/delete/<str:pk>/', DepartmentDeleteView.as_view(), name='department_delete'),
-]
+    # Organization management
+    path(
+        "",
+        OrganizationListView.as_view(),
+        name="organization_list",
+    ),
+    path(
+        "create/",
+        OrganizationCreateView.as_view(),
+        name="organization_create",
+    ),
+    path(
+        "<str:pk>/",
+        OrganizationDetailView.as_view(),
+        name="organization_detail",
+    ),
+    path(
+        "<str:pk>/update/",
+        OrganizationUpdateView.as_view(),
+        name="organization_update",
+    ),
 
-urlpatterns += [
-    path('organizations-list/', OrganizationListView.as_view(), name='organization_list'),
-    path('organizations/<str:pk>/', OrganizationDetail.as_view(), name='organization_detail'),
+    # Organization member management
+    path(
+        "<str:organization_pk>/members/",
+        OrganizationMemberListView.as_view(),
+        name="organization_member_list",
+    ),
+    path(
+        "<str:organization_pk>/members/create/",
+        OrganizationMemberCreateView.as_view(),
+        name="organization_member_create",
+    ),
+    path(
+        "<str:organization_pk>/members/<str:pk>/update/",
+        OrganizationMemberUpdateView.as_view(),
+        name="organization_member_update",
+    ),
+    path(
+        "<str:organization_pk>/members/<str:pk>/delete/",
+        OrganizationMemberDeleteView.as_view(),
+        name="organization_member_delete",
+    ),
 ]

@@ -1,71 +1,112 @@
-from cities_light.models import Country, Region, City
+
+from django.conf import settings
 from django.db import models
+from django.db.models import Q
+from django.utils.translation import gettext_lazy as _
+
+from cities_light.models import Country, Region, City
 from django_resized import ResizedImageField
+from phonenumber_field.modelfields import PhoneNumberField
 from smart_selects.db_fields import ChainedForeignKey
 from tinymce.models import HTMLField
-from django.contrib.auth import get_user_model
-from phonenumber_field.modelfields import PhoneNumberField
-from django.utils.translation import gettext_lazy as _
+
 from src.core.bll import get_action_urls
-from src.services.users.models import User
 
 
-class Department(models.Model):
-    allowed_actions = ["update", "delete"]
-    name = models.CharField(max_length=255, unique=True, help_text=_("Name of the department"))
-    department_code = models.CharField(max_length=255, unique=True, help_text=_("Unique code for the department"))
-    department_head = models.ForeignKey(
-        get_user_model(), on_delete=models.SET_NULL, null=True, blank=True,
-        related_name='department_head', help_text=_("Head of the department")
-    )
-    department_email = models.EmailField(
-        max_length=255, null=True, blank=True,
-        help_text=_("Email address for the department (optional)")
-    )
-    department_phone = PhoneNumberField(
-        null=True, blank=True, help_text=_("Phone number for the department (optional)")
-    )
-    is_active = models.BooleanField(default=True, help_text=_("Is the department active?"))
-    description = models.TextField(blank=True, null=True, help_text=_("Optional description"))
-
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-
-    def __str__(self):
-        return self.name
-
-    class Meta:
-        verbose_name = _("Department")
-        verbose_name_plural = _("Departments")
-        ordering = ['name']
-
-    @property
-    def get_display_fields(self):
-        """Return fields that should be displayed in the template."""
-        return [
-            'name', 'department_code', 'department_head', 'department_email', 'department_phone',
-            'description', 'is_active', 'created_at'
-        ]
-
-    def get_action_urls(self, user):
-        return get_action_urls(self, user, True)
-
-
-# DONE : VERIFIED
 class Organization(models.Model):
-    thumbnail_image = ResizedImageField(
-        upload_to='organizations/img/logo', null=True, blank=True, size=[250, 250], quality=75, force_format='PNG',
-        help_text='size of logo must be 250*250 and format must be png image file', crop=['middle', 'center']
-    )
-    name = models.CharField(max_length=255, verbose_name="Name", null=True, blank=False)
-    tagline = models.CharField(max_length=255, verbose_name="Organization Tagline", null=True, blank=True)
-    accreditation = models.CharField(max_length=255, blank=True, null=True)
-    established_year = models.DateField(null=True, blank=True)
+    """
+    Represents an independent healthcare organization.
 
-    phone = PhoneNumberField(region='US', null=True, blank=False)
-    email = models.EmailField(max_length=255, null=True, blank=False)
-    address = models.CharField(max_length=255, null=True, blank=False)
-    country = models.ForeignKey(Country, on_delete=models.SET_NULL, null=True)
+    A user can own multiple organizations.
+    Organization-specific access is managed through OrganizationMembership.
+    """
+
+    class VerificationStatus(models.TextChoices):
+        PENDING = "pending", _("Pending")
+        APPROVED = "approved", _("Approved")
+        REJECTED = "rejected", _("Rejected")
+
+    allowed_actions = ["list", "create", "detail", "update", "delete"]
+
+    use_modal = {
+        "create": False,
+        "update": False,
+    }
+
+    # Organization identity
+    thumbnail_image = ResizedImageField(
+        upload_to="organizations/img/logo/",
+        null=True,
+        blank=True,
+        size=[250, 250],
+        quality=75,
+        force_format="PNG",
+        crop=["middle", "center"],
+        help_text=_("Organization logo. Recommended dimensions: 250x250 pixels."),
+    )
+
+    name = models.CharField(
+        max_length=255,
+        verbose_name=_("Organization Name"),
+    )
+
+    tagline = models.CharField(
+        max_length=255,
+        blank=True,
+        null=True,
+    )
+
+    accreditation = models.CharField(
+        max_length=255,
+        blank=True,
+        null=True,
+    )
+
+    established_year = models.PositiveSmallIntegerField(
+        null=True,
+        blank=True,
+        verbose_name=_("Established Year"),
+    )
+
+    description = models.TextField(
+        verbose_name=_("Short Description"),
+        blank=True,
+        null=True,
+    )
+
+    content = HTMLField(
+        verbose_name=_("Detailed Description"),
+        blank=True,
+        null=True,
+    )
+
+    # Contact information
+    phone = PhoneNumberField(
+        region="US",
+        null=True,
+        blank=True,
+    )
+
+    email = models.EmailField(
+        max_length=255,
+        null=True,
+        blank=True,
+    )
+
+    address = models.CharField(
+        max_length=255,
+        null=True,
+        blank=True,
+    )
+
+    country = models.ForeignKey(
+        Country,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="organizations",
+    )
+
     state = ChainedForeignKey(
         Region,
         chained_field="country",
@@ -75,8 +116,10 @@ class Organization(models.Model):
         sort=True,
         null=True,
         blank=True,
-        on_delete=models.SET_NULL
+        on_delete=models.SET_NULL,
+        related_name="organizations",
     )
+
     city = ChainedForeignKey(
         City,
         chained_field="state",
@@ -86,87 +129,236 @@ class Organization(models.Model):
         sort=True,
         null=True,
         blank=True,
-        on_delete=models.SET_NULL
+        on_delete=models.SET_NULL,
+        related_name="organizations",
     )
 
-    license_number = models.CharField(max_length=200, null=True, blank=True)
-    license_expiry_date = models.DateField(null=True, blank=True)
-    license_document = models.FileField(upload_to='org_licenses/', blank=True, null=True)
-    verification_status = models.CharField(max_length=20, choices=[
-        ('pending', 'Pending'),
-        ('approved', 'Approved'),
-        ('rejected', 'Rejected'),
-    ], default='pending')
-    verification_notes = models.TextField(blank=True, null=True)
-    other_documents = models.FileField(upload_to='org_documents/', blank=True, null=True)
+    # Legal and verification information
+    license_number = models.CharField(
+        max_length=200,
+        blank=True,
+        null=True,
+    )
 
-    description = models.TextField(verbose_name="Organization short description", null=True, blank=True)
-    content = HTMLField(verbose_name="Organization detailed down description", null=True, blank=True)
+    license_expiry_date = models.DateField(
+        blank=True,
+        null=True,
+    )
+
+    license_document = models.FileField(
+        upload_to="organizations/licenses/",
+        blank=True,
+        null=True,
+    )
+
+    other_documents = models.FileField(
+        upload_to="organizations/documents/",
+        blank=True,
+        null=True,
+    )
+
+    verification_status = models.CharField(
+        max_length=20,
+        choices=VerificationStatus.choices,
+        default=VerificationStatus.PENDING,
+        db_index=True,
+    )
+
+    verification_notes = models.TextField(
+        blank=True,
+        null=True,
+    )
+
+    # Primary organization administrator.
+    # ForeignKey allows one user to own multiple organizations.
+    # Keep the field name to preserve existing ownership data.
+    owned_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name="organizations",
+        verbose_name=_("Primary Administrator"),
+        help_text=_("Primary administrator responsible for this organization."),
+    )
+
+    # Organization status
+    is_active = models.BooleanField(
+        default=True,
+        db_index=True,
+    )
+
+    is_completed = models.BooleanField(
+        default=False,
+    )
+
+    # Internal administration notes
     note = models.TextField(
-        help_text="Write an important note for this organizations, only for administration use",
-        null=True, blank=True
+        blank=True,
+        null=True,
+        help_text=_("Internal notes visible to platform administrators."),
     )
 
-    owned_by = models.OneToOneField(get_user_model(), on_delete=models.CASCADE, related_name='organizations')
+    # Timestamps
+    created_on = models.DateTimeField(
+        auto_now_add=True,
+    )
 
-    is_active = models.BooleanField(default=True)
-    is_completed = models.BooleanField(default=False)
-    created_on = models.DateTimeField(auto_now_add=True)
-    updated_on = models.DateTimeField(auto_now=True)
+    updated_on = models.DateTimeField(
+        auto_now=True,
+    )
 
     class Meta:
-        ordering = ['-created_on']
+        ordering = ["-created_on"]
+        verbose_name = _("Organization")
+        verbose_name_plural = _("Organizations")
+
+        indexes = [
+            models.Index(
+                fields=["is_active", "verification_status"],
+                name="org_active_verify_idx",
+            ),
+        ]
 
     def __str__(self):
-        return self.name or "Unnamed Organization"
+        return self.name or f"Organization #{self.pk}"
 
-    def get_department_count(self):
-        """Return the number of unique departments in this organizations"""
-        return self.doctors.values('doctor_department').distinct().count()
+    @property
+    def get_display_fields(self):
+        return [
+            "thumbnail_image",
+            "name",
+            "tagline",
+            "email",
+            "phone",
+            "city",
+            "state",
+            "country",
+            "owned_by",
+            "verification_status",
+            "is_active",
+            "is_completed",
+            "created_on",
+        ]
 
-    def get_active_doctors_count(self):
-        """Return the number of active doctors in this organizations"""
-        return self.doctors.filter(is_active=True).count()
-
-    def delete(self, using=None, keep_parents=False):
-        User = get_user_model()
-        User.objects.filter(organization=self).delete()
-        return super().delete(using=using, keep_parents=keep_parents)
+    def get_action_urls(self, user):
+        include_create = isinstance(self, type)
+        return get_action_urls(self, user, include_create)
 
 
 class OrganizationMember(models.Model):
-    MEMBER_TYPE = (
-        ('owner', 'Owner'),
-        ('doctor', 'Doctor'),
-        ('pharmacist', 'Pharmacist'),
-        ('biller', 'Biller'),
-        ('patient', 'Patient'),
-    )
+    """
+    Connects a global platform user to an organization.
+
+    The same user may have different roles in different organizations.
+    """
+
+    class Role(models.TextChoices):
+        PRIMARY_ADMIN = "primary_admin", _("Primary Administrator")
+        ADMIN = "admin", _("Organization Administrator")
+        MEMBER = "member", _("Organization Member")
+
     organization = models.ForeignKey(
-        "Organization",
+        Organization,
         on_delete=models.CASCADE,
         related_name="members",
-        help_text=_("Organization this member belongs to"),
     )
+
     user = models.ForeignKey(
-        User,
+        settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         related_name="organization_memberships",
-        help_text=_("User who is a member of this organizations"),
     )
+
     role = models.CharField(
-        max_length=50,
-        choices=MEMBER_TYPE,
-        default='doctor',
-        help_text=_("Role of the user within the organizations"),
+        max_length=30,
+        choices=Role.choices,
+        default=Role.MEMBER,
+        db_index=True,
     )
-    is_active = models.BooleanField(default=True)
-    joined_at = models.DateTimeField(auto_now_add=True)
+
+    # Granular organization-level permissions.
+    # Actual permission enforcement will be implemented in the
+    # organization permission mixins.
+    permissions = models.JSONField(
+        default=dict,
+        blank=True,
+        help_text=_("Additional organization-specific permissions."),
+    )
+
+    is_active = models.BooleanField(
+        default=True,
+        db_index=True,
+    )
+
+    invited_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="organization_invitations_sent",
+    )
+
+    joined_at = models.DateTimeField(
+        auto_now_add=True,
+    )
+
+    updated_at = models.DateTimeField(
+        auto_now=True,
+    )
 
     class Meta:
-        unique_together = ("organization", "user")
-        verbose_name = _("Organization Member")
-        verbose_name_plural = _("Organization Members")
+        ordering = ["-joined_at"]
+
+        verbose_name = _("Organization Membership")
+        verbose_name_plural = _("Organization Memberships")
+
+        constraints = [
+            models.UniqueConstraint(
+                fields=["organization", "user"],
+                name="unique_org_user_membership",
+            ),
+
+            # An organization cannot have two Primary Admin memberships.
+            models.UniqueConstraint(
+                fields=["organization"],
+                condition=Q(role="primary_admin"),
+                name="unique_org_primary_admin",
+            ),
+        ]
+
+        indexes = [
+            models.Index(
+                fields=["organization", "is_active"],
+                name="org_member_active_idx",
+            ),
+            models.Index(
+                fields=["user", "is_active"],
+                name="user_member_active_idx",
+            ),
+        ]
 
     def __str__(self):
-        return f"{self.user.get_full_name()} - {self.organization.name} ({self.role})"
+        return (
+            f"{self.user} - {self.organization} "
+            f"({self.get_role_display()})"
+        )
+
+    @property
+    def get_display_fields(self):
+        return [
+            "user",
+            "organization",
+            "role",
+            "is_active",
+            "invited_by",
+            "joined_at",
+        ]
+
+    def get_action_urls(self, user):
+        include_create = isinstance(self, type)
+        return get_action_urls(self, user, include_create)
+
+
+# Backward-compatible naming for existing references.
+# The actual Django model remains OrganizationMember so its
+# existing database table and migration identity are preserved.
+OrganizationMembership = OrganizationMember
