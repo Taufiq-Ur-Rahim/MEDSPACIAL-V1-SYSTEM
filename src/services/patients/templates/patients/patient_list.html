@@ -1,0 +1,186 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Patients | MedSpatial{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1">Patients</h2>
+            <p class="text-muted mb-0">
+                Manage registered patients and their profiles.
+            </p>
+        </div>
+
+        <a href="{% url 'patients:patient_create' %}"
+           class="btn btn-primary">
+            <i class="bi bi-person-plus me-1"></i>
+            Register Patient
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <form method="get">
+                <div class="row g-3 align-items-end">
+
+                    {% for field in filter_form %}
+                    <div class="col-md-3">
+                        <label class="form-label">
+                            {{ field.label }}
+                        </label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <div class="text-danger small">
+                                {{ field.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+
+                    <div class="col-md-3 d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-search me-1"></i>
+                            Filter
+                        </button>
+
+                        <a href="{% url 'patients:patient_list' %}"
+                           class="btn btn-outline-secondary">
+                            Reset
+                        </a>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0">Patient Records</h5>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Patient</th>
+                        <th>Patient Number</th>
+                        <th>Organization</th>
+                        <th>Gender</th>
+                        <th>Phone</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for patient in patients %}
+                    <tr>
+                        <td>
+                            <div class="fw-semibold">
+                                {{ patient.full_name }}
+                            </div>
+                            <small class="text-muted">
+                                {{ patient.email|default:"No email" }}
+                            </small>
+                        </td>
+
+                        <td>{{ patient.patient_number }}</td>
+
+                        <td>{{ patient.organization }}</td>
+
+                        <td>{{ patient.get_gender_display }}</td>
+
+                        <td>{{ patient.phone_number|default:"—" }}</td>
+
+                        <td>
+                            {% if patient.status == "ACTIVE" %}
+                                <span class="badge bg-success">Active</span>
+                            {% else %}
+                                <span class="badge bg-secondary">
+                                    {{ patient.get_status_display }}
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td class="text-end">
+                            <div class="btn-group btn-group-sm">
+                                <a href="{% url 'patients:patient_detail' patient.pk %}"
+                                   class="btn btn-outline-primary"
+                                   title="View">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+
+                                <a href="{% url 'patients:patient_update' patient.pk %}"
+                                   class="btn btn-outline-secondary"
+                                   title="Edit">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+
+                                {% if patient.status == "ACTIVE" %}
+                                <a href="{% url 'patients:patient_delete' patient.pk %}"
+                                   class="btn btn-outline-danger"
+                                   title="Deactivate">
+                                    <i class="bi bi-person-x"></i>
+                                </a>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center py-5">
+                            <i class="bi bi-people display-5 text-muted"></i>
+                            <h6 class="mt-3">No patients found</h6>
+                            <p class="text-muted mb-0">
+                                Register a patient or adjust your filters.
+                            </p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if is_paginated %}
+        <div class="card-footer bg-white">
+            <nav aria-label="Patient pagination">
+                <ul class="pagination justify-content-end mb-0">
+
+                    {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link"
+                           href="?{% if request.GET.urlencode %}{{ request.GET.urlencode }}&{% endif %}page={{ page_obj.previous_page_number }}">
+                            Previous
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    <li class="page-item disabled">
+                        <span class="page-link">
+                            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                        </span>
+                    </li>
+
+                    {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link"
+                           href="?{% if request.GET.urlencode %}{{ request.GET.urlencode }}&{% endif %}page={{ page_obj.next_page_number }}">
+                            Next
+                        </a>
+                    </li>
+                    {% endif %}
+
+                </ul>
+            </nav>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

@@ -30,6 +30,7 @@ urlpatterns += [
     path('', include("src.services.organizations.urls"), name="organizations"),
     path('', include("src.services.doctors.urls"), name="doctors"),
     path('', include("src.services.technicians.urls"), name="technicians"),
+    path('', include("src.services.patients.urls"), name="patients"),
     # path('inbox/notifications/', include('notifications.urls', namespace='notifications')),
 
 ]

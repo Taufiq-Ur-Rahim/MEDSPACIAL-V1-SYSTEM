@@ -1,0 +1,195 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ patient.full_name }} | Patient Profile{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div>
+            <a href="{% url 'patients:patient_list' %}"
+               class="text-decoration-none">
+                <i class="bi bi-arrow-left"></i> Back to Patients
+            </a>
+
+            <h2 class="mt-2 mb-1">{{ patient.full_name }}</h2>
+
+            <p class="text-muted mb-0">
+                Patient Number: {{ patient.patient_number }}
+            </p>
+        </div>
+
+        <div class="d-flex gap-2">
+            <a href="{% url 'patients:patient_update' patient.pk %}"
+               class="btn btn-outline-primary">
+                <i class="bi bi-pencil me-1"></i> Edit Profile
+            </a>
+
+            {% if patient.status == "ACTIVE" %}
+            <a href="{% url 'patients:patient_delete' patient.pk %}"
+               class="btn btn-outline-danger">
+                <i class="bi bi-person-x me-1"></i> Deactivate
+            </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Personal Information</h5>
+                </div>
+
+                <div class="card-body">
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <small class="text-muted">Full Name</small>
+                            <div class="fw-semibold">{{ patient.full_name }}</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted">Date of Birth</small>
+                            <div>{{ patient.date_of_birth|default:"—" }}</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted">Age</small>
+                            <div>{{ patient.age|default:"—" }}</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted">Gender</small>
+                            <div>{{ patient.get_gender_display }}</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted">Blood Group</small>
+                            <div>{{ patient.get_blood_group_display|default:"—" }}</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted">Organization</small>
+                            <div>{{ patient.organization }}</div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Contact Information</h5>
+                </div>
+
+                <div class="card-body">
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <small class="text-muted">Email</small>
+                            <div>{{ patient.email|default:"—" }}</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted">Primary Phone</small>
+                            <div>{{ patient.phone|default:"—" }}</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted">Alternate Phone</small>
+                            <div>{{ patient.alternate_phone|default:"—" }}</div>
+                        </div>
+
+                        <div class="col-12">
+                            <small class="text-muted">Address</small>
+                            <div>{{ patient.address|default:"—" }}</div>
+                            <div class="text-muted small">
+                                {{ patient.city }}
+                                {% if patient.state %}, {{ patient.state }}{% endif %}
+                                {% if patient.postal_code %} {{ patient.postal_code }}{% endif %}
+                                {% if patient.country %}, {{ patient.country }}{% endif %}
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Medical Information</h5>
+                </div>
+
+                <div class="card-body">
+                    <h6>Known Allergies</h6>
+                    <p class="text-muted">
+                        {{ patient.known_allergies|default:"No allergies recorded."|linebreaksbr }}
+                    </p>
+
+                    <hr>
+
+                    <h6>Medical Notes</h6>
+                    <p class="text-muted mb-0">
+                        {{ patient.medical_notes|default:"No medical notes recorded."|linebreaksbr }}
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-lg-4">
+
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Patient Status</h5>
+                </div>
+
+                <div class="card-body">
+                    {% if patient.status == "ACTIVE" %}
+                        <span class="badge bg-success">Active</span>
+                    {% else %}
+                        <span class="badge bg-secondary">
+                            {{ patient.get_status_display }}
+                        </span>
+                    {% endif %}
+
+                    <hr>
+
+                    <small class="text-muted">Registered On</small>
+                    <div>{{ patient.created_at|date:"M d, Y H:i" }}</div>
+
+                    <small class="text-muted d-block mt-3">Last Updated</small>
+                    <div>{{ patient.updated_at|date:"M d, Y H:i" }}</div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Emergency Contact</h5>
+                </div>
+
+                <div class="card-body">
+                    <div class="fw-semibold">
+                        {{ patient.emergency_contact_name|default:"Not provided" }}
+                    </div>
+
+                    <div class="text-muted small">
+                        {{ patient.emergency_contact_relationship }}
+                    </div>
+
+                    <div class="mt-2">
+                        {{ patient.emergency_contact_phone|default:"—" }}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}
