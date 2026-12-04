@@ -79,28 +79,32 @@ INSTALLED_APPS = [
     'dj_rest_auth.registration',
     'drf_yasg',
 
-    # YOUR APPS
-    'src.services.accounts',
+    # SRC APPS
     'src.core.apps.CoreConfig',
+    'src.website.apps.WebsiteConfig',
+
+    # SRC.SERVICES APPS
+    'src.services.accounts',
     'src.services.users.apps.UsersConfig',
     'src.services.doctors.apps.DoctorsConfig',
-    'src.services.students.apps.StudentsConfig',
-    'src.services.teachers.apps.TeachersConfig',
-    'src.services.messages.apps.MessagesConfig',
     'src.services.organizations.apps.OrganizationsConfig',
-    'src.services.finance.apps.FinanceConfig',
-    'src.services.ai_assistants.apps.AI_AssistantsConfig',
     'src.services.analytics.apps.AnalyticsConfig',
+    'src.services.audit.apps.AuditConfig',
+    'src.services.imaging.apps.ImagingConfig',
+    'src.services.patients.apps.PatientsConfig',
+    'src.services.reports.apps.ReportsConfig',
+    'src.services.studies.apps.StudiesConfig',
+    'src.services.technicians.apps.TechniciansConfig',
 
-    # WEB APPS
+    # SRC.WEB APPS
     'src.apps.whisper.apps.WhisperConfig',
     'src.apps.stripe.apps.StripeConfig',
-    'src.apps.chatbot.apps.ChatbotConfig',
-    'src.apps.website.apps.WebsiteConfig',
 
     # mailchimp
     'mailchimp_transactional',
 ]
+
+
 # MAILCHIMP SETTINGS
 MAILCHIMP_API_KEY = env('MAILCHIMP_API_KEY')
 MAILCHIMP_FROM_EMAIL = env('MAILCHIMP_FROM_EMAIL')
