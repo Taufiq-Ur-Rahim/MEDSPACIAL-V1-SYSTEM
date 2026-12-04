@@ -54,7 +54,6 @@ The doctor-facing AI assistant is a separate platform capability; it is not coun
 | Organization Admin | Manages their hospital's organization membership and relevant organization-level settings and access. |
 | Doctor | Reviews assigned studies, examines imaging and AI outputs, uses visualization and reports, and may use the context-aware assistant as a support tool. |
 | Technician | Receives or processes assigned CT/MR studies, uploads imaging data, and monitors the technical preparation and processing workflow. |
-| Patient | A patient record associated with a hospital and its studies. A patient does not need a MedSpatial login account in the current scope. |
 
 Authorization must be enforced on the server, not only by hiding interface controls. Organization membership and role determine access to organization-owned records and actions.
 
