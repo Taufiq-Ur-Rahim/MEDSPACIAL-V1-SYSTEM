@@ -1,182 +1,341 @@
 
 document.addEventListener("DOMContentLoaded", function () {
+    "use strict";
+
     const form = document.getElementById("organizationSignupForm");
 
-    if (!form) return;
+    if (!form) {
+        return;
+    }
 
-    const steps = Array.from(form.querySelectorAll(".wizard-step"));
+    const steps = Array.from(
+        form.querySelectorAll(".wizard-step")
+    );
+
     const progressItems = Array.from(
         document.querySelectorAll(".wizard-progress-item")
     );
 
+    const nextButtons = form.querySelectorAll(".wizard-next");
+    const previousButtons = form.querySelectorAll(".wizard-previous");
+    const editButtons = document.querySelectorAll("[data-edit-step]");
+
+    const submitButton = document.getElementById(
+        "createOrganizationButton"
+    );
+
     let currentStep = 1;
 
-    function getFieldValue(name) {
-        const field = form.elements.namedItem(name);
+    function getField(name) {
+        return form.elements.namedItem(name);
+    }
 
-        if (!field) return "";
+    function getValue(name) {
+        const field = getField(name);
+
+        if (!field) {
+            return "";
+        }
 
         return String(field.value || "").trim();
     }
 
+    function setReviewValue(name, value) {
+        const target = document.querySelector(
+            '[data-review="' + name + '"]'
+        );
+
+        if (target) {
+            target.textContent = value || "Not provided";
+        }
+    }
+
     function updateReview() {
-        const firstName = getFieldValue("first_name");
-        const lastName = getFieldValue("last_name");
+        const firstName = getValue("first_name");
+        const lastName = getValue("last_name");
 
-        const values = {
-            full_name: [firstName, lastName].filter(Boolean).join(" "),
-            email: getFieldValue("email"),
-            organization_name: getFieldValue("organization_name"),
-            organization_email: getFieldValue("organization_email"),
-            organization_phone: getFieldValue("organization_phone"),
-            organization_address: getFieldValue("organization_address")
-        };
+        const organizationEmail = getValue("organization_email");
+        const administratorEmail = getValue("email");
 
-        Object.entries(values).forEach(function ([key, value]) {
-            const target = document.querySelector(
-                '[data-review="' + key + '"]'
+        setReviewValue(
+            "full_name",
+            [firstName, lastName].filter(Boolean).join(" ")
+        );
+
+        setReviewValue("email", administratorEmail);
+
+        setReviewValue(
+            "organization_name",
+            getValue("organization_name")
+        );
+
+        setReviewValue(
+            "organization_email",
+            organizationEmail || administratorEmail + " (administrator email)"
+        );
+
+        setReviewValue(
+            "organization_phone",
+            getValue("organization_phone")
+        );
+
+        setReviewValue(
+            "organization_address",
+            getValue("organization_address")
+        );
+    }
+
+    function updateProgress(stepNumber) {
+        progressItems.forEach(function (item) {
+            const itemStep = Number(item.dataset.progress);
+
+            item.classList.toggle(
+                "is-active",
+                itemStep === stepNumber
             );
 
-            if (target) {
-                target.textContent = value || "Not provided";
-            }
+            item.classList.toggle(
+                "is-complete",
+                itemStep < stepNumber
+            );
         });
     }
 
     function showStep(stepNumber) {
+        if (stepNumber < 1 || stepNumber > steps.length) {
+            return;
+        }
+
         currentStep = stepNumber;
 
         steps.forEach(function (step) {
-            const isActive = Number(step.dataset.step) === stepNumber;
+            const isActive =
+                Number(step.dataset.step) === stepNumber;
+
             step.classList.toggle("is-active", isActive);
+            step.setAttribute("aria-hidden", String(!isActive));
         });
 
-        progressItems.forEach(function (item) {
-            const itemStep = Number(item.dataset.progress);
-
-            item.classList.toggle("is-active", itemStep === stepNumber);
-            item.classList.toggle("is-complete", itemStep < stepNumber);
-        });
+        updateProgress(stepNumber);
 
         if (stepNumber === 3) {
             updateReview();
         }
 
-        const heading = steps[stepNumber - 1]?.querySelector("h3");
+        const heading = steps[stepNumber - 1].querySelector("h3");
 
         if (heading) {
             heading.setAttribute("tabindex", "-1");
             heading.focus({ preventScroll: true });
+        }
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+    function clearFieldState(field) {
+        field.classList.remove("wizard-invalid");
+        field.removeAttribute("aria-invalid");
+
+        const wrapper = field.closest(".auth-field");
+
+        if (wrapper) {
+            wrapper.classList.remove("has-wizard-error");
+        }
+    }
+
+    function markFieldInvalid(field) {
+        field.classList.add("wizard-invalid");
+        field.setAttribute("aria-invalid", "true");
+
+        const wrapper = field.closest(".auth-field");
+
+        if (wrapper) {
+            wrapper.classList.add("has-wizard-error");
         }
     }
 
     function validateStep(stepNumber) {
         const step = steps[stepNumber - 1];
 
-        if (!step) return false;
+        if (!step) {
+            return false;
+        }
 
         const fields = Array.from(
             step.querySelectorAll("input, select, textarea")
         );
 
-        let firstInvalid = null;
+        let firstInvalidField = null;
 
         fields.forEach(function (field) {
-            field.classList.remove("wizard-invalid");
+            clearFieldState(field);
 
-            if (field.type === "hidden" || field.disabled) return;
-
-            const value = String(field.value || "").trim();
-            let invalid = false;
-
-            if (field.required && !value) {
-                invalid = true;
+            if (
+                field.type === "hidden" ||
+                field.disabled
+            ) {
+                return;
             }
 
-            if (field.type === "email" && value) {
-                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                invalid = invalid || !emailPattern.test(value);
-            }
+            if (!field.checkValidity()) {
+                markFieldInvalid(field);
 
-            if (field.name === "password2" && value) {
-                const password1 = form.elements.namedItem("password1");
-
-                if (password1 && value !== password1.value) {
-                    invalid = true;
+                if (!firstInvalidField) {
+                    firstInvalidField = field;
                 }
-            }
-
-            if (invalid) {
-                field.classList.add("wizard-invalid");
-                if (!firstInvalid) firstInvalid = field;
             }
         });
 
-        if (firstInvalid) {
-            firstInvalid.focus();
-            firstInvalid.scrollIntoView({
-                behavior: "smooth",
-                block: "center"
-            });
+        // Confirm password fields match before proceeding.
+        if (stepNumber === 1) {
+            const password1 = getField("password1");
+            const password2 = getField("password2");
+
+            if (
+                password1 &&
+                password2 &&
+                password1.value &&
+                password2.value &&
+                password1.value !== password2.value
+            ) {
+                markFieldInvalid(password2);
+
+                password2.setCustomValidity(
+                    "The passwords do not match."
+                );
+
+                if (!firstInvalidField) {
+                    firstInvalidField = password2;
+                }
+            }
+        }
+
+        if (firstInvalidField) {
+            firstInvalidField.focus();
+
+            if (typeof firstInvalidField.reportValidity === "function") {
+                firstInvalidField.reportValidity();
+            }
+
             return false;
         }
 
         return true;
     }
 
-    form.querySelectorAll(".wizard-next").forEach(function (button) {
-        button.addEventListener("click", function () {
-            if (!validateStep(currentStep)) return;
+    // Remove the custom password mismatch message as the user edits.
+    ["password1", "password2"].forEach(function (name) {
+        const field = getField(name);
 
-            if (currentStep < steps.length) {
-                showStep(currentStep + 1);
+        if (!field) {
+            return;
+        }
+
+        field.addEventListener("input", function () {
+            const password2 = getField("password2");
+
+            if (password2) {
+                password2.setCustomValidity("");
+                clearFieldState(password2);
             }
         });
     });
 
-    form.querySelectorAll(".wizard-previous").forEach(function (button) {
+    // Continue to the next step.
+    nextButtons.forEach(function (button) {
         button.addEventListener("click", function () {
-            if (currentStep > 1) {
-                showStep(currentStep - 1);
+            if (!validateStep(currentStep)) {
+                return;
             }
+
+            showStep(currentStep + 1);
         });
     });
 
-    document.querySelectorAll("[data-edit-step]").forEach(function (button) {
+    // Return to the previous step.
+    previousButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+            showStep(currentStep - 1);
+        });
+    });
+
+    // Allow the user to edit details from the review page.
+    editButtons.forEach(function (button) {
         button.addEventListener("click", function () {
             const targetStep = Number(button.dataset.editStep);
 
-            if (targetStep >= 1 && targetStep <= steps.length) {
-                showStep(targetStep);
-            }
+            showStep(targetStep);
         });
     });
 
     /*
-     * If Django returns the form with validation errors, open the step
-     * containing the first invalid field so the user can correct it.
+     * If Django returns validation errors after submission,
+     * automatically open the step containing the invalid field.
      */
-    const invalidField = form.querySelector(
-        ".is-invalid, .wizard-invalid, .error"
-    );
+    function findServerErrorStep() {
+        const fieldWrappers = Array.from(
+            form.querySelectorAll(".auth-field[data-field-name]")
+        );
 
-    if (invalidField) {
-        const containingStep = invalidField.closest(".wizard-step");
+        for (const wrapper of fieldWrappers) {
+            const hasError =
+                wrapper.querySelector(
+                    ".invalid-feedback, .errorlist, .is-invalid"
+                ) ||
+                wrapper.classList.contains("has-error");
 
-        if (containingStep) {
-            showStep(Number(containingStep.dataset.step));
+            if (hasError) {
+                const step = wrapper.closest(".wizard-step");
+
+                if (step) {
+                    return Number(step.dataset.step);
+                }
+            }
         }
+
+        // Also handle Django error classes applied directly to fields.
+        const invalidField = form.querySelector(
+            ".wizard-invalid, .is-invalid"
+        );
+
+        if (invalidField) {
+            const step = invalidField.closest(".wizard-step");
+
+            if (step) {
+                return Number(step.dataset.step);
+            }
+        }
+
+        return null;
     }
 
-    form.addEventListener("submit", function () {
-        const submitButton = form.querySelector('button[type="submit"]');
+    const serverErrorStep = findServerErrorStep();
+
+    if (serverErrorStep) {
+        showStep(serverErrorStep);
+    } else {
+        showStep(1);
+    }
+
+    // Prevent repeated clicks while the final registration is submitted.
+    form.addEventListener("submit", function (event) {
+        if (!validateStep(1) || !validateStep(2)) {
+            event.preventDefault();
+
+            const firstStepInvalid = !validateStep(1);
+
+            showStep(firstStepInvalid ? 1 : 2);
+
+            return;
+        }
 
         if (submitButton) {
             submitButton.disabled = true;
-            submitButton.dataset.originalText = submitButton.textContent.trim();
-            submitButton.textContent = "Creating organization...";
+            submitButton.innerHTML =
+                'Creating organization <i class="ri-loader-4-line"></i>';
         }
     });
-
-    showStep(currentStep);
 });
