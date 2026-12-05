@@ -1,1 +1,224 @@
+
 {% load static %}
+
+<section class="gt-footer-section-3 footer-3">
+
+    <!-- Footer Decoration -->
+    <div class="footer-dot">
+        <img
+            src="{% static 'website/img/new-add/footer-dot.png' %}"
+            alt=""
+            aria-hidden="true"
+        >
+    </div>
+
+    <!-- Call To Action -->
+    <div class="gt-cta-section-3 before-white">
+        <div class="container">
+
+            <div
+                class="gt-cta-wrapper-3 bg-cover"
+                style="background-image: url('{% static 'website/img/home-3/cta-bg.jpg' %}');"
+            >
+
+                <div class="row align-items-center gy-4">
+
+                    <div class="col-lg-8">
+                        <h2 class="text-white">
+                            Explore Medical Imaging in a New Dimension.
+                        </h2>
+
+                        <p class="text-white mb-0">
+                            Discover AI-assisted processing,
+                            interactive 3D anatomy visualization,
+                            and spatial medical imaging.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-4 text-lg-end">
+                        <a
+                            href="{% url 'account_signup' %}"
+                            class="gt-theme-btn"
+                        >
+                            Get Started
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Widgets -->
+    <div class="container">
+
+        <div class="gt-footer-widget-wrapper style-2 style-3">
+
+            <div class="row justify-content-between">
+
+                <!-- About -->
+                <div class="col-xxl-4 col-xl-6 col-lg-6 col-md-8 col-sm-12">
+
+                    <div class="gt-footer-widget-items">
+
+                        <div class="gt-widget-head">
+                            <h3>About MedSpatial</h3>
+                        </div>
+
+                        <div class="gt-footer-content">
+
+                            <p>
+                                MedSpatial is an AI-assisted medical imaging
+                                and spatial anatomy visualization platform.
+                                It brings medical imaging workflows,
+                                CT processing, anatomical segmentation,
+                                and interactive 3D visualization together
+                                in one integrated environment.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Platform -->
+                <div class="col-xxl-2 col-xl-3 col-lg-3 col-md-4 col-sm-6">
+
+                    <div class="gt-footer-widget-items">
+
+                        <div class="gt-widget-head">
+                            <h3>Platform</h3>
+                        </div>
+
+                        <ul class="gt-list-area">
+
+                            <li>
+                                <a href="{% url 'website:home' %}#capabilities">
+                                    Overview
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{% url 'website:home' %}#imaging">
+                                    Medical Imaging
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{% url 'website:home' %}#visualization">
+                                    3D Visualization
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{% url 'website:home' %}#workflow">
+                                    Workflow
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <!-- Explore -->
+                <div class="col-xxl-2 col-xl-3 col-lg-3 col-md-4 col-sm-6">
+
+                    <div class="gt-footer-widget-items">
+
+                        <div class="gt-widget-head">
+                            <h3>Explore</h3>
+                        </div>
+
+                        <ul class="gt-list-area">
+
+                            <li>
+                                <a href="{% url 'website:home' %}#audience">
+                                    Medical Professionals
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{% url 'website:home' %}#audience">
+                                    Medical Education
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{% url 'website:home' %}#responsible-ai">
+                                    Responsible AI
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <!-- Account -->
+                <div class="col-xxl-3 col-xl-6 col-lg-6 col-md-8 ps-xxl-5">
+
+                    <div class="gt-footer-widget-items">
+
+                        <div class="gt-widget-head">
+                            <h3>Your Workspace</h3>
+                        </div>
+
+                        <ul class="gt-list-area">
+
+                            <li>
+                                <a href="{% url 'account_login' %}">
+                                    Sign In
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{% url 'account_signup' %}">
+                                    Create Account
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="gt-footer-bottom-3">
+
+            <a
+                href="{% url 'website:home' %}"
+                class="footer-logo"
+            >
+                <img
+                    src="{% static 'website/img/logo.png' %}"
+                    height="35"
+                    alt="MedSpatial"
+                >
+            </a>
+
+            <p>
+                Copyright MedSpatial © {% now "Y" %}
+            </p>
+
+            <div class="gt-social-icon d-flex align-items-center style-home-3">
+                <span>
+                    AI-Assisted Imaging. Professional Review.
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
