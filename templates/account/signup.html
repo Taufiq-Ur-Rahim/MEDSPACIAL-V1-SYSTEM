@@ -1,94 +1,312 @@
 
-{% extends 'account/base.html' %}
-{% load i18n %}
-{% load crispy_forms_tags %}
+{% extends "base.html" %}
 {% load static %}
+{% load crispy_forms_tags %}
 
-{% block css %}
-<link rel="stylesheet" href="{% static 'medspatial/css/auth.css' %}">
+{% block subtitle %}
+    Organization Registration
 {% endblock %}
 
-{% block subtitle %}Create Organization Account{% endblock %}
 
-{% block only-body %}
+{% block css %}
 
-<div class="ms-auth-page">
-    <div class="ms-auth-container">
+<style>
+    :root {
+        --primary: #0056b3;
+        --primary-dark: #004494;
+        --border-radius: 12px;
+        --box-shadow: 0 4px 22px rgba(0, 0, 0, 0.09);
+    }
 
-        <a class="ms-auth-brand" href="{% url 'website:home' %}">
-            <span class="ms-brand-symbol">M</span>
-            <span>Med<span>Spatial</span></span>
-        </a>
+    .signup-wrapper {
+        min-height: calc(100vh - 100px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 18px;
+    }
 
-        <div class="ms-auth-card ms-auth-card-wide">
+    .signup-card {
+        width: 100%;
+        max-width: 1300px;
+        background: linear-gradient(135deg, #e3f0fa 60%, #f6fbff 100%);
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        display: flex;
+        overflow: hidden;
+    }
 
-            <div class="ms-auth-heading">
-                <h1>Create your workspace</h1>
+    .signup-left,
+    .signup-right {
+        flex: 1 1 50%;
+        min-width: 300px;
+    }
+
+    .signup-left {
+        position: relative;
+        min-height: 650px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 50px;
+        background: linear-gradient(145deg, #e3f0fa, #d1e7f7);
+        text-align: center;
+    }
+
+    .signup-illustration {
+        max-width: 440px;
+    }
+
+    .signup-illustration .main-icon {
+        font-size: 110px;
+        color: var(--primary);
+        margin-bottom: 25px;
+        display: block;
+    }
+
+    .signup-illustration h3 {
+        font-size: 30px;
+        font-weight: 700;
+        color: #123b62;
+        margin-bottom: 15px;
+    }
+
+    .signup-illustration p {
+        font-size: 16px;
+        color: #455a70;
+        line-height: 1.7;
+    }
+
+    .signup-feature {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 16px;
+        color: #234d70;
+    }
+
+    .signup-feature i {
+        color: var(--primary);
+        font-size: 20px;
+    }
+
+    .signup-right {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 52px 40px;
+        background: rgba(255, 255, 255, 0.95);
+    }
+
+    .logo-container {
+        margin-bottom: 16px;
+    }
+
+    .logo-container img {
+        max-width: 90px;
+    }
+
+    .signup-title {
+        font-weight: 700;
+        font-size: 28px;
+        margin-bottom: 10px;
+        color: var(--primary);
+    }
+
+    .signup-desc {
+        font-size: 16px;
+        color: #444;
+        margin-bottom: 25px;
+        line-height: 1.6;
+    }
+
+    .form-box {
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 2px 14px rgba(0, 86, 179, 0.07);
+        padding: 28px 24px;
+        width: 100%;
+        max-width: 520px;
+        margin: 0 auto;
+    }
+
+    .form-box h4 {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 18px;
+        text-align: center;
+    }
+
+    .form-box .btn-primary {
+        background: var(--primary);
+        border-color: var(--primary);
+        border-radius: 10px;
+        font-weight: 700;
+        margin-top: 14px;
+        width: 100%;
+        padding: 11px;
+    }
+
+    .form-box .btn-primary:hover {
+        background: var(--primary-dark);
+        border-color: var(--primary-dark);
+    }
+
+    .signup-login-link {
+        text-align: center;
+        margin-top: 20px;
+        color: #555;
+    }
+
+    @media (max-width: 992px) {
+        .signup-card {
+            flex-direction: column;
+        }
+
+        .signup-left {
+            min-height: 300px;
+            padding: 35px 20px;
+        }
+
+        .signup-right {
+            padding: 28px 20px;
+        }
+
+        .signup-illustration .main-icon {
+            font-size: 75px;
+        }
+
+        .signup-illustration h3 {
+            font-size: 24px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .signup-title {
+            font-size: 22px;
+        }
+
+        .signup-desc {
+            font-size: 14px;
+        }
+
+        .form-box h4 {
+            font-size: 18px;
+        }
+
+        .signup-left {
+            min-height: 250px;
+        }
+    }
+</style>
+
+{% endblock css %}
+
+
+{% block content %}
+
+<div class="signup-wrapper register-wrapper">
+
+    <div class="signup-card">
+
+        <!-- Registration introduction -->
+        <div class="signup-left">
+
+            <div class="signup-illustration">
+
+                <i class="ri-hospital-line main-icon"></i>
+
+                <h3>Build Your Medical Workspace</h3>
+
                 <p>
-                    Register your account and organization
-                    to get started with MedSpatial.
-                </p>
-            </div>
-
-            <form
-                method="POST"
-                action="{% url 'account_signup' %}"
-                autocomplete="on"
-            >
-                {% csrf_token %}
-
-                {% if form.non_field_errors %}
-                    <div class="alert alert-danger">
-                        {{ form.non_field_errors }}
-                    </div>
-                {% endif %}
-
-                <h5 class="mb-3">Administrator Information</h5>
-
-                {{ form.first_name|as_crispy_field }}
-                {{ form.last_name|as_crispy_field }}
-                {{ form.email|as_crispy_field }}
-
-                {{ form.password1|as_crispy_field }}
-                {{ form.password2|as_crispy_field }}
-
-                <hr class="my-4">
-
-                <h5 class="mb-2">Organization Information</h5>
-
-                <p class="text-muted small mb-3">
-                    Your organization will be registered
-                    under your administrator account.
+                    Register your healthcare or educational organization
+                    to access MedSpatial's medical imaging and spatial
+                    anatomy visualization platform.
                 </p>
 
-                {{ form.organization_name|as_crispy_field }}
-                {{ form.organization_email|as_crispy_field }}
-                {{ form.organization_phone|as_crispy_field }}
-                {{ form.organization_address|as_crispy_field }}
+                <div class="signup-feature">
+                    <i class="ri-shield-check-line"></i>
+                    <span>Organization-based access</span>
+                </div>
 
-                <button
-                    class="ms-auth-button"
-                    type="submit"
-                >
-                    Create Organization Account
-                </button>
+                <div class="signup-feature">
+                    <i class="ri-scan-2-line"></i>
+                    <span>Medical imaging management</span>
+                </div>
 
-            </form>
+                <div class="signup-feature">
+                    <i class="ri-brain-line"></i>
+                    <span>AI-assisted imaging workflows</span>
+                </div>
 
-            <div class="ms-auth-footer">
-                Already have an account?
-                <a href="{% url 'account_login' %}">
-                    Sign in
-                </a>
             </div>
 
         </div>
 
-        <p class="ms-auth-copyright">
-            © {% now "Y" %} MedSpatial. All rights reserved.
-        </p>
+
+        <!-- Registration form -->
+        <div class="signup-right">
+
+            <div class="logo-container">
+
+                <img
+                    src="{% static 'website/img/logo.png' %}"
+                    alt="MedSpatial Logo"
+                >
+
+            </div>
+
+
+            <div class="signup-title">
+                Register Your Organization
+            </div>
+
+            <div class="signup-desc">
+
+                Create your organization's MedSpatial account.
+                The organization registration process will establish
+                your initial administrative access.
+
+            </div>
+
+
+            <div class="form-box">
+
+                <h4>Organization Registration</h4>
+
+                <form
+                    action="{% url 'account_signup' %}"
+                    method="post"
+                >
+
+                    {% csrf_token %}
+
+                    {{ form|crispy }}
+
+                    <button type="submit" class="btn btn-primary">
+                        Create Organization Account
+                    </button>
+
+                </form>
+
+                <div class="signup-login-link">
+
+                    Already registered?
+
+                    <a href="{% url 'account_login' %}">
+                        Sign in
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
 
     </div>
+
 </div>
 
-{% endblock only-body %}
+{% endblock content %}

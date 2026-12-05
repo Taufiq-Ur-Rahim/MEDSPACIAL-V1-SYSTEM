@@ -3,107 +3,157 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="MedSpatial">
+    <meta name="description" content="{% block meta_description %}MedSpatial brings medical imaging workflows, AI-assisted CT processing and spatial anatomy visualization into one platform.{% endblock meta_description %}">
+    <title>{% block title %}MedSpatial | Medical Imaging and 3D Anatomy{% endblock title %}</title>
 
-    <title>{% block title %}MedSpatial — Medical Imaging Intelligence{% endblock %}</title>
-
-    <meta name="description"
-          content="MedSpatial is an AI-assisted medical imaging platform for imaging workflows, anatomical visualization and clinical collaboration.">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet">
-
-    <link rel="stylesheet" href="{% static 'medspatial/css/marketing.css' %}">
-    {% block extra_css %}{% endblock %}
+    <link rel="shortcut icon" href="{% static 'website/img/icon.png' %}">
+    <link rel="stylesheet" href="{% static 'website/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'website/css/all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'website/css/animate.css' %}">
+    <link rel="stylesheet" href="{% static 'website/css/magnific-popup.css' %}">
+    <link rel="stylesheet" href="{% static 'website/css/meanmenu.css' %}">
+    <link rel="stylesheet" href="{% static 'website/css/swiper-bundle.min.css' %}">
+    <link rel="stylesheet" href="{% static 'website/css/nice-select.css' %}">
+    <link rel="stylesheet" href="{% static 'website/css/flaticon.css' %}">
+    <link rel="stylesheet" href="{% static 'website/css/main.css' %}">
+    {% block extra_css %}{% endblock extra_css %}
 </head>
+<body class="body-bg-2">
+    <!-- GT Back To Top Start -->
+    <button id="gt-back-top" class="gt-back-to-top color-3" type="button" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
 
-<body>
-    <header class="site-header">
-        <div class="nav-container">
-            <a class="brand" href="{% url 'website:home' %}">
-                <span class="brand-mark">M</span>
-                <span>Med<span class="brand-accent">Spatial</span></span>
-            </a>
+    <!-- GT Mouse Cursor Start -->
+    <div class="mouseCursor cursor-outer color-3"></div>
+    <div class="mouseCursor cursor-inner color-3"></div>
 
-            <button class="mobile-menu-toggle"
-                    type="button"
-                    aria-label="Toggle navigation"
-                    aria-expanded="false"
-                    data-menu-toggle>
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-
-            <nav class="main-nav" data-main-nav>
-                <a href="#platform">Platform</a>
-                <a href="#solutions">Solutions</a>
-                <a href="#workflow">How it works</a>
-                <a href="#pricing">Access</a>
-            </nav>
-
-            <div class="nav-actions">
-                <a class="nav-login" href="{% url 'account_login' %}">Log in</a>
-                <a class="button button-primary button-small"
-                   href="{% url 'account_signup' %}">
-                    Get started
-                </a>
+    <!-- Mobile Offcanvas -->
+    <div class="fix-area">
+        <div class="offcanvas__info style-3">
+            <div class="offcanvas__wrapper">
+                <div class="offcanvas__content">
+                    <div class="offcanvas__top mb-5 d-flex justify-content-between align-items-center">
+                        <div class="offcanvas__logo">
+                            <a href="{% url 'website:home' %}">
+                                <img src="{% static 'website/img/logo/theme-logo-2.svg' %}" alt="MedSpatial">
+                            </a>
+                        </div>
+                        <div class="offcanvas__close">
+                            <button type="button" aria-label="Close menu"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                    <p class="text d-none d-xl-block">Explore medical imaging studies, AI-assisted processing and spatial anatomy visualization with MedSpatial.</p>
+                    <div class="mobile-menu style-2 fix mb-3"></div>
+                    <div class="offcanvas__contact pt-5">
+                        <a href="{% url 'account_signup' %}" class="gt-theme-btn">Create an account</a>
+                    </div>
+                </div>
             </div>
         </div>
-    </header>
+    </div>
+    <div class="offcanvas__overlay"></div>
 
-    <main>
-        {% block content %}{% endblock %}
-    </main>
+    {% include 'website/include/header.html' %}
 
-    <footer class="site-footer">
-        <div class="footer-container">
-            <a class="brand footer-brand" href="{% url 'website:home' %}">
-                <span class="brand-mark">M</span>
-                <span>Med<span class="brand-accent">Spatial</span></span>
-            </a>
+    <div id="smooth-wrapper">
+        <div id="smooth-content">
+            {% block content %}{% endblock content %}
 
-            <p>
-                AI-assisted medical imaging and spatial anatomy visualization.
-            </p>
+            <section class="gt-footer-section-3 footer-3">
+                <div class="footer-dot">
+                    <img src="{% static 'website/img/new-add/footer-dot.png' %}" alt="" aria-hidden="true">
+                </div>
+                <div class="gt-cta-section-3 before-white">
+                    <div class="container">
+                        <div class="gt-cta-wrapper-3 bg-cover" style="background-image: url('{% static 'website/img/home-3/cta-bg.jpg' %}');">
+                            {% block newsletter %}
+                            <div class="row align-items-center gy-4">
+                                <div class="col-lg-8">
+                                    <h2 class="text-white">Bring your imaging workflow into clearer view.</h2>
+                                    <p class="text-white mb-0">Create a workspace to explore the MedSpatial platform.</p>
+                                </div>
+                                <div class="col-lg-4 text-lg-end">
+                                    <a href="{% url 'account_signup' %}" class="gt-theme-btn">Get started <i class="fa-solid fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                            {% endblock newsletter %}
+                        </div>
+                    </div>
+                </div>
 
-            <div class="footer-links">
-                <a href="#platform">Platform</a>
-                <a href="#solutions">Solutions</a>
-                <a href="#pricing">Access</a>
-                <a href="{% url 'account_login' %}">Sign in</a>
-            </div>
-
-            <div class="footer-bottom">
-                <span>© {% now "Y" %} MedSpatial. All rights reserved.</span>
-                <span>Built for better medical imaging workflows.</span>
-            </div>
+                <div class="container">
+                    <div class="gt-footer-widget-wrapper style-2 style-3">
+                        <div class="row justify-content-between">
+                            <div class="col-xxl-4 col-xl-6 col-lg-6 col-md-8 col-sm-12">
+                                <div class="gt-footer-widget-items">
+                                    <div class="gt-widget-head"><h3>About MedSpatial</h3></div>
+                                    <div class="gt-footer-content">
+                                        <p>MedSpatial is being developed to connect medical imaging workflows with AI-assisted CT processing and interactive 3D anatomy visualization. Its tools are intended to support clinical review, not replace professional judgement.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xxl-2 col-xl-3 col-lg-3 col-md-4 col-sm-6">
+                                <div class="gt-footer-widget-items">
+                                    <div class="gt-widget-head"><h3>Platform</h3></div>
+                                    <ul class="gt-list-area">
+                                        <li><a href="{% url 'website:home' %}#workflow">How it works</a></li>
+                                        <li><a href="{% url 'website:home' %}#capabilities">Capabilities</a></li>
+                                        <li><a href="{% url 'website:home' %}#responsible-ai">Responsible AI</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-xxl-2 col-xl-3 col-lg-3 col-md-4 col-sm-6">
+                                <div class="gt-footer-widget-items">
+                                    <div class="gt-widget-head"><h3>Explore</h3></div>
+                                    <ul class="gt-list-area">
+                                        <li><a href="{% url 'website:home' %}#imaging">Imaging workflow</a></li>
+                                        <li><a href="{% url 'website:home' %}#visualization">3D visualization</a></li>
+                                        <li><a href="{% url 'website:home' %}#audience">Who it serves</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-xxl-3 col-xl-6 col-lg-6 col-md-8 ps-xxl-5">
+                                <div class="gt-footer-widget-items">
+                                    <div class="gt-widget-head"><h3>Your workspace</h3></div>
+                                    <ul class="gt-list-area">
+                                        <li><a href="{% url 'account_login' %}">Sign in</a></li>
+                                        <li><a href="{% url 'account_signup' %}">Create an account</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gt-footer-bottom-3">
+                        <a href="{% url 'website:home' %}" class="footer-logo">
+                            <img src="{% static 'website/img/logo.png' %}" height="35" alt="MedSpatial">
+                        </a>
+                        <p>Copyright MedSpatial © {% now "Y" %}</p>
+                        <div class="gt-social-icon d-flex align-items-center style-home-3">
+                            <span>AI-assisted imaging. Clinician-reviewed.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </div>
-    </footer>
+    </div>
 
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const toggle = document.querySelector("[data-menu-toggle]");
-            const nav = document.querySelector("[data-main-nav]");
-
-            if (!toggle || !nav) return;
-
-            toggle.addEventListener("click", function () {
-                const isOpen = nav.classList.toggle("is-open");
-                toggle.setAttribute("aria-expanded", String(isOpen));
-            });
-
-            nav.querySelectorAll("a").forEach(function (link) {
-                link.addEventListener("click", function () {
-                    nav.classList.remove("is-open");
-                    toggle.setAttribute("aria-expanded", "false");
-                });
-            });
-        });
-    </script>
-
-    {% block extra_js %}{% endblock %}
+    <!-- Theme JavaScript -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="{% static 'website/js/viewport.jquery.js' %}"></script>
+    <script src="{% static 'website/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'website/js/jquery.nice-select.min.js' %}"></script>
+    <script src="{% static 'website/js/jquery.waypoints.js' %}"></script>
+    <script src="{% static 'website/js/jquery.counterup.min.js' %}"></script>
+    <script src="{% static 'website/js/swiper-bundle.min.js' %}"></script>
+    <script src="{% static 'website/js/jquery.meanmenu.min.js' %}"></script>
+    <script src="{% static 'website/js/parallaxie.js' %}"></script>
+    <script src="{% static 'website/js/jquery.magnific-popup.min.js' %}"></script>
+    <script src="{% static 'website/js/wow.min.js' %}"></script>
+    <script src="{% static 'website/js/main.js' %}"></script>
+    {% block extra_js %}{% endblock extra_js %}
 </body>
 </html>

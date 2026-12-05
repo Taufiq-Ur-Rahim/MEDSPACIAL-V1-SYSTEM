@@ -1,106 +1,211 @@
 {% load core_tags %}
 {% load static %}
-<div class="page-header">
-    <div class="header-wrapper row m-0">
-        <form class="form-inline search-full col" action="#" method="get">
-            <div class="form-group w-100">
-                <div class="Typeahead Typeahead--twitterUsers">
-                    <div class="u-posRelative">
-                        <input class="demo-input Typeahead-input form-control-plaintext w-100" type="text"
-                               placeholder="Search Riho .." name="q" title="" autofocus>
-                        <div class="spinner-border Typeahead-spinner" role="status"><span
-                                class="sr-only">Loading... </span></div>
-                        <i class="close-search" data-feather="x"></i>
-                    </div>
-                    <div class="Typeahead-menu"></div>
-                </div>
-            </div>
-        </form>
 
-        <div class="header-logo-wrapper col-auto p-0">
-            <div class="logo-wrapper">
-                <a href="#">
-                    <img class="img-fluid for-light" src="{% static 'dashboard/images/logo.png' %}" alt="logo-light">
-                    <img
-                            class="img-fluid for-dark"
-                            src="{% static 'dashboard/images/logo.png' %}"
-                            alt="logo-dark">
-                </a>
-            </div>
-            <div class="toggle-sidebar">
-                <i class="status_toggle middle sidebar-toggle" data-feather="align-center"></i>
-            </div>
-        </div>
-        <div class="left-header col-xxl-5 col-xl-6 col-lg-5 col-md-4 col-sm-3 p-0">
-            <div>
-                <a class="toggle-sidebar" href="#">
-                    <i class="iconly-Category icli"></i>
-                </a>
-                <div class="d-flex align-items-center gap-2">
-                    <h4 class="f-w-600">
-                        Welcome, {{ request.user.get_full_name|default:user.email}}
-                    </h4>
-                    <img class="mt-0" src="{% static 'dashboard/images/hand.gif' %}" alt="hand-gif">
-                </div>
-            </div>
-            <div class="welcome-content d-xl-block d-none">
-        <span class="text-truncate col-12">
-        </span>
-            </div>
-        </div>
+<style>
+    .gt_container-unisv1 a.glink span {
+        color: #9e9e9e;
+    }
+</style>
 
-        <div class="nav-right col-xxl-7 col-xl-6 col-md-7 col-8 pull-right right-header p-0 ms-auto">
-            <ul class="nav-menus">
-                <li>
-                    <a href="#" class="btn btn-primary ">
-                    <i class="fa fa-search"></i>
+<!-- App header starts -->
+<div class="app-header d-flex align-items-center shadow" style="background-color: #ffffff">
 
-                    </a>
-                </li>
+    <!-- Toggle buttons starts -->
+    <div class="d-flex">
+        <button class="toggle-sidebar" type="button" aria-label="Toggle sidebar">
+            <i class="ri-menu-line"></i>
+        </button>
 
-                <li class="profile-nav onhover-dropdown">
-                    <div class="media profile-media"><img class="b-r-10" style="height: 40px;"
-                                                          src="{{ request.user.profile_image|image_or_placeholder }}"
-                                                          alt="">
-                        <div class="media-body d-xxl-block d-none box-col-none">
-                            <div class="d-flex align-items-center gap-2"><span>{{ user.email|default:'Anonymous' }}</span>
-                                <i class="middle fa fa-angle-down"></i>
-                            </div>
-                            <p class="mb-0 font-roboto">
-                                {{ request.user.get_full_name|default:user.email }}</p>
-                        </div>
-                    </div>
-                    <ul class="profile-dropdown onhover-show-div">
-                        <li><a href="{% url 'accounts:account_update' %}"><i
-                                data-feather="user"></i><span>My Profile</span></a></li>
-                        <li><a href="{% url 'accounts:password_change' %}"> <i data-feather="settings"></i><span>Change Password</span></a>
-                        </li>
-                        <li><a class="btn btn-pill btn-outline-primary btn-sm" href="{% url 'account_logout' %}">Log
-                            Out</a></li>
-                    </ul>
-                </li>
-            </ul>
-        </div>
-        <script class="result-template" type="text/x-handlebars-template">
-            <div class="ProfileCard u-cf">
-                <div class="ProfileCard-avatar">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                         class="feather feather-airplay m-0">
-                        <path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"></path>
-                        <polygon points="12 15 17 21 7 21 12 15"></polygon>
-                    </svg>
-                </div>
-                <div class="ProfileCard-details">
-                    <div class="ProfileCard-realName">{{name}}</div>
-                </div>
-            </div>
-        </script>
-        <script class="empty-template" type="text/x-handlebars-template">
-            <div class="EmptyMessage">Your search turned up 0 results. This most likely means the backend is down,
-                yikes!
-            </div>
-        </script>
+        <button class="pin-sidebar" type="button" aria-label="Pin sidebar">
+            <i class="ri-menu-line"></i>
+        </button>
     </div>
-</div>
+    <!-- Toggle buttons ends -->
 
+
+    <!-- App brand starts -->
+    <div class="app-brand ms-3">
+
+        <a href="#!" class="d-lg-block d-none">
+            <img
+                src="{% static 'dashboard/img/logo.png' %}"
+                height="25"
+                class="logo"
+                alt="MedSpatial"
+            >
+        </a>
+
+        <a href="#!" class="d-lg-none d-md-block">
+            <img
+                src="{% static 'dashboard/img/logo.png' %}"
+                height="25"
+                class="logo"
+                alt="MedSpatial"
+            >
+        </a>
+
+    </div>
+    <!-- App brand ends -->
+
+
+    <!-- App header actions starts -->
+    <div class="header-actions">
+
+        <!-- Language selector starts -->
+        <div class="d-lg-flex d-none gap-2">
+
+            <div class="dropdown">
+
+                <div class="language-selector position-relative d-inline-block">
+
+                    <div class="gtranslate_wrapper"></div>
+
+                    <script>
+                        window.gtranslateSettings = {
+                            "default_language": "en",
+                            "languages": ["en", "fr", "de", "it", "es", "ar", "ro"],
+                            "wrapper_selector": ".gtranslate_wrapper",
+                            "flag_size": 24,
+                            "flag_style": "3d",
+                            "alt_flags": {
+                                "en": "usa"
+                            }
+                        };
+                    </script>
+
+                    <script
+                        src="https://cdn.gtranslate.net/widgets/latest/popup.js"
+                        defer>
+                    </script>
+
+                </div>
+
+            </div>
+
+        </div>
+        <!-- Language selector ends -->
+
+
+        <!-- Header user settings starts -->
+        <div class="dropdown ms-2">
+
+            <a
+                id="userSettings"
+                class="dropdown-toggle d-flex align-items-center"
+                href="#!"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+            >
+
+                <div class="avatar-box">
+                    <i class="ri-user-settings-line"></i>
+                    <span class="status busy"></span>
+                </div>
+
+            </a>
+
+
+            <div class="dropdown-menu dropdown-menu-end shadow-lg">
+
+                <div class="px-3 py-2">
+
+                    {% if request.user.is_authenticated %}
+
+                        <span class="small text-muted">
+                            {% if request.user.is_superuser or request.user.platform_role == "platform_admin" %}
+                                Platform Administrator
+                            {% else %}
+                                MedSpatial User
+                            {% endif %}
+                        </span>
+
+                        <h6 class="m-0">
+                            {% if request.user.get_full_name %}
+                                {{ request.user.get_full_name }}
+                            {% else %}
+                                {{ request.user.email }}
+                            {% endif %}
+                        </h6>
+
+                        <small class="text-muted">
+                            {{ request.user.email }}
+                        </small>
+
+                    {% else %}
+
+                        <span class="small text-muted">
+                            Welcome to MedSpatial
+                        </span>
+
+                        <h6 class="m-0">
+                            Guest
+                        </h6>
+
+                    {% endif %}
+
+                </div>
+
+
+                {% if request.user.is_authenticated %}
+
+                    <div class="dropdown-divider"></div>
+
+                    <div class="px-3 py-2">
+
+                        <span class="small text-muted">
+                            Platform
+                        </span>
+
+                        <div class="d-flex align-items-center gap-2 mt-1">
+                            <i class="ri-shield-user-line"></i>
+
+                            <span class="small">
+                                {% if request.user.is_superuser or request.user.platform_role == "platform_admin" %}
+                                    Administrator Access
+                                {% else %}
+                                    Standard Access
+                                {% endif %}
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="mx-3 my-2 d-grid">
+
+                        <a
+                            href="{% url 'account_logout' %}"
+                            class="btn btn-danger"
+                        >
+                            <i class="ri-logout-box-r-line me-1"></i>
+                            Logout
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+        <!-- Header user settings ends -->
+
+    </div>
+    <!-- App header actions ends -->
+
+</div>
+<!-- App header ends -->
+
+
+<script>
+    window.addEventListener('load', function () {
+
+        const emptyNotificationElems =
+            document.querySelectorAll('.empty-notification-elem');
+
+        emptyNotificationElems.forEach(function (elem) {
+            elem.style.display = 'none';
+        });
+
+    });
+</script>

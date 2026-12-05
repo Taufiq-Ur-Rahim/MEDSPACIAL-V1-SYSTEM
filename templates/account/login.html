@@ -1,51 +1,157 @@
-{% extends 'account/base.html' %}
-{% load i18n %}
-{% load crispy_forms_tags %}
-{% load static %}
 
-{% block css %}
-<link rel="stylesheet" href="{% static 'medspatial/css/auth.css' %}">
-{% endblock %}
+{% extends "account/base.html" %}
+{% load crispy_forms_filters %}
+{% load static account socialaccount %}
 
-{% block subtitle %}Sign In{% endblock %}
+{% block content %}
 
-{% block only-body %}
-<div class="ms-auth-page">
-    <div class="ms-auth-container">
+<div class="login-section">
 
-        <a class="ms-auth-brand" href="{% url 'website:home' %}">
-            <span class="ms-brand-symbol">M</span>
-            <span>Med<span>Spatial</span></span>
-        </a>
+    <div class="login-box">
 
-        <div class="ms-auth-card">
-            <div class="ms-auth-heading">
-                <h1>Welcome back</h1>
-                <p>Sign in to your MedSpatial account</p>
+        <div class="login-info">
+
+            <img
+                src="https://cdni.iconscout.com/illustration/premium/thumb/login-3305943-2757111.png"
+                alt="MedSpatial secure login"
+            >
+
+            <h3>Welcome to MedSpatial</h3>
+
+            <p>
+                Access your medical imaging workspace, explore CT studies,
+                visualize spatial anatomy, and work with AI-assisted imaging
+                tools through one secure platform.
+            </p>
+
+            <div class="mt-4">
+                <p>
+                    <i class="ri-shield-check-line"></i>
+                    Secure platform access
+                </p>
+
+                <p>
+                    <i class="ri-scan-2-line"></i>
+                    Medical imaging and 3D visualization
+                </p>
+
+                <p>
+                    <i class="ri-brain-line"></i>
+                    AI-assisted imaging workflows
+                </p>
             </div>
 
-            <form id="login_form"
-                  method="POST"
-                  action="{% url 'account_login' %}">
+        </div>
+
+
+        <div class="login-form-section">
+
+            <h4>Sign in to MedSpatial</h4>
+
+            <p>
+                Enter your account credentials to continue to your workspace.
+            </p>
+
+            <form
+                action="{% url 'account_login' %}"
+                method="post"
+                class="form-wrapper"
+            >
+
                 {% csrf_token %}
 
                 {{ form|crispy }}
 
-                <button class="ms-auth-button" type="submit">
+                <button type="submit" class="btn btn-login">
                     Sign In
                 </button>
+
             </form>
 
-            <div class="ms-auth-footer">
-                Don't have an account?
-                <a href="{% url 'account_signup' %}">Create an account</a>
+
+            <a class="forgot-link" href="{% url 'account_reset_password' %}">
+                Forgot your password?
+            </a>
+
+
+            <div class="login-social">
+
+                {% providers_media_js %}
+
+                {% if SOCIALACCOUNT_PROVIDERS %}
+
+                    {% for provider in SOCIALACCOUNT_PROVIDERS %}
+
+                        <a href="{% provider_login_url provider %}" class="social-btn">
+                            <i class="fab fa-{{ provider }}"></i>
+                            Sign in with {{ provider|title }}
+                        </a>
+
+                    {% endfor %}
+
+                {% endif %}
+
             </div>
+
+
+            <div class="create-account-text">
+                Don't have an organization account?
+                <a href="{% url 'account_signup' %}">
+                    Register your organization
+                </a>
+            </div>
+
         </div>
 
-        <p class="ms-auth-copyright">
-            © {% now "Y" %} MedSpatial. All rights reserved.
-        </p>
+    </div>
+
+</div>
+
+{% endblock content %}
+
+
+{% block newsletter %}
+
+    <div class="gt-section-title style-3 mb-0">
+
+        <h6 class="wow fadeInUp tt-capitalize"
+            style="visibility: visible; animation-name: fadeInUp;">
+            Medical Imaging. Spatial Understanding.
+        </h6>
+
+        <h2 class="char-animation">
+            Explore Anatomy Beyond 2D Images
+        </h2>
 
     </div>
-</div>
-{% endblock only-body %}
+
+    <p class="wow fadeInUp" data-wow-delay=".3s"
+       style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">
+
+        MedSpatial brings medical imaging, AI-assisted analysis,
+        and interactive 3D anatomy visualization together to support
+        medical professionals and education.
+
+    </p>
+
+    <ul class="wow fadeInUp" data-wow-delay=".7s"
+        style="visibility: visible; animation-delay: 0.7s; animation-name: fadeInUp;">
+
+        <li>
+            <i class="fa-regular fa-circle-check"></i>
+            Organization-based workspaces
+        </li>
+
+        <li>
+            <i class="fa-regular fa-circle-check"></i>
+            CT imaging and 3D anatomy visualization
+        </li>
+
+        <li>
+            <i class="fa-regular fa-circle-check"></i>
+            AI-assisted medical imaging workflows
+        </li>
+
+    </ul>
+
+{% endblock %}

@@ -1,9 +1,13 @@
-<footer class="footer">
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-md-12 footer-copyright text-center">
-                <p class="mb-0">Copyright 2025 © ESSI Khyber Pakhtunkhwa </p>
-            </div>
-        </div>
+{% load static %}
+
+<div class="app-footer bg-white">
+    <div class="d-flex flex-wrap justify-content-between align-items-center">
+        <span>
+            © {% now "Y" %} MedSpatial. All rights reserved.
+        </span>
+
+        <span class="text-muted small">
+            AI-Assisted Medical Imaging & Spatial Anatomy Visualization Platform
+        </span>
     </div>
-</footer>
+</div>
