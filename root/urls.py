@@ -24,6 +24,7 @@ urlpatterns += [
 urlpatterns += [
     path('admin/', admin.site.urls),
     path('accounts/', include('allauth.urls')),
+    path('', include("src.website.urls"), name="website"),
     path('', include('src.services.accounts.urls'), name="accounts"),
     path('', include("src.services.users.urls"), name="users"),
     path('', include("src.services.organizations.urls"), name="organizations"),

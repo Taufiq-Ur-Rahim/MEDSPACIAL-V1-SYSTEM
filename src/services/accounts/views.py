@@ -1,3 +1,5 @@
+from django.db.models import Q
+from src.services.organizations.models import Organization
 from django.contrib import messages
 from django.contrib.auth import logout
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -23,12 +25,25 @@ class CrossAuthView(LoginRequiredMixin, View):
     def get(self, request, *args, **kwargs):
         user = request.user
 
+        # Platform administrators enter the platform administration area.
         if user.is_platform_admin:
             return redirect("users:user_list")
 
-        # Organization users will be routed to their organization dashboard
-        # when the Organization module is completed.
-        return redirect("/")
+        # Existing organization owners and active members enter
+        # their organization workspace.
+        has_organization = Organization.objects.filter(
+            Q(owned_by=user)
+            | Q(
+                members__user=user,
+                members__is_active=True,
+            )
+        ).distinct().exists()
+
+        if has_organization:
+            return redirect("organizations:organization_list")
+
+        # A newly registered user must create an organization first.
+        return redirect("organizations:organization_create")
 
 
 class LogoutView(LoginRequiredMixin, View):

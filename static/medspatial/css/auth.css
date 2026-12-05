@@ -1,0 +1,275 @@
+/* =========================================
+   MedSpatial Authentication Pages
+========================================= */
+
+.ms-auth-page {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 20px;
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(20, 145, 112, 0.09),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 85%,
+            rgba(36, 91, 130, 0.08),
+            transparent 35%
+        ),
+        #f4f8f7;
+    box-sizing: border-box;
+}
+
+.ms-auth-container {
+    width: 100%;
+    max-width: 490px;
+    margin: 0 auto;
+}
+
+.ms-auth-card-wide {
+    max-width: 560px;
+}
+
+.ms-auth-container:has(.ms-auth-card-wide) {
+    max-width: 560px;
+}
+
+/* Brand */
+
+.ms-auth-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    margin-bottom: 28px;
+    color: #172b3c !important;
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -1px;
+    text-decoration: none !important;
+}
+
+.ms-auth-brand > span:last-child > span {
+    color: #168467;
+}
+
+.ms-brand-symbol {
+    width: 43px;
+    height: 43px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #176b53;
+    color: #fff;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 0;
+    box-shadow: 0 5px 14px rgba(23, 107, 83, 0.2);
+}
+
+/* Authentication card */
+
+.ms-auth-card {
+    width: 100%;
+    padding: 38px;
+    background: #fff;
+    border: 1px solid #e7eeeb;
+    border-radius: 17px;
+    box-shadow: 0 16px 45px rgba(25, 55, 45, 0.08);
+    box-sizing: border-box;
+}
+
+.ms-auth-heading {
+    margin-bottom: 28px;
+}
+
+.ms-auth-heading h1 {
+    margin: 0 0 9px;
+    color: #172b3c;
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+}
+
+.ms-auth-heading p {
+    margin: 0;
+    color: #78868c;
+    font-size: 14px;
+}
+
+/* Form fields */
+
+.ms-auth-card form {
+    width: 100%;
+}
+
+.ms-auth-card .form-group,
+.ms-auth-card .mb-3,
+.ms-auth-card .mb-4 {
+    margin-bottom: 19px !important;
+}
+
+.ms-auth-card label {
+    display: block;
+    margin-bottom: 8px;
+    color: #344653;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.ms-auth-card input:not([type="checkbox"]):not([type="radio"]),
+.ms-auth-card select,
+.ms-auth-card textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #dce6e2;
+    border-radius: 9px;
+    background: #fff;
+    color: #243746;
+    font-size: 14px;
+    box-shadow: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ms-auth-card input:focus,
+.ms-auth-card select:focus,
+.ms-auth-card textarea:focus {
+    border-color: #168467;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(22, 132, 103, 0.11);
+}
+
+.ms-auth-card input[type="checkbox"],
+.ms-auth-card input[type="radio"] {
+    accent-color: #168467;
+}
+
+.ms-auth-card .form-check {
+    margin-top: 8px;
+}
+
+.ms-auth-card .form-check-label {
+    display: inline;
+    font-weight: 500;
+}
+
+/* Password reset and help links */
+
+.ms-auth-card a {
+    color: #168467;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ms-auth-card a:hover {
+    color: #105d49;
+    text-decoration: underline;
+}
+
+/* Form help and validation */
+
+.ms-auth-card .helptext,
+.ms-auth-card .form-text,
+.ms-auth-card .text-muted,
+.ms-auth-card ul {
+    color: #7b898e;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.ms-auth-card .invalid-feedback,
+.ms-auth-card .errorlist {
+    color: #c0392b;
+    font-size: 12px;
+}
+
+.ms-auth-card .errorlist {
+    padding-left: 18px;
+}
+
+/* Submit button */
+
+.ms-auth-button {
+    display: block;
+    width: 100%;
+    min-height: 49px;
+    margin-top: 22px;
+    border: 0;
+    border-radius: 9px;
+    background: #176b53;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.ms-auth-button:hover {
+    background: #105640;
+    transform: translateY(-1px);
+    box-shadow: 0 7px 16px rgba(23, 107, 83, 0.18);
+}
+
+/* Footer */
+
+.ms-auth-footer {
+    margin-top: 27px;
+    padding-top: 21px;
+    border-top: 1px solid #edf1ef;
+    color: #7b898e;
+    font-size: 13px;
+    text-align: center;
+}
+
+.ms-auth-footer a {
+    margin-left: 4px;
+    color: #168467;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.ms-auth-copyright {
+    margin-top: 25px;
+    color: #929e9e;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Remove old template background effects if inherited */
+
+.auth-page-wrapper,
+.login-card,
+.auth-one-bg,
+.auth-page-content {
+    display: none;
+}
+
+/* Responsive */
+
+@media (max-width: 576px) {
+    .ms-auth-page {
+        padding: 28px 15px;
+    }
+
+    .ms-auth-card {
+        padding: 26px 21px;
+        border-radius: 13px;
+    }
+
+    .ms-auth-heading h1 {
+        font-size: 23px;
+    }
+
+    .ms-auth-brand {
+        font-size: 24px;
+        margin-bottom: 22px;
+    }
+}
