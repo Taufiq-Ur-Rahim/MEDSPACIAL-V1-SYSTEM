@@ -1,48 +1,40 @@
 
-{% extends "website/base.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="MedSpatial">
 
-{#
-    MedSpatial Authentication Layout
+    <meta
+        name="description"
+        content="{% block meta_description %}Access your MedSpatial medical imaging workspace.{% endblock meta_description %}"
+    >
 
-    Public website shell:
-        website/base.html
+    <title>
+        {% block title %}
+            {% block account_title %}MedSpatial | Account Access{% endblock account_title %}
+        {% endblock title %}
+    </title>
 
-    Authentication pages:
-        Login
-        Signup
-        Password reset
-        Email verification
+    <link rel="shortcut icon" href="{% static 'website/img/icon.png' %}">
 
-    These pages must not inherit the authenticated dashboard shell.
-#}
+    {% block extra_css %}{% endblock extra_css %}
+    {% block css %}{% endblock css %}
+</head>
 
-{% block title %}
-    {% block account_title %}
-        MedSpatial | Account Access
-    {% endblock account_title %}
-{% endblock title %}
+<body class="medspatial-auth-body">
 
+    <main id="auth-main">
+        {% block content %}
+            {% block account_content %}{% endblock account_content %}
+        {% endblock content %}
+    </main>
 
-{% block extra_css %}
-    {{ block.super }}
+    {% block extra_js %}{% endblock extra_js %}
+    {% block js %}{% endblock js %}
+    {% block js_code %}{% endblock js_code %}
 
-    {% block css %}
-    {% endblock css %}
-{% endblock extra_css %}
-
-
-{% block content %}
-    {% block account_content %}
-    {% endblock account_content %}
-{% endblock content %}
-
-
-{% block extra_js %}
-    {{ block.super }}
-
-    {% block js %}
-    {% endblock js %}
-
-    {% block js_code %}
-    {% endblock js_code %}
-{% endblock extra_js %}
+</body>
+</html>
