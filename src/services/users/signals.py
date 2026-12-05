@@ -3,7 +3,7 @@
 # from django.db.adapters.signals import post_save
 # from django.dispatch import receiver
 # from src.core.model_lookup import MODEL_CLASS_LOOKUP
-# from src.services.organization.adapters import Organization
+# from src.services.organizations.models import Organization
 # from src.services.telepharmacy.adapters import Pharmacy
 # from src.services.users.adapters import User
 #

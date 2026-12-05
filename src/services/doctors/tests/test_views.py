@@ -27,7 +27,7 @@ class DoctorViewTests(TestCase):
 
     def test_owner_can_create_doctor(self):
         response = self.client.post(reverse("doctors:doctor_create"), {
-            "organization": self.org.pk,
+            "organizations": self.org.pk,
             "first_name": "Hassan",
             "last_name": "Ali",
             "email": "hassan@example.com",

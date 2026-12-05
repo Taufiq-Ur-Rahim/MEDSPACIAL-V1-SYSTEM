@@ -1,10 +1,12 @@
+
 {% extends 'account/base.html' %}
 {% load i18n %}
 {% load crispy_forms_tags %}
 
-{% block subtitle %}Create Account{% endblock %}
+{% block subtitle %}Create Organization Account{% endblock %}
 
 {% block only-body %}
+
 <div class="ms-auth-page">
     <div class="ms-auth-container">
 
@@ -14,25 +16,67 @@
         </a>
 
         <div class="ms-auth-card ms-auth-card-wide">
+
             <div class="ms-auth-heading">
-                <h1>Create your account</h1>
-                <p>Get started with the MedSpatial platform</p>
+                <h1>Create your workspace</h1>
+                <p>
+                    Register your account and organization
+                    to get started with MedSpatial.
+                </p>
             </div>
 
-            <form method="POST" action="{% url 'account_signup' %}">
+            <form
+                method="POST"
+                action="{% url 'account_signup' %}"
+                autocomplete="on"
+            >
                 {% csrf_token %}
 
-                {{ form|crispy }}
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
 
-                <button class="ms-auth-button" type="submit">
-                    Create Account
+                <h5 class="mb-3">Administrator Information</h5>
+
+                {{ form.first_name|as_crispy_field }}
+                {{ form.last_name|as_crispy_field }}
+                {{ form.email|as_crispy_field }}
+
+                {{ form.password1|as_crispy_field }}
+                {{ form.password2|as_crispy_field }}
+
+                <hr class="my-4">
+
+                <h5 class="mb-2">Organization Information</h5>
+
+                <p class="text-muted small mb-3">
+                    Your organization will be registered
+                    under your administrator account.
+                </p>
+
+                {{ form.organization_name|as_crispy_field }}
+                {{ form.organization_email|as_crispy_field }}
+                {{ form.organization_phone|as_crispy_field }}
+                {{ form.organization_address|as_crispy_field }}
+
+                <button
+                    class="ms-auth-button"
+                    type="submit"
+                >
+                    Create Organization Account
                 </button>
+
             </form>
 
             <div class="ms-auth-footer">
                 Already have an account?
-                <a href="{% url 'account_login' %}">Sign in</a>
+                <a href="{% url 'account_login' %}">
+                    Sign in
+                </a>
             </div>
+
         </div>
 
         <p class="ms-auth-copyright">
@@ -41,4 +85,5 @@
 
     </div>
 </div>
+
 {% endblock only-body %}

@@ -235,15 +235,25 @@ DJANGORESIZED_DEFAULT_FORMAT_EXTENSIONS = {
 }
 DJANGORESIZED_DEFAULT_NORMALIZE_ROTATION = True
 
+
 """ ALL-AUTH SETUP --------------------------------------------------------------------------------"""
+
 ACCOUNT_LOGOUT_ON_GET = True
-SOCIALACCOUNT_EMAIL_VERIFICATION = 'none'
-ACCOUNT_LOGIN_METHODS = {'email'}
-ACCOUNT_SIGNUP_FIELDS = ['email*', 'password1*', 'password2*']
+SOCIALACCOUNT_EMAIL_VERIFICATION = "none"
+ACCOUNT_LOGIN_METHODS = {"email"}
+ACCOUNT_SIGNUP_FIELDS = [
+    "email*",
+    "password1*",
+    "password2*",
+]
+ACCOUNT_FORMS = {
+    "signup": "src.services.accounts.signup_forms.OrganizationSignupForm",
+}
 ACCOUNT_UNIQUE_EMAIL = True
 OLD_PASSWORD_FIELD_ENABLED = True
 LOGOUT_ON_PASSWORD_CHANGE = False
-ACCOUNT_EMAIL_VERIFICATION = 'none'
+ACCOUNT_EMAIL_VERIFICATION = "none"
+
 
 # jazzmin icon setting
 JAZZMIN_SETTINGS = {

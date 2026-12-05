@@ -319,7 +319,7 @@ class OrganizationMember(models.Model):
 
             # An organization cannot have two Primary Admin memberships.
             models.UniqueConstraint(
-                fields=["organization"],
+                fields=["organization", "role"],
                 condition=Q(role="primary_admin"),
                 name="unique_org_primary_admin",
             ),

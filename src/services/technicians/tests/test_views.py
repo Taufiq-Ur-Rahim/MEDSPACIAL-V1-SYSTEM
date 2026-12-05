@@ -29,7 +29,7 @@ class TechnicianViewTests(TestCase):
 
     def test_owner_can_create_technician(self):
         response = self.client.post(reverse("technicians:technician_create"), {
-            "organization": self.org.pk,
+            "organizations": self.org.pk,
             "first_name": "Usman",
             "last_name": "Raza",
             "employee_id": "IMG-12",

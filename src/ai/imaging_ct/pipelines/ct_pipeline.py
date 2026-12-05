@@ -50,7 +50,7 @@ class CTTotalSegmentatorPipeline(BasePipeline):
 
         if series.organization_id != context.job.organization_id:
             raise CTImagingError(
-                "The CT series belongs to a different organization."
+                "The CT series belongs to a different organizations."
             )
 
         if series.study_id != context.study.pk:

@@ -674,7 +674,7 @@ class SubscriptionCustomerUpdateView(UpdateView):
     fields = ['user']
 
     def get_success_url(self):
-        return reverse_lazy('organization:shop_detail', kwargs={'pk': self.object.organization.pk})
+        return reverse_lazy('organizations:shop_detail', kwargs={'pk': self.object.organization.pk})
 
 
 class PackagesView(TemplateView):
