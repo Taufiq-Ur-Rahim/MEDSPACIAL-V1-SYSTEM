@@ -1,312 +1,286 @@
 
-{% extends "base.html" %}
+{% extends "account/base.html" %}
 {% load static %}
-{% load crispy_forms_tags %}
+{% load crispy_forms_filters %}
 
-{% block subtitle %}
-    Organization Registration
-{% endblock %}
-
+{% block account_title %}Register Your Organization | MedSpatial{% endblock account_title %}
 
 {% block css %}
-
-<style>
-    :root {
-        --primary: #0056b3;
-        --primary-dark: #004494;
-        --border-radius: 12px;
-        --box-shadow: 0 4px 22px rgba(0, 0, 0, 0.09);
-    }
-
-    .signup-wrapper {
-        min-height: calc(100vh - 100px);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 30px 18px;
-    }
-
-    .signup-card {
-        width: 100%;
-        max-width: 1300px;
-        background: linear-gradient(135deg, #e3f0fa 60%, #f6fbff 100%);
-        border-radius: var(--border-radius);
-        box-shadow: var(--box-shadow);
-        display: flex;
-        overflow: hidden;
-    }
-
-    .signup-left,
-    .signup-right {
-        flex: 1 1 50%;
-        min-width: 300px;
-    }
-
-    .signup-left {
-        position: relative;
-        min-height: 650px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 50px;
-        background: linear-gradient(145deg, #e3f0fa, #d1e7f7);
-        text-align: center;
-    }
-
-    .signup-illustration {
-        max-width: 440px;
-    }
-
-    .signup-illustration .main-icon {
-        font-size: 110px;
-        color: var(--primary);
-        margin-bottom: 25px;
-        display: block;
-    }
-
-    .signup-illustration h3 {
-        font-size: 30px;
-        font-weight: 700;
-        color: #123b62;
-        margin-bottom: 15px;
-    }
-
-    .signup-illustration p {
-        font-size: 16px;
-        color: #455a70;
-        line-height: 1.7;
-    }
-
-    .signup-feature {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        margin-top: 16px;
-        color: #234d70;
-    }
-
-    .signup-feature i {
-        color: var(--primary);
-        font-size: 20px;
-    }
-
-    .signup-right {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        padding: 52px 40px;
-        background: rgba(255, 255, 255, 0.95);
-    }
-
-    .logo-container {
-        margin-bottom: 16px;
-    }
-
-    .logo-container img {
-        max-width: 90px;
-    }
-
-    .signup-title {
-        font-weight: 700;
-        font-size: 28px;
-        margin-bottom: 10px;
-        color: var(--primary);
-    }
-
-    .signup-desc {
-        font-size: 16px;
-        color: #444;
-        margin-bottom: 25px;
-        line-height: 1.6;
-    }
-
-    .form-box {
-        background: #fff;
-        border-radius: 14px;
-        box-shadow: 0 2px 14px rgba(0, 86, 179, 0.07);
-        padding: 28px 24px;
-        width: 100%;
-        max-width: 520px;
-        margin: 0 auto;
-    }
-
-    .form-box h4 {
-        font-size: 22px;
-        font-weight: 700;
-        color: var(--primary);
-        margin-bottom: 18px;
-        text-align: center;
-    }
-
-    .form-box .btn-primary {
-        background: var(--primary);
-        border-color: var(--primary);
-        border-radius: 10px;
-        font-weight: 700;
-        margin-top: 14px;
-        width: 100%;
-        padding: 11px;
-    }
-
-    .form-box .btn-primary:hover {
-        background: var(--primary-dark);
-        border-color: var(--primary-dark);
-    }
-
-    .signup-login-link {
-        text-align: center;
-        margin-top: 20px;
-        color: #555;
-    }
-
-    @media (max-width: 992px) {
-        .signup-card {
-            flex-direction: column;
-        }
-
-        .signup-left {
-            min-height: 300px;
-            padding: 35px 20px;
-        }
-
-        .signup-right {
-            padding: 28px 20px;
-        }
-
-        .signup-illustration .main-icon {
-            font-size: 75px;
-        }
-
-        .signup-illustration h3 {
-            font-size: 24px;
-        }
-    }
-
-    @media (max-width: 576px) {
-        .signup-title {
-            font-size: 22px;
-        }
-
-        .signup-desc {
-            font-size: 14px;
-        }
-
-        .form-box h4 {
-            font-size: 18px;
-        }
-
-        .signup-left {
-            min-height: 250px;
-        }
-    }
-</style>
-
+<link rel="stylesheet" href="{% static 'website/css/auth.css' %}">
 {% endblock css %}
 
-
 {% block content %}
+<section class="auth-page auth-signup-page">
+    <div class="auth-layout auth-signup-layout">
 
-<div class="signup-wrapper register-wrapper">
+        <aside class="auth-intro">
+            <a href="{% url 'website:home' %}" class="auth-brand">
+                <img src="{% static 'website/img/logo.png' %}" alt="MedSpatial">
+                <span>MedSpatial</span>
+            </a>
 
-    <div class="signup-card">
-
-        <!-- Registration introduction -->
-        <div class="signup-left">
-
-            <div class="signup-illustration">
-
-                <i class="ri-hospital-line main-icon"></i>
-
-                <h3>Build Your Medical Workspace</h3>
-
+            <div class="auth-intro-content">
+                <span class="auth-eyebrow">GET STARTED WITH MEDSPATIAL</span>
+                <h1>Create your organization's imaging workspace.</h1>
                 <p>
-                    Register your healthcare or educational organization
-                    to access MedSpatial's medical imaging and spatial
-                    anatomy visualization platform.
+                    Set up your organization and its initial administrator
+                    account to begin using MedSpatial.
                 </p>
 
-                <div class="signup-feature">
-                    <i class="ri-shield-check-line"></i>
-                    <span>Organization-based access</span>
+                <div class="auth-feature-list">
+                    <div class="auth-feature">
+                        <i class="ri-building-4-line"></i>
+                        <span>Your own organization workspace</span>
+                    </div>
+                    <div class="auth-feature">
+                        <i class="ri-user-settings-line"></i>
+                        <span>Initial Primary Admin access</span>
+                    </div>
+                    <div class="auth-feature">
+                        <i class="ri-scan-2-line"></i>
+                        <span>Medical imaging and spatial anatomy tools</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="auth-intro-footer">
+                Registration creates an organization and assigns its creator
+                the Primary Admin membership.
+            </div>
+        </aside>
+
+        <main class="auth-panel auth-signup-panel">
+            <div class="auth-form-container auth-signup-container">
+
+                <div class="auth-mobile-brand">
+                    <a href="{% url 'website:home' %}">
+                        <img src="{% static 'website/img/logo.png' %}" alt="MedSpatial">
+                        <span>MedSpatial</span>
+                    </a>
                 </div>
 
-                <div class="signup-feature">
-                    <i class="ri-scan-2-line"></i>
-                    <span>Medical imaging management</span>
+                <span class="auth-eyebrow">ORGANIZATION REGISTRATION</span>
+                <h2>Create your workspace</h2>
+                <p class="auth-subtitle">
+                    Complete these steps to register your organization.
+                </p>
+
+                <div class="wizard-progress" aria-label="Registration progress">
+                    <div class="wizard-progress-item is-active" data-progress="1">
+                        <span>1</span>
+                        <small>Your account</small>
+                    </div>
+                    <div class="wizard-progress-line"></div>
+                    <div class="wizard-progress-item" data-progress="2">
+                        <span>2</span>
+                        <small>Organization</small>
+                    </div>
+                    <div class="wizard-progress-line"></div>
+                    <div class="wizard-progress-item" data-progress="3">
+                        <span>3</span>
+                        <small>Review</small>
+                    </div>
                 </div>
 
-                <div class="signup-feature">
-                    <i class="ri-brain-line"></i>
-                    <span>AI-assisted imaging workflows</span>
-                </div>
+                {% if form.non_field_errors %}
+                    <div class="auth-alert auth-alert-error" role="alert">
+                        {% for error in form.non_field_errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
 
-            </div>
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="auth-alert auth-alert-info" role="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
 
-        </div>
-
-
-        <!-- Registration form -->
-        <div class="signup-right">
-
-            <div class="logo-container">
-
-                <img
-                    src="{% static 'website/img/logo.png' %}"
-                    alt="MedSpatial Logo"
-                >
-
-            </div>
-
-
-            <div class="signup-title">
-                Register Your Organization
-            </div>
-
-            <div class="signup-desc">
-
-                Create your organization's MedSpatial account.
-                The organization registration process will establish
-                your initial administrative access.
-
-            </div>
-
-
-            <div class="form-box">
-
-                <h4>Organization Registration</h4>
-
-                <form
-                    action="{% url 'account_signup' %}"
-                    method="post"
-                >
+                <form method="post"
+                      action="{% url 'account_signup' %}"
+                      class="auth-form signup-wizard-form"
+                      id="organizationSignupForm"
+                      novalidate>
 
                     {% csrf_token %}
 
-                    {{ form|crispy }}
+                    {% if redirect_field_value %}
+                        <input type="hidden" name="{{ redirect_field_name }}"
+                               value="{{ redirect_field_value }}">
+                    {% endif %}
 
-                    <button type="submit" class="btn btn-primary">
-                        Create Organization Account
-                    </button>
+                    <!-- STEP 1: ACCOUNT -->
+                    <section class="wizard-step is-active" data-step="1">
+                        <div class="wizard-step-heading">
+                            <span class="wizard-step-kicker">STEP 01</span>
+                            <h3>Your account</h3>
+                            <p>Tell us who will manage this organization.</p>
+                        </div>
 
+                        <div class="auth-field">
+                            {{ form.first_name|as_crispy_field }}
+                        </div>
+
+                        <div class="auth-field">
+                            {{ form.last_name|as_crispy_field }}
+                        </div>
+
+                        <div class="auth-field">
+                            {{ form.email|as_crispy_field }}
+                        </div>
+
+                        <div class="auth-field">
+                            {{ form.password1|as_crispy_field }}
+                        </div>
+
+                        <div class="auth-field">
+                            {{ form.password2|as_crispy_field }}
+                        </div>
+
+                        <div class="wizard-actions wizard-actions-end">
+                            <button type="button" class="auth-submit wizard-next">
+                                Continue
+                                <i class="ri-arrow-right-line"></i>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- STEP 2: ORGANIZATION -->
+                    <section class="wizard-step" data-step="2">
+                        <div class="wizard-step-heading">
+                            <span class="wizard-step-kicker">STEP 02</span>
+                            <h3>Organization information</h3>
+                            <p>Add the basic details for your organization.</p>
+                        </div>
+
+                        <div class="auth-field">
+                            {{ form.organization_name|as_crispy_field }}
+                        </div>
+
+                        <div class="auth-field">
+                            {{ form.organization_email|as_crispy_field }}
+                        </div>
+
+                        <div class="auth-field">
+                            {{ form.organization_phone|as_crispy_field }}
+                        </div>
+
+                        <div class="auth-field">
+                            {{ form.organization_address|as_crispy_field }}
+                        </div>
+
+                        <div class="wizard-note">
+                            <i class="ri-information-line"></i>
+                            You can complete additional organization profile
+                            details from your workspace after registration.
+                        </div>
+
+                        <div class="wizard-actions">
+                            <button type="button" class="auth-back wizard-previous">
+                                <i class="ri-arrow-left-line"></i>
+                                Back
+                            </button>
+                            <button type="button" class="auth-submit wizard-next">
+                                Review details
+                                <i class="ri-arrow-right-line"></i>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- STEP 3: REVIEW -->
+                    <section class="wizard-step" data-step="3">
+                        <div class="wizard-step-heading">
+                            <span class="wizard-step-kicker">STEP 03</span>
+                            <h3>Review and create</h3>
+                            <p>Check your details before creating the workspace.</p>
+                        </div>
+
+                        <div class="signup-review">
+                            <div class="signup-review-section">
+                                <div class="signup-review-heading">
+                                    <h4>Administrator account</h4>
+                                    <button type="button" class="review-edit"
+                                            data-edit-step="1">Edit</button>
+                                </div>
+                                <dl>
+                                    <div>
+                                        <dt>Name</dt>
+                                        <dd data-review="full_name">—</dd>
+                                    </div>
+                                    <div>
+                                        <dt>Email</dt>
+                                        <dd data-review="email">—</dd>
+                                    </div>
+                                </dl>
+                            </div>
+
+                            <div class="signup-review-section">
+                                <div class="signup-review-heading">
+                                    <h4>Organization</h4>
+                                    <button type="button" class="review-edit"
+                                            data-edit-step="2">Edit</button>
+                                </div>
+                                <dl>
+                                    <div>
+                                        <dt>Organization name</dt>
+                                        <dd data-review="organization_name">—</dd>
+                                    </div>
+                                    <div>
+                                        <dt>Contact email</dt>
+                                        <dd data-review="organization_email">—</dd>
+                                    </div>
+                                    <div>
+                                        <dt>Phone</dt>
+                                        <dd data-review="organization_phone">—</dd>
+                                    </div>
+                                    <div>
+                                        <dt>Address</dt>
+                                        <dd data-review="organization_address">—</dd>
+                                    </div>
+                                </dl>
+                            </div>
+                        </div>
+
+                        <div class="wizard-note">
+                            <i class="ri-shield-check-line"></i>
+                            The account creator will be assigned as the
+                            organization's Primary Admin.
+                        </div>
+
+                        <div class="wizard-actions">
+                            <button type="button" class="auth-back wizard-previous">
+                                <i class="ri-arrow-left-line"></i>
+                                Back
+                            </button>
+                            <button type="submit" class="auth-submit">
+                                Create organization
+                                <i class="ri-check-line"></i>
+                            </button>
+                        </div>
+                    </section>
                 </form>
 
-                <div class="signup-login-link">
-
-                    Already registered?
-
-                    <a href="{% url 'account_login' %}">
-                        Sign in
-                    </a>
-
+                <div class="auth-divider">
+                    <span>ALREADY REGISTERED?</span>
                 </div>
 
+                <p class="auth-switch">
+                    Already have an account?
+                    <a href="{% url 'account_login' %}">Sign in</a>
+                </p>
+
+                <p class="auth-legal">
+                    By creating an account, you confirm that you are authorized
+                    to register this organization on MedSpatial.
+                </p>
             </div>
-
-        </div>
-
+        </main>
     </div>
-
-</div>
-
+</section>
 {% endblock content %}
+
+{% block js %}
+<script src="{% static 'website/js/signup-wizard.js' %}"></script>
+{% endblock js %}

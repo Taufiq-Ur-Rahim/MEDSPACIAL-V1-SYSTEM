@@ -1,2 +1,48 @@
-{% extends 'base.html' %}
 
+{% extends "website/base.html" %}
+
+{#
+    MedSpatial Authentication Layout
+
+    Public website shell:
+        website/base.html
+
+    Authentication pages:
+        Login
+        Signup
+        Password reset
+        Email verification
+
+    These pages must not inherit the authenticated dashboard shell.
+#}
+
+{% block title %}
+    {% block account_title %}
+        MedSpatial | Account Access
+    {% endblock account_title %}
+{% endblock title %}
+
+
+{% block extra_css %}
+    {{ block.super }}
+
+    {% block css %}
+    {% endblock css %}
+{% endblock extra_css %}
+
+
+{% block content %}
+    {% block account_content %}
+    {% endblock account_content %}
+{% endblock content %}
+
+
+{% block extra_js %}
+    {{ block.super }}
+
+    {% block js %}
+    {% endblock js %}
+
+    {% block js_code %}
+    {% endblock js_code %}
+{% endblock extra_js %}

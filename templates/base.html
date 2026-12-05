@@ -1,6 +1,8 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,111 +12,118 @@
             MedSpatial |
             {% block subtitle %}
                 AI-Assisted Medical Imaging Platform
-            {% endblock %}
-        {% endblock %}
+            {% endblock subtitle %}
+        {% endblock title %}
     </title>
 
-    <!-- Meta -->
-    <meta name="description" content="MedSpatial is an AI-assisted medical imaging and spatial anatomy visualization platform for medical professionals, educators, and healthcare organizations.">
-    <meta name="keywords" content="MedSpatial, medical imaging, CT imaging, 3D anatomy, AI medical imaging, spatial anatomy visualization">
+    <!-- SEO Meta -->
+    <meta name="description"
+          content="MedSpatial is an AI-assisted medical imaging and spatial anatomy visualization platform for medical professionals, educators, and healthcare organizations.">
+
+    <meta name="keywords"
+          content="MedSpatial, medical imaging, CT imaging, 3D anatomy, AI medical imaging, spatial anatomy visualization">
+
     <meta name="author" content="MedSpatial">
 
+    <!-- Open Graph -->
     <meta property="og:title" content="MedSpatial | Medical Imaging Platform">
-    <meta property="og:description" content="AI-assisted 2D-to-3D medical imaging and spatial anatomy visualization.">
+    <meta property="og:description"
+          content="AI-assisted 2D-to-3D medical imaging and spatial anatomy visualization.">
     <meta property="og:type" content="website">
 
-    <link rel="shortcut icon" href="{% static 'dashboard/images/favicon.svg' %}">
+    <!-- Favicon -->
+    <link rel="shortcut icon"
+          href="{% static 'dashboard/images/favicon.svg' %}">
 
-    <!-- ********************
-         CSS Files
-    ********************* -->
-    <link rel="stylesheet" href="{% static 'dashboard/fonts/remix/remixicon.css' %}">
-    <link rel="stylesheet" href="{% static 'dashboard/css/main.min.css' %}">
+    <!-- Core Stylesheets -->
+    <link rel="stylesheet"
+          href="{% static 'dashboard/fonts/remix/remixicon.css' %}">
 
-    <!-- ********************
-         Vendor CSS Files
-    ********************* -->
+    <link rel="stylesheet"
+          href="{% static 'dashboard/css/main.min.css' %}">
 
-    <!-- Scrollbar CSS -->
-    <link rel="stylesheet" href="{% static 'dashboard/vendor/overlay-scroll/OverlayScrollbars.min.css' %}">
+    <!-- Vendor Stylesheets -->
+    <link rel="stylesheet"
+          href="{% static 'dashboard/vendor/overlay-scroll/OverlayScrollbars.min.css' %}">
 
+    <!-- Page-specific Stylesheets -->
     {% block css %}
     {% endblock css %}
+
 </head>
 
-{% block only-body %}
-<body style="background-color: #f7f7f7">
+<body style="background-color: #f7f7f7;">
 
-    <!-- Page wrapper starts -->
-    <div class="page-wrapper pinned">
+    {% block only-body %}
 
-        {% include 'include/header.html' %}
+        <!-- Application Page Wrapper -->
+        <div class="page-wrapper pinned">
 
-        <div class="main-container">
+            <!-- Application Header -->
+            {% include 'include/header.html' %}
 
-            {% if request.user.is_authenticated %}
-                {% include 'include/sidebar.html' %}
-            {% endif %}
+            <div class="main-container">
 
-            <div class="app-container">
-                <div class="app-body">
+                <!-- Organization / Application Sidebar -->
+                {% if request.user.is_authenticated %}
+                    {% include 'include/sidebar.html' %}
+                {% endif %}
 
-                    {% block content %}
-                    {% endblock %}
+                <!-- Application Content -->
+                <div class="app-container">
+
+                    <div class="app-body">
+
+                        {% block content %}
+                        {% endblock content %}
+
+                    </div>
+
+                    <!-- Application Footer -->
+                    {% if request.user.is_authenticated %}
+                        {% include 'include/footer.html' %}
+                    {% endif %}
 
                 </div>
 
-                {% if request.user.is_authenticated %}
-                    {% include 'include/footer.html' %}
-                {% endif %}
-
             </div>
+
         </div>
+        <!-- End Application Page Wrapper -->
 
-    </div>
-    <!-- Page wrapper ends -->
+    {% endblock only-body %}
 
-{% endblock %}
 
-<!-- ********************
-     JavaScript Files
-********************* -->
+    <!-- Core JavaScript -->
+    <script src="{% static 'dashboard/js/jquery.min.js' %}"></script>
 
-<!-- Required jQuery first, then Bootstrap Bundle JS -->
-<script src="{% static 'dashboard/js/jquery.min.js' %}"></script>
-<script src="{% static 'dashboard/js/bootstrap.bundle.min.js' %}"></script>
-<script src="{% static 'dashboard/js/moment.min.js' %}"></script>
+    <script src="{% static 'dashboard/js/bootstrap.bundle.min.js' %}"></script>
 
-<!-- ********************
-     Vendor JavaScript Files
-********************* -->
+    <script src="{% static 'dashboard/js/moment.min.js' %}"></script>
 
-<!-- Overlay Scroll JS -->
-<script src="{% static 'dashboard/vendor/overlay-scroll/jquery.overlayScrollbars.min.js' %}"></script>
-<script src="{% static 'dashboard/vendor/overlay-scroll/custom-scrollbar.js' %}"></script>
 
-<!-- Apex Charts -->
-<script src="{% static 'dashboard/vendor/apex/apexcharts.min.js' %}"></script>
-<script src="{% static 'dashboard/vendor/apex/custom/dentist/patients.js' %}"></script>
-<script src="{% static 'dashboard/vendor/apex/custom/dentist/appointments.js' %}"></script>
-<script src="{% static 'dashboard/vendor/apex/custom/dentist/surgeries.js' %}"></script>
-<script src="{% static 'dashboard/vendor/apex/custom/dentist/income.js' %}"></script>
-<script src="{% static 'dashboard/vendor/apex/custom/dentist/earnings.js' %}"></script>
-<script src="{% static 'dashboard/vendor/apex/custom/dentist/gender-age.js' %}"></script>
-<script src="{% static 'dashboard/vendor/apex/custom/dentist/claims.js' %}"></script>
+    <!-- Vendor JavaScript -->
+    <script src="{% static 'dashboard/vendor/overlay-scroll/jquery.overlayScrollbars.min.js' %}"></script>
 
-<!-- Custom JS files -->
-<script src="{% static 'dashboard/js/custom.js' %}"></script>
+    <script src="{% static 'dashboard/vendor/overlay-scroll/custom-scrollbar.js' %}"></script>
 
-{% block js %}
-{% endblock js %}
 
-{% include 'messages.html' %}
-<!--{% include 'include/chatbot.html' %}-->
+    <!-- Application JavaScript -->
+    <script src="{% static 'dashboard/js/custom.js' %}"></script>
+
+
+    <!-- Page-specific JavaScript -->
+    {% block js %}
+    {% endblock js %}
+
+
+    <!-- Django Messages -->
+    {% include 'messages.html' %}
+
+
+    <!-- Optional Page-specific Inline JavaScript -->
+    {% block js-code %}
+    {% endblock js-code %}
 
 </body>
-
-{% block js-code %}
-{% endblock js-code %}
-
 </html>
