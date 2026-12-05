@@ -1,6 +1,11 @@
 {% extends 'account/base.html' %}
 {% load i18n %}
 {% load crispy_forms_tags %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'medspatial/css/auth.css' %}">
+{% endblock %}
 
 {% block subtitle %}Sign In{% endblock %}
 

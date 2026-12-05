@@ -1,0 +1,1200 @@
+
+/* =========================================================
+   MEDSPATIAL DESIGN SYSTEM
+   Professional medical imaging / SaaS application
+   ========================================================= */
+
+/* -------------------------
+   1. Design tokens
+------------------------- */
+
+:root {
+    color-scheme: light;
+
+    --ms-navy-950: #102a43;
+    --ms-navy-900: #163650;
+    --ms-navy-800: #1d4560;
+    --ms-navy-700: #28536e;
+
+    --ms-primary-700: #087e78;
+    --ms-primary-600: #0b938b;
+    --ms-primary-500: #13a69b;
+    --ms-primary-100: #dff5f1;
+    --ms-primary-50: #effaf8;
+
+    --ms-text: #253746;
+    --ms-text-secondary: #607384;
+    --ms-text-muted: #8293a1;
+
+    --ms-border: #e3eaf0;
+    --ms-border-strong: #d4dfe7;
+
+    --ms-canvas: #f4f7fa;
+    --ms-surface: #ffffff;
+    --ms-surface-soft: #f8fafc;
+
+    --ms-success: #16845b;
+    --ms-success-bg: #e9f7f0;
+
+    --ms-warning: #a96a12;
+    --ms-warning-bg: #fff5e5;
+
+    --ms-danger: #c34242;
+    --ms-danger-bg: #fff0f0;
+
+    --ms-info: #2671a5;
+    --ms-info-bg: #edf6fc;
+
+    --ms-sidebar-width: 264px;
+    --ms-topbar-height: 82px;
+
+    --ms-radius-sm: 7px;
+    --ms-radius-md: 11px;
+    --ms-radius-lg: 16px;
+
+    --ms-shadow-sm: 0 2px 8px rgba(16, 42, 67, 0.045);
+    --ms-shadow-md: 0 8px 24px rgba(16, 42, 67, 0.075);
+
+    --ms-transition: 180ms ease;
+
+    --ms-font: Inter, -apple-system, BlinkMacSystemFont,
+               "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+
+/* -------------------------
+   2. Reset and document
+------------------------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    min-width: 320px;
+    min-height: 100%;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body.ms-app {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--ms-canvas);
+    color: var(--ms-text);
+    font-family: var(--ms-font);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: var(--ms-primary-700);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--ms-primary-600);
+}
+
+img,
+svg {
+    max-width: 100%;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(19, 166, 155, 0.25);
+    outline-offset: 2px;
+}
+
+
+/* -------------------------
+   3. Main application layout
+------------------------- */
+
+.ms-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.ms-main-area {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 100vh;
+    margin-left: var(--ms-sidebar-width);
+}
+
+
+/* -------------------------
+   4. Sidebar
+------------------------- */
+
+.ms-sidebar {
+    position: fixed;
+    z-index: 1000;
+    inset: 0 auto 0 0;
+    display: flex;
+    flex-direction: column;
+    width: var(--ms-sidebar-width);
+    min-height: 100vh;
+    overflow-y: auto;
+    background: var(--ms-navy-950);
+    color: #ffffff;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.ms-sidebar-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--ms-topbar-height);
+    padding: 0 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.ms-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffffff;
+}
+
+.ms-brand:hover {
+    color: #ffffff;
+}
+
+.ms-brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border-radius: 11px;
+    background: var(--ms-primary-600);
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -1px;
+    box-shadow: 0 5px 14px rgba(11, 147, 139, 0.25);
+}
+
+.ms-brand-name {
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 720;
+    letter-spacing: -0.65px;
+}
+
+.ms-brand-name span {
+    color: #67d5c8;
+}
+
+.ms-sidebar-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 17px 15px;
+    padding: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: var(--ms-radius-md);
+    background: rgba(255, 255, 255, 0.045);
+}
+
+.ms-user-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    flex: 0 0 39px;
+    border-radius: 50%;
+    background: #d9f2ee;
+    color: var(--ms-primary-700);
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.ms-user-avatar--small {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+    font-size: 14px;
+}
+
+.ms-user-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    gap: 2px;
+}
+
+.ms-user-name {
+    overflow: hidden;
+    color: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ms-user-label {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 12px;
+    font-weight: 450;
+}
+
+.ms-sidebar-nav {
+    flex: 1;
+    padding: 13px 15px 24px;
+}
+
+.ms-nav-section {
+    margin-bottom: 25px;
+}
+
+.ms-nav-heading {
+    display: block;
+    margin: 8px 11px 11px;
+    color: #91a9b9;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.15px;
+}
+
+.ms-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 45px;
+    margin: 3px 0;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    color: #c1d0da;
+    font-size: 14px;
+    font-weight: 550;
+    transition:
+        color var(--ms-transition),
+        background var(--ms-transition),
+        border-color var(--ms-transition);
+}
+
+.ms-nav-link:hover {
+    background: rgba(255, 255, 255, 0.065);
+    color: #ffffff;
+}
+
+.ms-nav-link--active {
+    border-color: rgba(77, 204, 188, 0.12);
+    background: rgba(19, 166, 155, 0.17);
+    color: #ffffff;
+}
+
+.ms-nav-link--active .ms-nav-icon {
+    color: #65d7ca;
+}
+
+.ms-nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 21px;
+    height: 21px;
+    flex: 0 0 21px;
+    color: #9eb4c2;
+}
+
+.ms-nav-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.ms-sidebar-bottom {
+    padding: 16px 17px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.ms-sidebar-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 7px 14px;
+    color: #9fb4c1;
+    font-size: 12px;
+}
+
+.ms-status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #47c69a;
+    box-shadow: 0 0 0 3px rgba(71, 198, 154, 0.12);
+}
+
+.ms-sidebar-signout {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 43px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    color: #c1d0da;
+    font-size: 14px;
+    font-weight: 550;
+    transition: background var(--ms-transition), color var(--ms-transition);
+}
+
+.ms-sidebar-signout:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+}
+
+.ms-sidebar-close {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: #ffffff;
+    font-size: 27px;
+    line-height: 1;
+}
+
+.ms-sidebar-public {
+    margin: 22px;
+    color: #b9cbd6;
+    font-size: 14px;
+}
+
+
+/* -------------------------
+   5. Topbar
+------------------------- */
+
+.ms-topbar {
+    position: sticky;
+    z-index: 100;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--ms-topbar-height);
+    padding: 13px 34px;
+    border-bottom: 1px solid var(--ms-border);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+}
+
+.ms-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    min-width: 0;
+}
+
+.ms-topbar-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.ms-topbar-eyebrow {
+    color: var(--ms-text-muted);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.15px;
+}
+
+.ms-topbar-heading h1 {
+    margin: 0;
+    color: var(--ms-navy-950);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.35px;
+    line-height: 1.35;
+}
+
+.ms-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.ms-topbar-account {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ms-text-secondary);
+    font-size: 13px;
+    font-weight: 550;
+}
+
+.ms-menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+    border: 1px solid var(--ms-border);
+    border-radius: 9px;
+    background: #ffffff;
+    color: var(--ms-navy-900);
+}
+
+.ms-menu-toggle svg {
+    width: 21px;
+    height: 21px;
+}
+
+
+/* -------------------------
+   6. Main content
+------------------------- */
+
+.ms-main {
+    width: 100%;
+    max-width: 1800px;
+    flex: 1;
+    margin: 0 auto;
+    padding: 32px 36px 42px;
+}
+
+.ms-footer {
+    padding: 18px 36px;
+    border-top: 1px solid var(--ms-border);
+    background: #ffffff;
+}
+
+.ms-footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--ms-text-muted);
+    font-size: 12px;
+}
+
+
+/* -------------------------
+   7. Page header and breadcrumbs
+------------------------- */
+
+.ms-page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 22px;
+    margin-bottom: 27px;
+}
+
+.ms-page-header-content {
+    min-width: 0;
+}
+
+.ms-page-title {
+    margin: 0;
+    color: var(--ms-navy-950);
+    font-size: 29px;
+    font-weight: 730;
+    letter-spacing: -0.9px;
+    line-height: 1.25;
+}
+
+.ms-page-description {
+    max-width: 760px;
+    margin: 8px 0 0;
+    color: var(--ms-text-secondary);
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.ms-page-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ms-breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 0 0 18px;
+    color: var(--ms-text-muted);
+    font-size: 13px;
+}
+
+.ms-breadcrumbs a {
+    color: var(--ms-text-secondary);
+}
+
+.ms-breadcrumbs a:hover {
+    color: var(--ms-primary-700);
+}
+
+.ms-breadcrumb-separator {
+    color: #b0bdc7;
+}
+
+
+/* -------------------------
+   8. Cards and surfaces
+------------------------- */
+
+.ms-card {
+    min-width: 0;
+    border: 1px solid var(--ms-border);
+    border-radius: var(--ms-radius-lg);
+    background: var(--ms-surface);
+    box-shadow: var(--ms-shadow-sm);
+}
+
+.ms-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 21px 23px;
+    border-bottom: 1px solid var(--ms-border);
+}
+
+.ms-card-title {
+    margin: 0;
+    color: var(--ms-navy-950);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+}
+
+.ms-card-subtitle {
+    margin: 5px 0 0;
+    color: var(--ms-text-muted);
+    font-size: 13px;
+}
+
+.ms-card-body {
+    padding: 23px;
+}
+
+.ms-card-footer {
+    padding: 15px 23px;
+    border-top: 1px solid var(--ms-border);
+    background: var(--ms-surface-soft);
+    border-radius: 0 0 var(--ms-radius-lg) var(--ms-radius-lg);
+}
+
+.ms-section {
+    margin-bottom: 27px;
+}
+
+.ms-section-heading {
+    margin: 0 0 15px;
+    color: var(--ms-navy-950);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.35px;
+}
+
+
+/* -------------------------
+   9. Buttons
+------------------------- */
+
+.ms-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 17px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    transition:
+        background var(--ms-transition),
+        border-color var(--ms-transition),
+        color var(--ms-transition),
+        box-shadow var(--ms-transition),
+        transform var(--ms-transition);
+}
+
+.ms-btn:hover {
+    text-decoration: none;
+}
+
+.ms-btn:active {
+    transform: translateY(1px);
+}
+
+.ms-btn-primary {
+    border-color: var(--ms-primary-700);
+    background: var(--ms-primary-700);
+    color: #ffffff;
+    box-shadow: 0 3px 8px rgba(8, 126, 120, 0.13);
+}
+
+.ms-btn-primary:hover {
+    border-color: var(--ms-primary-600);
+    background: var(--ms-primary-600);
+    color: #ffffff;
+}
+
+.ms-btn-secondary {
+    border-color: var(--ms-border-strong);
+    background: #ffffff;
+    color: var(--ms-navy-900);
+}
+
+.ms-btn-secondary:hover {
+    border-color: #b8cbd5;
+    background: var(--ms-surface-soft);
+    color: var(--ms-navy-950);
+}
+
+.ms-btn-danger {
+    border-color: #f0cccc;
+    background: #ffffff;
+    color: var(--ms-danger);
+}
+
+.ms-btn-danger:hover {
+    border-color: var(--ms-danger);
+    background: var(--ms-danger-bg);
+    color: var(--ms-danger);
+}
+
+.ms-btn-sm {
+    min-height: 35px;
+    padding: 7px 12px;
+    font-size: 13px;
+}
+
+.ms-btn-lg {
+    min-height: 48px;
+    padding: 12px 21px;
+    font-size: 15px;
+}
+
+
+/* -------------------------
+   10. Forms
+------------------------- */
+
+.ms-form {
+    width: 100%;
+}
+
+.ms-form-group {
+    margin-bottom: 19px;
+}
+
+.ms-form-label,
+.ms-form label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--ms-navy-900);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.ms-form-control,
+.ms-form input:not([type="checkbox"]):not([type="radio"]),
+.ms-form select,
+.ms-form textarea {
+    display: block;
+    width: 100%;
+    min-height: 45px;
+    padding: 10px 13px;
+    border: 1px solid var(--ms-border-strong);
+    border-radius: 9px;
+    background: #ffffff;
+    color: var(--ms-text);
+    font-size: 14px;
+    line-height: 1.5;
+    transition:
+        border-color var(--ms-transition),
+        box-shadow var(--ms-transition);
+}
+
+.ms-form textarea,
+.ms-form-control[type="textarea"] {
+    min-height: 115px;
+    resize: vertical;
+}
+
+.ms-form-control::placeholder,
+.ms-form input::placeholder,
+.ms-form textarea::placeholder {
+    color: #9aa9b5;
+}
+
+.ms-form-control:focus,
+.ms-form input:focus,
+.ms-form select:focus,
+.ms-form textarea:focus {
+    border-color: var(--ms-primary-500);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(19, 166, 155, 0.12);
+}
+
+.ms-form-help,
+.ms-help-text {
+    display: block;
+    margin-top: 6px;
+    color: var(--ms-text-muted);
+    font-size: 12px;
+}
+
+.ms-form-error,
+.ms-error,
+.ms-invalid-feedback {
+    display: block;
+    margin-top: 6px;
+    color: var(--ms-danger);
+    font-size: 13px;
+}
+
+.ms-required {
+    color: var(--ms-danger);
+}
+
+
+/* -------------------------
+   11. Tables
+------------------------- */
+
+.ms-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--ms-border);
+    border-radius: var(--ms-radius-md);
+    background: #ffffff;
+}
+
+.ms-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    color: var(--ms-text);
+    font-size: 14px;
+    text-align: left;
+}
+
+.ms-table th {
+    padding: 14px 17px;
+    border-bottom: 1px solid var(--ms-border);
+    background: #f7f9fb;
+    color: var(--ms-text-secondary);
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 0.35px;
+    white-space: nowrap;
+}
+
+.ms-table td {
+    padding: 15px 17px;
+    border-bottom: 1px solid #edf1f4;
+    vertical-align: middle;
+    font-size: 14px;
+}
+
+.ms-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.ms-table tbody tr:hover {
+    background: #f9fbfc;
+}
+
+.ms-table-primary {
+    color: var(--ms-navy-950);
+    font-weight: 650;
+}
+
+.ms-table-secondary {
+    display: block;
+    margin-top: 3px;
+    color: var(--ms-text-muted);
+    font-size: 12px;
+}
+
+
+/* -------------------------
+   12. Status badges
+------------------------- */
+
+.ms-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 25px;
+    padding: 4px 9px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.ms-badge-success {
+    border-color: #d3eddf;
+    background: var(--ms-success-bg);
+    color: var(--ms-success);
+}
+
+.ms-badge-warning {
+    border-color: #f6e4c3;
+    background: var(--ms-warning-bg);
+    color: var(--ms-warning);
+}
+
+.ms-badge-danger {
+    border-color: #f4d5d5;
+    background: var(--ms-danger-bg);
+    color: var(--ms-danger);
+}
+
+.ms-badge-info {
+    border-color: #d7eaf7;
+    background: var(--ms-info-bg);
+    color: var(--ms-info);
+}
+
+.ms-badge-neutral {
+    border-color: var(--ms-border);
+    background: #f3f6f8;
+    color: var(--ms-text-secondary);
+}
+
+
+/* -------------------------
+   13. Alerts and messages
+------------------------- */
+
+.ms-messages {
+    display: grid;
+    gap: 11px;
+    margin-bottom: 22px;
+}
+
+.ms-alert {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 16px;
+    border: 1px solid var(--ms-border);
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--ms-text);
+    font-size: 14px;
+}
+
+.ms-alert-message {
+    flex: 1;
+}
+
+.ms-alert--success {
+    border-color: #ccebd9;
+    background: var(--ms-success-bg);
+    color: #176b4c;
+}
+
+.ms-alert--warning {
+    border-color: #f1dfbd;
+    background: var(--ms-warning-bg);
+    color: #895b15;
+}
+
+.ms-alert--error,
+.ms-alert--danger {
+    border-color: #f0cece;
+    background: var(--ms-danger-bg);
+    color: #a83232;
+}
+
+.ms-alert--info {
+    border-color: #d5e8f5;
+    background: var(--ms-info-bg);
+    color: #245f88;
+}
+
+.ms-alert-close {
+    flex: 0 0 auto;
+    padding: 0 2px;
+    border: 0;
+    background: transparent;
+    color: currentColor;
+    font-size: 21px;
+    line-height: 1;
+    opacity: 0.7;
+}
+
+.ms-alert-close:hover {
+    opacity: 1;
+}
+
+
+/* -------------------------
+   14. Utility classes
+------------------------- */
+
+.ms-text-primary {
+    color: var(--ms-primary-700);
+}
+
+.ms-text-muted {
+    color: var(--ms-text-muted);
+}
+
+.ms-text-secondary {
+    color: var(--ms-text-secondary);
+}
+
+.ms-text-danger {
+    color: var(--ms-danger);
+}
+
+.ms-text-success {
+    color: var(--ms-success);
+}
+
+.ms-fw-semibold {
+    font-weight: 650;
+}
+
+.ms-fw-bold {
+    font-weight: 750;
+}
+
+.ms-w-100 {
+    width: 100%;
+}
+
+.ms-flex {
+    display: flex;
+}
+
+.ms-flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ms-flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.ms-flex-wrap {
+    flex-wrap: wrap;
+}
+
+.ms-gap-8 {
+    gap: 8px;
+}
+
+.ms-gap-12 {
+    gap: 12px;
+}
+
+.ms-gap-16 {
+    gap: 16px;
+}
+
+.ms-mt-16 {
+    margin-top: 16px;
+}
+
+.ms-mb-16 {
+    margin-bottom: 16px;
+}
+
+.ms-mb-24 {
+    margin-bottom: 24px;
+}
+
+
+/* -------------------------
+   15. Responsive sidebar
+------------------------- */
+
+.ms-sidebar-backdrop {
+    display: none;
+}
+
+@media (max-width: 1100px) {
+    :root {
+        --ms-sidebar-width: 238px;
+    }
+
+    .ms-main {
+        padding-right: 27px;
+        padding-left: 27px;
+    }
+
+    .ms-topbar {
+        padding-right: 27px;
+        padding-left: 27px;
+    }
+}
+
+@media (max-width: 900px) {
+    .ms-main-area {
+        margin-left: 0;
+    }
+
+    .ms-sidebar {
+        z-index: 1200;
+        transform: translateX(-100%);
+        transition: transform 220ms ease;
+        box-shadow: var(--ms-shadow-md);
+    }
+
+    .ms-sidebar-open .ms-sidebar {
+        transform: translateX(0);
+    }
+
+    .ms-sidebar-backdrop {
+        position: fixed;
+        z-index: 1100;
+        inset: 0;
+        display: block;
+        visibility: hidden;
+        border: 0;
+        background: rgba(10, 25, 40, 0.48);
+        opacity: 0;
+        transition:
+            opacity 220ms ease,
+            visibility 220ms ease;
+    }
+
+    .ms-sidebar-open .ms-sidebar-backdrop {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .ms-menu-toggle {
+        display: inline-flex;
+    }
+
+    .ms-sidebar-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 35px;
+        height: 35px;
+    }
+}
+
+@media (max-width: 600px) {
+    :root {
+        --ms-topbar-height: 70px;
+    }
+
+    .ms-topbar {
+        min-height: var(--ms-topbar-height);
+        padding: 10px 16px;
+    }
+
+    .ms-topbar-left {
+        gap: 11px;
+    }
+
+    .ms-topbar-heading h1 {
+        font-size: 17px;
+    }
+
+    .ms-topbar-eyebrow {
+        font-size: 9px;
+    }
+
+    .ms-topbar-account > span {
+        display: none;
+    }
+
+    .ms-main {
+        padding: 24px 16px 30px;
+    }
+
+    .ms-page-header {
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 22px;
+    }
+
+    .ms-page-title {
+        font-size: 25px;
+    }
+
+    .ms-page-description {
+        font-size: 14px;
+    }
+
+    .ms-page-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .ms-card-header,
+    .ms-card-body {
+        padding: 17px;
+    }
+
+    .ms-card-footer {
+        padding: 13px 17px;
+    }
+
+    .ms-footer {
+        padding: 15px 16px;
+    }
+
+    .ms-footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

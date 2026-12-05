@@ -22,6 +22,7 @@ from src.services.organizations.forms import (
     OrganizationMemberForm,
 )
 from src.services.organizations.models import Organization, OrganizationMember
+from ..doctors.models import Doctor
 
 
 class OrganizationAccessMixin:
@@ -166,6 +167,13 @@ class OrganizationDetailView(
         context["members"] = organization.members.filter(
             is_active=True
         ).select_related("user")
+
+        context["doctors"] = (
+            organization.doctors.filter(
+                status=Doctor.Status.ACTIVE
+            )
+            .select_related("user")
+        )
 
         context["member_count"] = context["members"].count()
 
