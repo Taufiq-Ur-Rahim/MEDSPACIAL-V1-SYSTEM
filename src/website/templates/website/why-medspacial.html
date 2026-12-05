@@ -1,0 +1,394 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="gt-breadcrumb-wrapper bg-cover"
+     style="background-image: url('{% static 'website/img/breadcrumb-bg.jpg' %}');">
+    <div class="container">
+        <div class="gt-page-heading">
+            <div class="gt-breadcrumb-sub-title">
+                <h1 class="wow fadeInUp" data-wow-delay=".3s">
+                    Why <span>MedSpatial</span>
+                </h1>
+            </div>
+            <ul class="gt-breadcrumb-items wow fadeInUp" data-wow-delay=".5s">
+                <li><a href="{% url 'website:home' %}">Home</a></li>
+                <li><i class="fa-solid fa-chevron-right"></i></li>
+                <li>Why MedSpatial</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<section class="gt-about-section fix section-padding pt-0">
+    <div class="container">
+        <div class="gt-about-wrapper-3 section-padding pb-0">
+            <div class="clicp-shape">
+                <img src="{% static 'website/img/new-add/clip-path.png' %}" alt="">
+            </div>
+
+            <div class="row g-4 align-items-center">
+                <div class="col-xl-6">
+                    <div class="gt-about-content">
+                        <div class="gt-section-title style-3 mb-0">
+                            <h6 class="tt-capitalize wow fadeInUp">
+                                A Spatial Approach to Medical Imaging
+                            </h6>
+                            <h2 class="char-animation">
+                                See Medical Imaging Beyond the 2D Slice
+                            </h2>
+                        </div>
+
+                        <p class="gt-text wow fadeInUp" data-wow-delay=".3s">
+                            MedSpatial brings medical image viewing, AI-assisted anatomical
+                            processing, and interactive 3D visualization together in one
+                            platform. It is designed to help users explore imaging data
+                            from individual slices to spatial anatomical models.
+                        </p>
+
+                        <ul class="gt-list-items wow fadeInUp" data-wow-delay=".5s">
+                            <li>
+                                <span class="gt-circle-box"></span>
+                                <div class="gt-content">
+                                    <h4>Connected Imaging Workflow</h4>
+                                    <span>
+                                        Organize imaging studies, inspect 2D slices, and
+                                        move through processing and visualization in a
+                                        connected workflow.
+                                    </span>
+                                </div>
+                            </li>
+
+                            <li>
+                                <span class="gt-circle-box"></span>
+                                <div class="gt-content">
+                                    <h4>AI-Assisted Anatomy Processing</h4>
+                                    <span>
+                                        Use AI-assisted segmentation to help identify
+                                        anatomical structures in supported imaging data.
+                                        Processing results remain available for review.
+                                    </span>
+                                </div>
+                            </li>
+
+                            <li>
+                                <span class="gt-circle-box"></span>
+                                <div class="gt-content">
+                                    <h4>Interactive 3D Exploration</h4>
+                                    <span>
+                                        Explore generated anatomical models through
+                                        interactive viewing, spatial navigation, and
+                                        supported measurement tools.
+                                    </span>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <div class="gt-about-button mt-4 wow fadeInUp" data-wow-delay=".6s">
+                            <a href="{% url 'website:workflow' %}" class="gt-theme-btn">
+                                Explore the Workflow
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-6">
+                    <div class="gt-about-image agn-choose-5-img">
+                        <div class="crm-imagewow wow fadeInRight" data-wow-delay=".3s">
+                            <div class="medspatial-why-visual">
+                                <div class="medspatial-visual-header">
+                                    <span class="medspatial-status-dot"></span>
+                                    <span>MEDSPATIAL WORKSPACE</span>
+                                </div>
+
+                                <div class="medspatial-visual-main">
+                                    <div class="medspatial-visual-panel">
+                                        <i class="fa-solid fa-layer-group"></i>
+                                        <span>2D Imaging</span>
+                                        <small>Slice exploration</small>
+                                    </div>
+
+                                    <div class="medspatial-visual-connector">
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                    </div>
+
+                                    <div class="medspatial-visual-panel medspatial-visual-panel-primary">
+                                        <i class="fa-solid fa-brain"></i>
+                                        <span>AI Processing</span>
+                                        <small>Assisted segmentation</small>
+                                    </div>
+
+                                    <div class="medspatial-visual-connector">
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                    </div>
+
+                                    <div class="medspatial-visual-panel">
+                                        <i class="fa-solid fa-cube"></i>
+                                        <span>3D Anatomy</span>
+                                        <small>Spatial exploration</small>
+                                    </div>
+                                </div>
+
+                                <div class="medspatial-visual-footer">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                    Imaging support with professional review
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="gt-technology-section fix section-padding pt-0">
+    <div class="container">
+        <div class="row g-4">
+
+            <div class="col-lg-6">
+                <div class="gt-technology-box-items fix bg-cover"
+                     style="background-image: url('{% static 'website/img/home-2/technology-bg.jpg' %}');">
+                    <div class="content">
+                        <div class="gt-section-title style-2 mb-0">
+                            <h6 class="wow fadeInUp tt-capitalize">Imaging-Centered Design</h6>
+                            <h2 class="text-white char-animation">
+                                Built Around Medical Imaging
+                            </h2>
+                        </div>
+                        <p class="wow fadeInUp" data-wow-delay=".3s">
+                            MedSpatial focuses on medical imaging workflows, with CT as
+                            the primary imaging modality and X-ray as a secondary area
+                            of support. The platform is structured to accommodate
+                            additional imaging modalities in future development.
+                        </p>
+                        <a href="{% url 'website:imaging' %}" class="gt-theme-btn style-4 mt-3">
+                            Explore Imaging
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="gt-technology-box-items fix bg-cover"
+                     style="background-image: url('{% static 'website/img/home-2/technology-bg.jpg' %}');">
+                    <div class="content">
+                        <div class="gt-section-title style-2 mb-0">
+                            <h6 class="wow fadeInUp tt-capitalize">Responsible AI Assistance</h6>
+                            <h2 class="text-white char-animation">
+                                Technology With Human Oversight
+                            </h2>
+                        </div>
+                        <p class="wow fadeInUp" data-wow-delay=".3s">
+                            AI-generated segmentations and measurements are intended
+                            to support imaging exploration and review. They are not
+                            independent medical diagnoses and should be reviewed by
+                            qualified professionals.
+                        </p>
+                        <a href="{% url 'website:processing' %}" class="gt-theme-btn style-4 mt-3">
+                            Understand AI Processing
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="gt-feature-section-3 fix section-padding">
+    <div class="container">
+        <div class="gt-section-title style-3 text-center">
+            <h6 class="wow fadeInUp tt-capitalize">Designed for Learning and Exploration</h6>
+            <h2 class="char-animation">One Platform, Multiple Perspectives</h2>
+            <p class="mt-3 wow fadeInUp" data-wow-delay=".3s">
+                MedSpatial brings together imaging data, anatomical processing,
+                and spatial visualization for different professional and educational
+                use cases.
+            </p>
+        </div>
+
+        <div class="row g-4 mt-3">
+            <div class="col-lg-4 col-md-6">
+                <div class="gt-feature-box-items-3 h-100">
+                    <div class="icon">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+                    <div class="content">
+                        <h3>Medical Professionals</h3>
+                        <p>
+                            Explore imaging studies, review AI-assisted results,
+                            and examine anatomical structures in a spatial view.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="gt-feature-box-items-3 h-100">
+                    <div class="icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div class="content">
+                        <h3>Medical Students</h3>
+                        <p>
+                            Use interactive anatomical models and imaging views
+                            to support learning and spatial understanding.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="gt-feature-box-items-3 h-100">
+                    <div class="icon">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                    <div class="content">
+                        <h3>Teachers and Educators</h3>
+                        <p>
+                            Use 2D and 3D visualization as an educational aid
+                            when explaining anatomical structures and imaging concepts.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .medspatial-why-visual {
+        width: 100%;
+        min-height: 390px;
+        padding: 25px;
+        border-radius: 22px;
+        background: linear-gradient(145deg, #101d3a, #183c70);
+        box-shadow: 0 20px 55px rgba(15, 35, 75, .18);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        color: #fff;
+    }
+
+    .medspatial-visual-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #dce8ff;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+    }
+
+    .medspatial-status-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #37d6a0;
+    }
+
+    .medspatial-visual-main {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 35px 0;
+    }
+
+    .medspatial-visual-panel {
+        min-width: 125px;
+        padding: 22px 12px;
+        border: 1px solid rgba(255,255,255,.18);
+        border-radius: 14px;
+        background: rgba(255,255,255,.08);
+        text-align: center;
+    }
+
+    .medspatial-visual-panel i {
+        display: block;
+        margin-bottom: 13px;
+        font-size: 28px;
+        color: #8fc4ff;
+    }
+
+    .medspatial-visual-panel span,
+    .medspatial-visual-panel small {
+        display: block;
+    }
+
+    .medspatial-visual-panel span {
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .medspatial-visual-panel small {
+        margin-top: 5px;
+        color: #c4d4ed;
+        font-size: 11px;
+    }
+
+    .medspatial-visual-panel-primary {
+        background: rgba(56, 130, 246, .25);
+        border-color: rgba(120, 177, 255, .6);
+    }
+
+    .medspatial-visual-panel-primary i {
+        color: #65e0c0;
+    }
+
+    .medspatial-visual-connector {
+        color: #8fc4ff;
+    }
+
+    .medspatial-visual-footer {
+        padding-top: 17px;
+        border-top: 1px solid rgba(255,255,255,.15);
+        color: #dce8ff;
+        font-size: 13px;
+    }
+
+    .medspatial-visual-footer i {
+        margin-right: 8px;
+        color: #65e0c0;
+    }
+
+    @media (max-width: 575px) {
+        .medspatial-why-visual {
+            padding: 18px;
+        }
+
+        .medspatial-visual-connector {
+            display: none;
+        }
+
+        .medspatial-visual-panel {
+            min-width: 110px;
+        }
+    }
+</style>
+
+{% endblock content %}
+
+{% block newsletter %}
+<div class="gt-section-title style-3 mb-0">
+    <h6 class="wow fadeInUp tt-capitalize">Explore MedSpatial</h6>
+    <h2 class="char-animation">Move From Imaging to Spatial Understanding</h2>
+</div>
+
+<p class="wow fadeInUp" data-wow-delay=".3s">
+    Discover how medical imaging, AI-assisted processing, and interactive
+    3D visualization work together in MedSpatial.
+</p>
+
+<div class="gt-cta-btn wow fadeInUp" data-wow-delay=".5s">
+    <a href="{% url 'website:workflow' %}" class="gt-theme-btn style-3 bg-header">
+        Explore Workflow
+    </a>
+    <a href="{% url 'website:contact' %}" class="gt-theme-btn style-3">
+        Contact Us
+    </a>
+</div>
+{% endblock newsletter %}

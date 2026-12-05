@@ -1,0 +1,538 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="gt-breadcrumb-wrapper bg-cover"
+     style="background-image: url('{% static 'website/img/breadcrumb-bg.jpg' %}');">
+    <div class="container">
+        <div class="gt-page-heading">
+            <div class="gt-breadcrumb-sub-title">
+                <h1 class="wow fadeInUp" data-wow-delay=".3s">
+                    Medical <span>Visualization</span>
+                </h1>
+            </div>
+            <ul class="gt-breadcrumb-items wow fadeInUp" data-wow-delay=".5s">
+                <li><a href="{% url 'website:home' %}">Home</a></li>
+                <li><i class="fa-solid fa-chevron-right"></i></li>
+                <li>Visualization</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<section class="gt-hero-section gt-hero-3 fix" style="padding: 90px 0;">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="gt-hero-content">
+                    <h6 class="wow fadeInUp tt-capitalize">Explore Anatomy in Three Dimensions</h6>
+                    <h1 class="char-animation">
+                        From 2D Medical Images to Interactive 3D Anatomy
+                    </h1>
+                    <p class="wow fadeInUp" data-wow-delay=".3s">
+                        MedSpatial connects conventional medical image viewing
+                        with spatial anatomical visualization. Explore image
+                        slices, inspect generated anatomical structures, and
+                        interact with 3D models in a unified workspace.
+                    </p>
+                    <div class="wow fadeInUp" data-wow-delay=".5s">
+                        <a href="{% url 'website:workflow' %}" class="gt-theme-btn me-2">
+                            View Workflow
+                        </a>
+                        <a href="{% url 'website:processing' %}" class="gt-theme-btn style-3">
+                            AI Processing
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="medspatial-visualization-preview">
+                    <div class="medspatial-preview-toolbar">
+                        <span><i class="fa-solid fa-circle"></i> Imaging Workspace</span>
+                        <span><i class="fa-solid fa-expand"></i></span>
+                    </div>
+
+                    <div class="medspatial-preview-grid">
+                        <div class="medspatial-preview-slice">
+                            <span class="preview-label">2D IMAGE VIEW</span>
+                            <div class="slice-placeholder">
+                                <div class="slice-ring slice-ring-one"></div>
+                                <div class="slice-ring slice-ring-two"></div>
+                                <div class="slice-center"></div>
+                            </div>
+                            <small>Image slice exploration</small>
+                        </div>
+
+                        <div class="medspatial-preview-model">
+                            <span class="preview-label">3D MODEL VIEW</span>
+                            <div class="model-placeholder">
+                                <div class="model-orbit model-orbit-one"></div>
+                                <div class="model-orbit model-orbit-two"></div>
+                                <div class="model-core">
+                                    <i class="fa-solid fa-cube"></i>
+                                </div>
+                            </div>
+                            <small>Spatial anatomy exploration</small>
+                        </div>
+                    </div>
+
+                    <div class="medspatial-preview-footer">
+                        <span><i class="fa-solid fa-layer-group"></i> Image Data</span>
+                        <span><i class="fa-solid fa-cube"></i> 3D Structures</span>
+                        <span><i class="fa-solid fa-ruler"></i> Measurements</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="service-section-2 fix section-padding">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8 text-center">
+                <div class="gt-section-title style-3">
+                    <h6 class="wow fadeInUp tt-capitalize">Visualization Capabilities</h6>
+                    <h2 class="char-animation">Explore Imaging From Every Perspective</h2>
+                    <p class="wow fadeInUp" data-wow-delay=".3s">
+                        A visualization environment designed to connect image
+                        inspection, anatomical structures, and spatial exploration.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-xl-4 col-lg-6 col-md-6">
+                <div class="medspatial-visual-card">
+                    <div class="medspatial-visual-card-icon">
+                        <i class="fa-solid fa-images"></i>
+                    </div>
+                    <h3>2D Image Viewing</h3>
+                    <p>
+                        Navigate through medical image slices and inspect
+                        imaging data in a dedicated 2D viewing environment.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-xl-4 col-lg-6 col-md-6">
+                <div class="medspatial-visual-card">
+                    <div class="medspatial-visual-card-icon">
+                        <i class="fa-solid fa-cube"></i>
+                    </div>
+                    <h3>3D Anatomical Models</h3>
+                    <p>
+                        Explore supported anatomical structures as interactive
+                        3D models generated from processed imaging data.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-xl-4 col-lg-6 col-md-6">
+                <div class="medspatial-visual-card">
+                    <div class="medspatial-visual-card-icon">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                    </div>
+                    <h3>Spatial Interaction</h3>
+                    <p>
+                        Interact with 3D models through supported viewing
+                        controls, including rotation, zooming, and navigation.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-xl-4 col-lg-6 col-md-6">
+                <div class="medspatial-visual-card">
+                    <div class="medspatial-visual-card-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3>Anatomical Structure Review</h3>
+                    <p>
+                        Review available segmented structures and examine
+                        their spatial relationships within the 3D environment.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-xl-4 col-lg-6 col-md-6">
+                <div class="medspatial-visual-card">
+                    <div class="medspatial-visual-card-icon">
+                        <i class="fa-solid fa-ruler-combined"></i>
+                    </div>
+                    <h3>Measurements</h3>
+                    <p>
+                        Use supported measurement tools to examine selected
+                        dimensions and record imaging-related observations.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-xl-4 col-lg-6 col-md-6">
+                <div class="medspatial-visual-card">
+                    <div class="medspatial-visual-card-icon">
+                        <i class="fa-solid fa-note-sticky"></i>
+                    </div>
+                    <h3>Annotations and Findings</h3>
+                    <p>
+                        Support structured review through annotations,
+                        measurements, and documentation associated with
+                        imaging studies.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="gt-feature-section-3 fix section-padding">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="gt-section-title style-3">
+                    <h6 class="wow fadeInUp tt-capitalize">Interactive Spatial Workspace</h6>
+                    <h2 class="char-animation">Understand the Structure, Not Just the Slice</h2>
+                </div>
+                <p class="wow fadeInUp" data-wow-delay=".3s">
+                    Two-dimensional images provide slice-level information.
+                    Spatial visualization adds another perspective by allowing
+                    users to explore supported anatomical structures as
+                    three-dimensional models.
+                </p>
+                <p class="wow fadeInUp" data-wow-delay=".4s">
+                    MedSpatial uses web-based visualization technologies,
+                    including Three.js and vtk.js, as part of its imaging
+                    and 3D exploration architecture.
+                </p>
+
+                <a href="{% url 'website:processing' %}" class="gt-theme-btn mt-3 wow fadeInUp">
+                    Explore AI Processing
+                </a>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="medspatial-visualization-feature">
+                    <div class="visualization-feature-top">
+                        <i class="fa-solid fa-cube"></i>
+                        <span>SPATIAL EXPLORATION</span>
+                    </div>
+                    <div class="visualization-feature-center">
+                        <div class="visualization-feature-orbit orbit-a"></div>
+                        <div class="visualization-feature-orbit orbit-b"></div>
+                        <div class="visualization-feature-object">
+                            <i class="fa-solid fa-cubes-stacked"></i>
+                        </div>
+                    </div>
+                    <div class="visualization-feature-bottom">
+                        <div>
+                            <i class="fa-solid fa-rotate"></i>
+                            <span>Rotate</span>
+                        </div>
+                        <div>
+                            <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            <span>Zoom</span>
+                        </div>
+                        <div>
+                            <i class="fa-solid fa-ruler"></i>
+                            <span>Measure</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .medspatial-visualization-preview {
+        padding: 20px;
+        border: 1px solid #e6edf6;
+        border-radius: 20px;
+        background: #fff;
+        box-shadow: 0 20px 55px rgba(24, 54, 100, .12);
+    }
+
+    .medspatial-preview-toolbar,
+    .medspatial-preview-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        color: #425777;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .medspatial-preview-toolbar {
+        padding-bottom: 16px;
+        border-bottom: 1px solid #e9eef5;
+    }
+
+    .medspatial-preview-toolbar i {
+        color: #2e70d1;
+    }
+
+    .medspatial-preview-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        padding: 20px 0;
+    }
+
+    .medspatial-preview-slice,
+    .medspatial-preview-model {
+        min-width: 0;
+        padding: 15px;
+        border-radius: 13px;
+        background: #101e38;
+        color: #fff;
+        text-align: center;
+    }
+
+    .preview-label {
+        display: block;
+        color: #a8c6f2;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .slice-placeholder,
+    .model-placeholder {
+        position: relative;
+        height: 190px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .slice-ring {
+        position: absolute;
+        border: 2px solid rgba(145, 190, 255, .65);
+        border-radius: 50%;
+    }
+
+    .slice-ring-one {
+        width: 130px;
+        height: 150px;
+        transform: rotate(25deg);
+    }
+
+    .slice-ring-two {
+        width: 90px;
+        height: 120px;
+        transform: rotate(-25deg);
+        border-color: rgba(84, 222, 195, .7);
+    }
+
+    .slice-center {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #a8caff, #416da9);
+        box-shadow: 0 0 30px rgba(105, 167, 255, .45);
+    }
+
+    .model-orbit {
+        position: absolute;
+        width: 130px;
+        height: 150px;
+        border: 2px solid rgba(115, 174, 255, .6);
+        border-radius: 45%;
+    }
+
+    .model-orbit-one {
+        transform: rotate(40deg);
+    }
+
+    .model-orbit-two {
+        transform: rotate(-40deg);
+        border-color: rgba(86, 218, 192, .65);
+    }
+
+    .model-core {
+        width: 75px;
+        height: 75px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 20px;
+        background: linear-gradient(145deg, #4b8ce0, #254d91);
+        color: #fff;
+        font-size: 28px;
+        box-shadow: 0 0 35px rgba(69, 135, 222, .4);
+        transform: rotate(12deg);
+    }
+
+    .medspatial-preview-slice small,
+    .medspatial-preview-model small {
+        color: #b6c9e5;
+        font-size: 11px;
+    }
+
+    .medspatial-preview-footer {
+        justify-content: center;
+        flex-wrap: wrap;
+        padding-top: 15px;
+        border-top: 1px solid #e9eef5;
+    }
+
+    .medspatial-preview-footer i {
+        margin-right: 5px;
+        color: #2e70d1;
+    }
+
+    .medspatial-visual-card {
+        height: 100%;
+        min-height: 255px;
+        padding: 30px;
+        border: 1px solid #e8edf4;
+        border-radius: 15px;
+        background: #fff;
+        box-shadow: 0 8px 28px rgba(20, 48, 90, .05);
+        transition: all .3s ease;
+    }
+
+    .medspatial-visual-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 38px rgba(20, 48, 90, .11);
+    }
+
+    .medspatial-visual-card-icon {
+        width: 58px;
+        height: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        border-radius: 14px;
+        background: #edf4ff;
+        color: #2868c4;
+        font-size: 23px;
+    }
+
+    .medspatial-visual-card h3 {
+        margin-bottom: 12px;
+        color: #172b4d;
+        font-size: 20px;
+    }
+
+    .medspatial-visual-card p {
+        color: #64748b;
+        line-height: 1.7;
+    }
+
+    .medspatial-visualization-feature {
+        padding: 25px;
+        border-radius: 20px;
+        background: linear-gradient(145deg, #101e38, #1d4277);
+        color: #fff;
+        box-shadow: 0 20px 50px rgba(16, 31, 61, .16);
+    }
+
+    .visualization-feature-top {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #c2d9ff;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .visualization-feature-top i {
+        color: #65dfc0;
+        font-size: 20px;
+    }
+
+    .visualization-feature-center {
+        position: relative;
+        height: 270px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .visualization-feature-orbit {
+        position: absolute;
+        width: 190px;
+        height: 220px;
+        border: 2px solid rgba(126, 185, 255, .55);
+        border-radius: 45%;
+    }
+
+    .orbit-a {
+        transform: rotate(45deg);
+    }
+
+    .orbit-b {
+        transform: rotate(-45deg);
+        border-color: rgba(86, 218, 192, .6);
+    }
+
+    .visualization-feature-object {
+        width: 100px;
+        height: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 25px;
+        background: linear-gradient(145deg, #5296ed, #28518e);
+        color: #fff;
+        font-size: 38px;
+        box-shadow: 0 0 45px rgba(78, 147, 239, .35);
+    }
+
+    .visualization-feature-bottom {
+        display: flex;
+        justify-content: space-around;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255,255,255,.15);
+    }
+
+    .visualization-feature-bottom div {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #d4e3f9;
+        font-size: 12px;
+    }
+
+    .visualization-feature-bottom i {
+        color: #65dfc0;
+    }
+
+    @media (max-width: 575px) {
+        .medspatial-preview-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .medspatial-preview-footer {
+            justify-content: flex-start;
+        }
+    }
+</style>
+
+{% endblock content %}
+
+{% block newsletter %}
+<div class="gt-section-title style-3 mb-0">
+    <h6 class="wow fadeInUp tt-capitalize">Explore the Platform</h6>
+    <h2 class="char-animation">Discover the Processing Behind Every Model</h2>
+</div>
+<p class="wow fadeInUp" data-wow-delay=".3s">
+    See how MedSpatial prepares imaging data and generates AI-assisted
+    anatomical outputs for spatial exploration.
+</p>
+<div class="gt-cta-btn wow fadeInUp" data-wow-delay=".5s">
+    <a href="{% url 'website:processing' %}" class="gt-theme-btn style-3 bg-header">
+        Explore Processing
+    </a>
+    <a href="{% url 'website:imaging' %}" class="gt-theme-btn style-3">
+        Imaging Support
+    </a>
+</div>
+{% endblock newsletter %}

@@ -1,34 +1,86 @@
+
 {% extends 'website/base.html' %}
 {% load static %}
 
-{% block title %}MedSpatial | See Anatomy Beyond the Scan{% endblock title %}
-{% block meta_description %}MedSpatial connects medical imaging workflows, AI-assisted CT processing and interactive 3D anatomy visualization to support clinical review.{% endblock meta_description %}
+{% block title %}MedSpatial | AI-Assisted Medical Imaging & 3D Anatomy{% endblock title %}
+
+{% block meta_description %}
+MedSpatial brings medical imaging workflows, AI-assisted CT processing, anatomical segmentation and interactive 3D visualization together to support professional review and medical education.
+{% endblock meta_description %}
 
 {% block content %}
-<!-- Hero Section -->
+
+<!-- =====================================================
+     HERO
+====================================================== -->
 <section class="gt-hero-section-3 section-padding fix">
     <div class="container">
         <div class="row align-items-center gy-5">
             <div class="col-lg-6">
                 <div class="gt-hero-content-3">
-                    <span class="gt-sub-title wow fadeInUp">MEDICAL IMAGING, CONNECTED</span>
-                    <h1 class="wow fadeInUp" data-wow-delay=".2s">See beyond the scan. <span>Understand anatomy in 3D.</span></h1>
-                    <p class="wow fadeInUp" data-wow-delay=".4s">MedSpatial brings imaging study workflows, AI-assisted CT processing and spatial anatomy visualization together in one workspace designed to support medical professionals.</p>
+                    <span class="gt-sub-title wow fadeInUp">
+                        AI-ASSISTED MEDICAL IMAGING
+                    </span>
+
+                    <h1 class="wow fadeInUp" data-wow-delay=".2s">
+                        See beyond the scan.
+                        <span>Understand anatomy in 3D.</span>
+                    </h1>
+
+                    <p class="wow fadeInUp" data-wow-delay=".4s">
+                        MedSpatial connects medical imaging studies, AI-assisted
+                        CT processing and interactive spatial anatomy visualization
+                        in one organized environment for healthcare professionals
+                        and medical education.
+                    </p>
+
                     <div class="gt-hero-button wow fadeInUp" data-wow-delay=".6s">
-                        <a href="{% url 'account_signup' %}" class="gt-theme-btn">Create your workspace <i class="fa-solid fa-arrow-right"></i></a>
-                        <a href="#workflow" class="gt-link-btn">Explore the workflow <i class="fa-solid fa-arrow-down"></i></a>
+                        <a href="{% url 'account_signup' %}" class="gt-theme-btn">
+                            Create your workspace
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                        <a href="#platform-overview" class="gt-link-btn">
+                            Explore the platform
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </a>
                     </div>
-                    <p class="mt-3 mb-0"><small>Currently focused on CT imaging. Additional modality support is planned.</small></p>
+
+                    <div class="d-flex flex-wrap align-items-center gap-3 mt-4 wow fadeInUp"
+                         data-wow-delay=".8s">
+                        <span class="d-inline-flex align-items-center gap-2">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <small>Imaging-centered workflow</small>
+                        </span>
+
+                        <span class="d-inline-flex align-items-center gap-2">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <small>Professional review focused</small>
+                        </span>
+                    </div>
                 </div>
             </div>
+
             <div class="col-lg-6">
                 <div class="gt-hero-image-3 wow fadeInUp" data-wow-delay=".3s">
                     <div class="gt-hero-image-main">
-                        <img src="{% static 'website/img/home-3/hero-image.png' %}" alt="Medical imaging visualization preview" onerror="this.style.display='none'">
+                        <img
+                            src="{% static 'website/img/home-3/hero/hero-image.png' %}"
+                            alt="MedSpatial medical imaging and spatial visualization concept"
+                        >
                     </div>
+
                     <div class="gt-hero-image-content">
-                        <span class="gt-icon"><i class="fa-solid fa-cube"></i></span>
-                        <div><h5>From image slices to spatial context</h5><p>Review imaging data with an additional 3D perspective.</p></div>
+                        <span class="gt-icon">
+                            <i class="fa-solid fa-cube"></i>
+                        </span>
+                        <div>
+                            <h5>From image slices to spatial context</h5>
+                            <p>
+                                Explore anatomical structures with an additional
+                                three-dimensional perspective.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -36,164 +88,479 @@
     </div>
 </section>
 
-<!-- Platform Introduction -->
-<section class="gt-about-section-3 section-padding pt-0" id="capabilities">
+
+<!-- =====================================================
+     PLATFORM OVERVIEW
+====================================================== -->
+<section class="gt-about-section-3 section-padding pt-0" id="platform-overview">
     <div class="container">
         <div class="row justify-content-center">
-            <div class="col-xl-8 text-center">
+            <div class="col-xl-8">
                 <div class="gt-section-title text-center">
-                    <span class="gt-sub-title">THE MEDSPATIAL APPROACH</span>
-                    <h2>One connected workflow for imaging review and spatial understanding</h2>
-                    <p>Move from study organization and 2D image review toward AI-assisted processing, 3D anatomy and structured clinical documentation.</p>
+                    <span class="gt-sub-title">THE MEDSPATIAL PLATFORM</span>
+                    <h2>
+                        A connected workspace for medical imaging and spatial anatomy
+                    </h2>
+                    <p>
+                        Bring imaging data, AI-assisted processing, three-dimensional
+                        visualization and review documentation into a connected workflow.
+                    </p>
                 </div>
             </div>
         </div>
+
         <div class="row g-4 mt-2">
             <div class="col-lg-4 col-md-6">
                 <div class="gt-feature-box-items-3 h-100">
-                    <div class="gt-feature-icon"><i class="fa-solid fa-folder-open"></i></div>
-                    <h3>Organized imaging studies</h3>
-                    <p>Manage patient records, imaging studies and DICOM data within an organization-based workspace with role-aware access.</p>
+                    <div class="gt-feature-icon">
+                        <i class="fa-solid fa-folder-open"></i>
+                    </div>
+                    <h3>Imaging study management</h3>
+                    <p>
+                        Organize patient records, imaging studies and DICOM data
+                        within an organization-based workspace with role-aware access.
+                    </p>
                 </div>
             </div>
+
             <div class="col-lg-4 col-md-6">
                 <div class="gt-feature-box-items-3 h-100">
-                    <div class="gt-feature-icon"><i class="fa-solid fa-brain"></i></div>
-                    <h3>AI-assisted CT processing</h3>
-                    <p>Support CT workflows with automated image-processing and anatomy-segmentation pipelines that produce reviewable outputs.</p>
+                    <div class="gt-feature-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3>AI-assisted processing</h3>
+                    <p>
+                        Use supported imaging pipelines to assist with CT processing,
+                        anatomical segmentation and the generation of reviewable outputs.
+                    </p>
                 </div>
             </div>
+
             <div class="col-lg-4 col-md-6">
                 <div class="gt-feature-box-items-3 h-100">
-                    <div class="gt-feature-icon"><i class="fa-solid fa-cubes"></i></div>
-                    <h3>Spatial anatomy visualization</h3>
-                    <p>Explore segmented anatomy in a 3D environment alongside the source imaging context and derived measurements.</p>
+                    <div class="gt-feature-icon">
+                        <i class="fa-solid fa-cubes"></i>
+                    </div>
+                    <h3>3D anatomy visualization</h3>
+                    <p>
+                        Explore anatomical structures in a spatial environment while
+                        retaining their relationship with the original imaging study.
+                    </p>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Imaging and Visualization -->
+
+<!-- =====================================================
+     MEDICAL IMAGING
+====================================================== -->
 <section class="gt-service-section-3 section-padding fix" id="imaging">
     <div class="container">
         <div class="row align-items-center gy-5">
             <div class="col-lg-6">
-                <div class="gt-service-image-3">
-                    <img src="{% static 'website/img/home-3/service-image.png' %}" alt="Medical imaging study review" onerror="this.style.display='none'">
+                <div class="gt-service-image-3 wow fadeInLeft">
+                    <img
+                        src="{% static 'website/img/home-3/choose-us.png' %}"
+                        alt="Medical imaging workflow illustration"
+                    >
                 </div>
             </div>
+
             <div class="col-lg-6">
                 <div class="gt-section-title">
-                    <span class="gt-sub-title">IMAGING WORKFLOW</span>
-                    <h2>Keep the imaging study at the center</h2>
-                    <p>MedSpatial is being built around medical imaging data and the professionals who review it. The initial implementation prioritizes CT studies and DICOM-based workflows.</p>
+                    <span class="gt-sub-title">MEDICAL IMAGING WORKFLOW</span>
+                    <h2>
+                        Keep the original imaging study at the center
+                    </h2>
+                    <p>
+                        MedSpatial is being developed around medical imaging data
+                        and the people who work with it. The initial implementation
+                        focuses on CT studies and DICOM-based workflows.
+                    </p>
                 </div>
+
                 <ul class="gt-check-list">
-                    <li><i class="fa-solid fa-circle-check"></i> Patient and study organization</li>
-                    <li><i class="fa-solid fa-circle-check"></i> DICOM series and instance management</li>
-                    <li><i class="fa-solid fa-circle-check"></i> 2D image review and imaging context</li>
-                    <li><i class="fa-solid fa-circle-check"></i> AI-assisted CT processing outputs</li>
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Patient and study organization
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        DICOM series and instance management
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Two-dimensional image review
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        AI-assisted CT processing outputs
+                    </li>
                 </ul>
+
+                <div class="mt-4">
+                    <a href="{% url 'website:imaging' %}" class="gt-theme-btn">
+                        Explore medical imaging
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
+
+<!-- =====================================================
+     3D VISUALIZATION
+====================================================== -->
 <section class="gt-feature-section-3 section-padding" id="visualization">
     <div class="container">
         <div class="row align-items-center gy-5">
             <div class="col-lg-6 order-lg-2">
-                <div class="gt-feature-image-3">
-                    <img src="{% static 'website/img/home-3/feature-image.png' %}" alt="Three-dimensional anatomy visualization" onerror="this.style.display='none'">
+                <div class="gt-feature-image-3 wow fadeInRight">
+                    <img
+                        src="{% static 'website/img/home-3/feature-focus.png' %}"
+                        alt="Spatial anatomy and three-dimensional visualization concept"
+                    >
                 </div>
             </div>
+
             <div class="col-lg-6 order-lg-1">
                 <div class="gt-section-title">
                     <span class="gt-sub-title">SPATIAL ANATOMY</span>
-                    <h2>Give 2D imaging a navigable 3D perspective</h2>
-                    <p>AI-derived segmentation can help transform volumetric CT data into anatomical structures that can be explored spatially. The goal is to let users relate the 3D model to the original scan rather than view a model in isolation.</p>
+                    <h2>
+                        Give medical imaging a navigable 3D perspective
+                    </h2>
+                    <p>
+                        AI-derived segmentation can help transform volumetric CT
+                        data into anatomical structures that can be explored
+                        spatially. MedSpatial aims to keep the 3D representation
+                        connected to its source imaging context.
+                    </p>
                 </div>
+
                 <div class="gt-feature-list-items">
                     <div class="gt-feature-list-item">
-                        <span class="gt-feature-list-icon"><i class="fa-solid fa-layer-group"></i></span>
-                        <div><h4>Segmentation-aware models</h4><p>Visualize anatomical regions generated by the imaging pipeline.</p></div>
+                        <span class="gt-feature-list-icon">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </span>
+                        <div>
+                            <h4>Segmentation-aware models</h4>
+                            <p>
+                                Visualize anatomical regions generated by supported
+                                imaging pipelines.
+                            </p>
+                        </div>
                     </div>
+
                     <div class="gt-feature-list-item">
-                        <span class="gt-feature-list-icon"><i class="fa-solid fa-ruler-combined"></i></span>
-                        <div><h4>Measurements and annotations</h4><p>Keep measurements and review notes connected to the study.</p></div>
+                        <span class="gt-feature-list-icon">
+                            <i class="fa-solid fa-ruler-combined"></i>
+                        </span>
+                        <div>
+                            <h4>Measurements and annotations</h4>
+                            <p>
+                                Keep measurements and review notes connected
+                                to the relevant imaging study.
+                            </p>
+                        </div>
                     </div>
+
                     <div class="gt-feature-list-item">
-                        <span class="gt-feature-list-icon"><i class="fa-solid fa-file-medical"></i></span>
-                        <div><h4>Structured reporting</h4><p>Bring findings, measurements and annotations into a documented review workflow.</p></div>
+                        <span class="gt-feature-list-icon">
+                            <i class="fa-solid fa-file-medical"></i>
+                        </span>
+                        <div>
+                            <h4>Structured review documentation</h4>
+                            <p>
+                                Bring findings, measurements and annotations
+                                together for professional review.
+                            </p>
+                        </div>
                     </div>
+                </div>
+
+                <div class="mt-4">
+                    <a href="{% url 'website:visualization' %}" class="gt-theme-btn">
+                        Explore 3D visualization
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Workflow -->
+
+<!-- =====================================================
+     AI-ASSISTED PROCESSING
+====================================================== -->
+<section class="gt-why-section-3 section-padding" id="processing">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-8">
+                <div class="gt-section-title text-center">
+                    <span class="gt-sub-title">AI-ASSISTED PROCESSING</span>
+                    <h2>
+                        Turn imaging data into structured, reviewable outputs
+                    </h2>
+                    <p>
+                        MedSpatial's processing workflow is designed to assist
+                        with image analysis tasks such as anatomical segmentation
+                        and spatial model preparation. Outputs remain available
+                        for review by authorized professionals.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-2">
+            <div class="col-lg-4 col-md-6">
+                <div class="gt-feature-box-items-3 h-100">
+                    <div class="gt-feature-icon">
+                        <i class="fa-solid fa-file-medical"></i>
+                    </div>
+                    <h3>Study input</h3>
+                    <p>
+                        Start with an organized imaging study and its available
+                        DICOM data.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="gt-feature-box-items-3 h-100">
+                    <div class="gt-feature-icon">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h3>Processing pipeline</h3>
+                    <p>
+                        Run supported AI-assisted processing tasks and generate
+                        associated artifacts.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="gt-feature-box-items-3 h-100">
+                    <div class="gt-feature-icon">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <h3>Professional review</h3>
+                    <p>
+                        Inspect generated outputs and use them as supporting
+                        information within the review workflow.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="{% url 'website:processing' %}" class="gt-theme-btn">
+                Learn about AI processing
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<!-- =====================================================
+     WORKFLOW
+====================================================== -->
 <section class="gt-process-section-3 section-padding" id="workflow">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-xl-8">
                 <div class="gt-section-title text-center">
-                    <span class="gt-sub-title">HOW IT WORKS</span>
-                    <h2>A connected path from study intake to clinical review</h2>
-                    <p>The intended workflow keeps the source study, processing outputs and professional review connected.</p>
+                    <span class="gt-sub-title">HOW MEDSPATIAL WORKS</span>
+                    <h2>
+                        From study intake to documented professional review
+                    </h2>
+                    <p>
+                        A connected workflow keeps the source study, processing
+                        outputs and review information together.
+                    </p>
                 </div>
             </div>
         </div>
+
         <div class="row g-4 mt-2">
-            <div class="col-lg-3 col-sm-6"><div class="gt-process-card h-100"><span class="gt-process-number">01</span><h4>Set up a workspace</h4><p>Create an organization and configure access for its team members.</p></div></div>
-            <div class="col-lg-3 col-sm-6"><div class="gt-process-card h-100"><span class="gt-process-number">02</span><h4>Add a patient and study</h4><p>Organize patient information and upload the relevant CT/DICOM study.</p></div></div>
-            <div class="col-lg-3 col-sm-6"><div class="gt-process-card h-100"><span class="gt-process-number">03</span><h4>Process and visualize</h4><p>Run the supported imaging pipeline and review available 2D and 3D outputs.</p></div></div>
-            <div class="col-lg-3 col-sm-6"><div class="gt-process-card h-100"><span class="gt-process-number">04</span><h4>Review and document</h4><p>Verify findings, record measurements and annotations, and prepare a report.</p></div></div>
+            <div class="col-lg-3 col-sm-6">
+                <div class="gt-process-card h-100">
+                    <span class="gt-process-number">01</span>
+                    <h4>Set up a workspace</h4>
+                    <p>
+                        Create an organization workspace and configure access
+                        for its authorized team members.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-sm-6">
+                <div class="gt-process-card h-100">
+                    <span class="gt-process-number">02</span>
+                    <h4>Add a patient and study</h4>
+                    <p>
+                        Organize patient information and upload the relevant
+                        CT or DICOM imaging study.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-sm-6">
+                <div class="gt-process-card h-100">
+                    <span class="gt-process-number">03</span>
+                    <h4>Process and visualize</h4>
+                    <p>
+                        Run a supported imaging pipeline and review available
+                        2D and 3D outputs.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-sm-6">
+                <div class="gt-process-card h-100">
+                    <span class="gt-process-number">04</span>
+                    <h4>Review and document</h4>
+                    <p>
+                        Verify outputs, record measurements and annotations,
+                        and prepare review documentation.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="{% url 'website:workflow' %}" class="gt-theme-btn">
+                View the complete workflow
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
         </div>
     </div>
 </section>
 
-<!-- Audience -->
+
+<!-- =====================================================
+     WHO IT IS FOR
+====================================================== -->
 <section class="gt-audience-section section-padding" id="audience">
     <div class="container">
-        <div class="row align-items-center gy-4">
-            <div class="col-lg-6">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-5">
                 <div class="gt-section-title">
-                    <span class="gt-sub-title">BUILT AROUND IMAGING TEAMS</span>
-                    <h2>Designed for the people involved in imaging workflows</h2>
-                    <p>MedSpatial's organization-based approach is intended for healthcare environments where imaging studies move between different authorized team members.</p>
+                    <span class="gt-sub-title">WHO IT IS FOR</span>
+                    <h2>
+                        Designed around the people who work with medical imaging
+                    </h2>
+                    <p>
+                        MedSpatial's organization-based approach is intended
+                        for healthcare and educational environments where
+                        imaging studies are managed, reviewed and discussed
+                        by different authorized users.
+                    </p>
+
+                    <a href="{% url 'website:audience' %}" class="gt-theme-btn mt-3">
+                        Explore who it's for
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
                 </div>
             </div>
-            <div class="col-lg-6">
+
+            <div class="col-lg-7">
                 <div class="row g-3">
-                    <div class="col-sm-6"><div class="gt-audience-card"><i class="fa-solid fa-hospital"></i><h4>Hospitals</h4><p>Coordinate imaging workflows across an organization.</p></div></div>
-                    <div class="col-sm-6"><div class="gt-audience-card"><i class="fa-solid fa-x-ray"></i><h4>Imaging centers</h4><p>Manage imaging studies and processing review.</p></div></div>
-                    <div class="col-sm-6"><div class="gt-audience-card"><i class="fa-solid fa-user-doctor"></i><h4>Doctors</h4><p>Review imaging context and documented outputs.</p></div></div>
-                    <div class="col-sm-6"><div class="gt-audience-card"><i class="fa-solid fa-user-gear"></i><h4>Technicians</h4><p>Support study intake and imaging operations.</p></div></div>
+                    <div class="col-sm-6">
+                        <div class="gt-audience-card h-100">
+                            <i class="fa-solid fa-hospital"></i>
+                            <h4>Hospitals</h4>
+                            <p>
+                                Coordinate imaging workflows across an
+                                organization.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="gt-audience-card h-100">
+                            <i class="fa-solid fa-x-ray"></i>
+                            <h4>Imaging centers</h4>
+                            <p>
+                                Organize imaging studies and processing review.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="gt-audience-card h-100">
+                            <i class="fa-solid fa-user-doctor"></i>
+                            <h4>Medical professionals</h4>
+                            <p>
+                                Review imaging context and documented outputs.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="gt-audience-card h-100">
+                            <i class="fa-solid fa-user-graduate"></i>
+                            <h4>Medical education</h4>
+                            <p>
+                                Support anatomy learning through spatial
+                                visualization.
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Responsible AI -->
+
+<!-- =====================================================
+     RESPONSIBLE AI
+====================================================== -->
 <section class="gt-why-section-3 section-padding" id="responsible-ai">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-xl-9">
                 <div class="gt-section-title text-center">
                     <span class="gt-sub-title">RESPONSIBLE AI</span>
-                    <h2>AI assistance with professional review at the center</h2>
-                    <p>MedSpatial is intended to assist with image processing, segmentation, visualization and organization of review information. AI-generated outputs must be checked by qualified healthcare professionals and are not a substitute for clinical judgement.</p>
-                    <p class="mb-0"><strong>MedSpatial does not provide autonomous diagnosis or treatment decisions.</strong></p>
+                    <h2>
+                        AI assistance. Professional judgment.
+                    </h2>
+                    <p>
+                        MedSpatial is intended to assist with image processing,
+                        segmentation, visualization and the organization of
+                        review information. AI-generated outputs must be
+                        checked by qualified healthcare professionals.
+                    </p>
+                    <p class="mb-0">
+                        <strong>
+                            MedSpatial is not a substitute for professional
+                            clinical judgment and does not provide autonomous
+                            diagnosis or treatment decisions.
+                        </strong>
+                    </p>
+
+                    <div class="mt-4">
+                        <a href="{% url 'website:responsible_ai' %}" class="gt-theme-btn">
+                            Read about responsible AI
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Roadmap / modality note -->
+
+<!-- =====================================================
+     DEVELOPMENT SCOPE
+====================================================== -->
 <section class="gt-technology-section section-padding pt-0">
     <div class="container">
         <div class="gt-technology-wrapper">
@@ -201,13 +568,25 @@
                 <div class="col-lg-8">
                     <span class="gt-sub-title">DEVELOPMENT SCOPE</span>
                     <h2>Starting with CT. Designed to grow.</h2>
-                    <p class="mb-0">The current development focus is CT-based volumetric processing and visualization. MRI support and additional AI-assisted capabilities are planned as future extensions; availability depends on subsequent development and validation.</p>
+                    <p class="mb-0">
+                        The current development focus is CT-based volumetric
+                        processing and visualization. X-ray is a secondary
+                        modality, while MRI support and additional AI-assisted
+                        capabilities are planned as future extensions.
+                        Availability will depend on subsequent development
+                        and validation.
+                    </p>
                 </div>
+
                 <div class="col-lg-4 text-lg-end">
-                    <a href="{% url 'account_signup' %}" class="gt-theme-btn">Explore the platform <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="{% url 'website:platform' %}" class="gt-theme-btn">
+                        Explore the platform
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
                 </div>
             </div>
         </div>
     </div>
 </section>
+
 {% endblock content %}

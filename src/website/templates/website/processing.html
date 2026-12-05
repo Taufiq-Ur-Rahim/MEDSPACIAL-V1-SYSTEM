@@ -1,0 +1,611 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="gt-breadcrumb-wrapper bg-cover"
+     style="background-image: url('{% static 'website/img/breadcrumb-bg.jpg' %}');">
+    <div class="container">
+        <div class="gt-page-heading">
+            <div class="gt-breadcrumb-sub-title">
+                <h1 class="wow fadeInUp" data-wow-delay=".3s">
+                    AI <span>Processing</span>
+                </h1>
+            </div>
+            <ul class="gt-breadcrumb-items wow fadeInUp" data-wow-delay=".5s">
+                <li><a href="{% url 'website:home' %}">Home</a></li>
+                <li><i class="fa-solid fa-chevron-right"></i></li>
+                <li>AI Processing</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<section class="gt-hero-section gt-hero-3 fix" style="padding: 90px 0;">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="gt-hero-content">
+                    <h6 class="wow fadeInUp tt-capitalize">AI-Assisted Medical Image Analysis</h6>
+                    <h1 class="char-animation">
+                        Turning Imaging Data Into Anatomical Insights
+                    </h1>
+                    <p class="wow fadeInUp" data-wow-delay=".3s">
+                        MedSpatial uses configured AI processing pipelines to
+                        assist with anatomical segmentation and the preparation
+                        of 3D visualization outputs from supported medical imaging
+                        data.
+                    </p>
+                    <p class="wow fadeInUp" data-wow-delay=".4s">
+                        The goal is to support image exploration and review—not
+                        to replace professional medical judgment or provide
+                        independent diagnoses.
+                    </p>
+                    <div class="wow fadeInUp" data-wow-delay=".5s">
+                        <a href="{% url 'website:workflow' %}" class="gt-theme-btn me-2">
+                            View Workflow
+                        </a>
+                        <a href="{% url 'website:visualization' %}" class="gt-theme-btn style-3">
+                            3D Visualization
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="medspatial-processing-visual">
+                    <div class="processing-visual-heading">
+                        <i class="fa-solid fa-microchip"></i>
+                        <span>AI PROCESSING PIPELINE</span>
+                        <span class="processing-live-dot"></span>
+                    </div>
+
+                    <div class="processing-visual-stage">
+                        <div class="processing-stage-icon">
+                            <i class="fa-solid fa-file-medical"></i>
+                        </div>
+                        <div class="processing-stage-text">
+                            <strong>Medical Imaging Input</strong>
+                            <small>Supported CT imaging data</small>
+                        </div>
+                        <i class="fa-solid fa-check processing-check"></i>
+                    </div>
+
+                    <div class="processing-stage-line"></div>
+
+                    <div class="processing-visual-stage processing-stage-active">
+                        <div class="processing-stage-icon">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <div class="processing-stage-text">
+                            <strong>AI Segmentation</strong>
+                            <small>Configured anatomical processing pipeline</small>
+                        </div>
+                        <i class="fa-solid fa-gears processing-check"></i>
+                    </div>
+
+                    <div class="processing-stage-line"></div>
+
+                    <div class="processing-visual-stage">
+                        <div class="processing-stage-icon">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <div class="processing-stage-text">
+                            <strong>Processing Artifacts</strong>
+                            <small>Generated segmentation outputs</small>
+                        </div>
+                        <i class="fa-solid fa-check processing-check"></i>
+                    </div>
+
+                    <div class="processing-stage-line"></div>
+
+                    <div class="processing-visual-stage">
+                        <div class="processing-stage-icon">
+                            <i class="fa-solid fa-cube"></i>
+                        </div>
+                        <div class="processing-stage-text">
+                            <strong>3D Visualization</strong>
+                            <small>Interactive anatomical models</small>
+                        </div>
+                        <i class="fa-solid fa-arrow-right processing-check"></i>
+                    </div>
+
+                    <div class="processing-visual-note">
+                        <i class="fa-solid fa-user-check"></i>
+                        Results require appropriate professional review
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="service-section-2 fix section-padding">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8 text-center">
+                <div class="gt-section-title style-3">
+                    <h6 class="wow fadeInUp tt-capitalize">Processing Capabilities</h6>
+                    <h2 class="char-animation">An AI Pipeline Designed for Imaging Workflows</h2>
+                    <p class="wow fadeInUp" data-wow-delay=".3s">
+                        Processing is organized into manageable stages so
+                        imaging data, model execution, and generated outputs
+                        can be handled as part of a structured workflow.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-xl-4 col-lg-6 col-md-6">
+                <div class="medspatial-processing-card">
+                    <div class="processing-card-icon">
+                        <i class="fa-solid fa-file-import"></i>
+                    </div>
+                    <h3>Imaging Preparation</h3>
+                    <p>
+                        Prepare supported imaging data for processing and
+                        connect the input study to the relevant processing job.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-xl-4 col-lg-6 col-md-6">
+                <div class="medspatial-processing-card">
+                    <div class="processing-card-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3>AI Segmentation</h3>
+                    <p>
+                        Apply configured AI models to assist in identifying
+                        and segmenting supported anatomical structures.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-xl-4 col-lg-6 col-md-6">
+                <div class="medspatial-processing-card">
+                    <div class="processing-card-icon">
+                        <i class="fa-solid fa-box-archive"></i>
+                    </div>
+                    <h3>Processing Artifacts</h3>
+                    <p>
+                        Keep generated outputs associated with their
+                        processing jobs for subsequent review and use.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-xl-4 col-lg-6 col-md-6">
+                <div class="medspatial-processing-card">
+                    <div class="processing-card-icon">
+                        <i class="fa-solid fa-ruler-combined"></i>
+                    </div>
+                    <h3>Derived Measurements</h3>
+                    <p>
+                        Use supported processing outputs as a basis for
+                        anatomical measurements and imaging-related review.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-xl-4 col-lg-6 col-md-6">
+                <div class="medspatial-processing-card">
+                    <div class="processing-card-icon">
+                        <i class="fa-solid fa-cube"></i>
+                    </div>
+                    <h3>3D Model Preparation</h3>
+                    <p>
+                        Prepare supported segmentation outputs for conversion
+                        into interactive anatomical visualization assets.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-xl-4 col-lg-6 col-md-6">
+                <div class="medspatial-processing-card">
+                    <div class="processing-card-icon">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <h3>Human Review</h3>
+                    <p>
+                        Keep AI outputs within a review-oriented workflow.
+                        Generated results should be assessed by qualified users.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="gt-feature-section-3 fix section-padding">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="gt-section-title style-3">
+                    <h6 class="wow fadeInUp tt-capitalize">Configured AI Pipeline</h6>
+                    <h2 class="char-animation">A Structured Foundation for CT Processing</h2>
+                </div>
+
+                <p class="wow fadeInUp" data-wow-delay=".3s">
+                    The current development focus is CT-based anatomical
+                    processing. MedSpatial's processing architecture connects
+                    imaging inputs with configured model pipelines and stores
+                    the resulting processing artifacts for later stages.
+                </p>
+
+                <ul class="gt-list-items wow fadeInUp" data-wow-delay=".5s">
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        CT-focused processing workflow
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Configured TotalSegmentator pipeline
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Processing jobs and generated artifacts
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Outputs prepared for 3D visualization
+                    </li>
+                </ul>
+
+                <a href="{% url 'website:imaging' %}" class="gt-theme-btn mt-3">
+                    View Imaging Support
+                </a>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="medspatial-pipeline-panel">
+                    <div class="pipeline-panel-header">
+                        <div>
+                            <small>ACTIVE DEVELOPMENT FOCUS</small>
+                            <h3>CT Processing Pipeline</h3>
+                        </div>
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+
+                    <div class="pipeline-panel-item">
+                        <span class="pipeline-panel-icon"><i class="fa-solid fa-file-medical"></i></span>
+                        <div>
+                            <strong>CT Study Input</strong>
+                            <small>Medical imaging series</small>
+                        </div>
+                    </div>
+
+                    <div class="pipeline-panel-item">
+                        <span class="pipeline-panel-icon"><i class="fa-solid fa-gears"></i></span>
+                        <div>
+                            <strong>Model Pipeline</strong>
+                            <small>CT TotalSegmentator integration</small>
+                        </div>
+                    </div>
+
+                    <div class="pipeline-panel-item">
+                        <span class="pipeline-panel-icon"><i class="fa-solid fa-layer-group"></i></span>
+                        <div>
+                            <strong>Segmentation Output</strong>
+                            <small>Supported anatomical structures</small>
+                        </div>
+                    </div>
+
+                    <div class="pipeline-panel-item">
+                        <span class="pipeline-panel-icon"><i class="fa-solid fa-cubes"></i></span>
+                        <div>
+                            <strong>Visualization Assets</strong>
+                            <small>Outputs for spatial exploration</small>
+                        </div>
+                    </div>
+
+                    <div class="pipeline-panel-footer">
+                        <i class="fa-solid fa-circle-info"></i>
+                        AI-generated outputs are assistive and require review.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="gt-technology-section fix section-padding pt-0">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="gt-technology-box-items fix bg-cover"
+                     style="background-image: url('{% static 'website/img/home-2/technology-bg.jpg' %}');">
+                    <div class="content">
+                        <div class="gt-section-title style-2 mb-0">
+                            <h6 class="wow fadeInUp tt-capitalize">Responsible AI</h6>
+                            <h2 class="text-white char-animation">
+                                AI Supports Review, Not Diagnosis
+                            </h2>
+                        </div>
+                        <p class="wow fadeInUp" data-wow-delay=".3s">
+                            Segmentation and processing outputs are intended
+                            to assist imaging exploration. They should not be
+                            treated as standalone diagnostic conclusions.
+                            Qualified professionals remain responsible for
+                            interpreting medical findings.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="gt-technology-box-items fix bg-cover"
+                     style="background-image: url('{% static 'website/img/home-2/technology-bg.jpg' %}');">
+                    <div class="content">
+                        <div class="gt-section-title style-2 mb-0">
+                            <h6 class="wow fadeInUp tt-capitalize">Future Development</h6>
+                            <h2 class="text-white char-animation">
+                                An Extensible Imaging Architecture
+                            </h2>
+                        </div>
+                        <p class="wow fadeInUp" data-wow-delay=".3s">
+                            The current focus is CT processing, with X-ray
+                            as a secondary imaging area. The architecture
+                            is intended to support future expansion, including
+                            additional modality-specific pipelines.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .medspatial-processing-visual {
+        padding: 25px;
+        border-radius: 20px;
+        background: linear-gradient(145deg, #101d38, #1d4277);
+        box-shadow: 0 20px 55px rgba(16, 31, 61, .2);
+        color: #fff;
+    }
+
+    .processing-visual-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: 22px;
+        border-bottom: 1px solid rgba(255,255,255,.15);
+        color: #c8dcfb;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .processing-visual-heading > i {
+        color: #6ce0c2;
+        font-size: 20px;
+    }
+
+    .processing-live-dot {
+        width: 8px;
+        height: 8px;
+        margin-left: auto;
+        border-radius: 50%;
+        background: #6ce0c2;
+    }
+
+    .processing-visual-stage {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 13px;
+        border: 1px solid rgba(255,255,255,.1);
+        border-radius: 12px;
+        background: rgba(255,255,255,.06);
+    }
+
+    .processing-stage-active {
+        border-color: rgba(106, 184, 255, .6);
+        background: rgba(65, 133, 216, .2);
+    }
+
+    .processing-stage-icon {
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 11px;
+        background: rgba(103, 158, 235, .2);
+        color: #a5cbff;
+        font-size: 19px;
+    }
+
+    .processing-stage-text {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .processing-stage-text strong,
+    .processing-stage-text small {
+        display: block;
+    }
+
+    .processing-stage-text strong {
+        font-size: 14px;
+    }
+
+    .processing-stage-text small {
+        margin-top: 4px;
+        color: #b4c8e4;
+        font-size: 11px;
+    }
+
+    .processing-check {
+        color: #6ce0c2;
+    }
+
+    .processing-stage-line {
+        width: 2px;
+        height: 13px;
+        margin-left: 34px;
+        background: #5b83b8;
+    }
+
+    .processing-visual-note {
+        margin-top: 20px;
+        padding-top: 17px;
+        border-top: 1px solid rgba(255,255,255,.15);
+        color: #c8dcfb;
+        font-size: 12px;
+    }
+
+    .processing-visual-note i {
+        margin-right: 7px;
+        color: #6ce0c2;
+    }
+
+    .medspatial-processing-card {
+        height: 100%;
+        min-height: 245px;
+        padding: 30px;
+        border: 1px solid #e8edf4;
+        border-radius: 15px;
+        background: #fff;
+        box-shadow: 0 8px 28px rgba(20, 48, 90, .05);
+        transition: all .3s ease;
+    }
+
+    .medspatial-processing-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 38px rgba(20, 48, 90, .11);
+    }
+
+    .processing-card-icon {
+        width: 58px;
+        height: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        border-radius: 14px;
+        background: #edf4ff;
+        color: #2868c4;
+        font-size: 23px;
+    }
+
+    .medspatial-processing-card h3 {
+        margin-bottom: 12px;
+        color: #172b4d;
+        font-size: 20px;
+    }
+
+    .medspatial-processing-card p {
+        color: #64748b;
+        line-height: 1.7;
+    }
+
+    .medspatial-pipeline-panel {
+        padding: 28px;
+        border: 1px solid #e6edf5;
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 15px 40px rgba(20, 48, 90, .09);
+    }
+
+    .pipeline-panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #e9eef5;
+    }
+
+    .pipeline-panel-header small {
+        color: #6483b2;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .pipeline-panel-header h3 {
+        margin: 7px 0 0;
+        color: #172b4d;
+        font-size: 21px;
+    }
+
+    .pipeline-panel-header > i {
+        color: #3478d2;
+        font-size: 28px;
+    }
+
+    .pipeline-panel-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 13px;
+        padding: 15px;
+        border: 1px solid #edf1f6;
+        border-radius: 12px;
+    }
+
+    .pipeline-panel-icon {
+        width: 43px;
+        height: 43px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background: #edf4ff;
+        color: #3478d2;
+        font-size: 18px;
+    }
+
+    .pipeline-panel-item strong,
+    .pipeline-panel-item small {
+        display: block;
+    }
+
+    .pipeline-panel-item strong {
+        color: #203858;
+        font-size: 14px;
+    }
+
+    .pipeline-panel-item small {
+        margin-top: 4px;
+        color: #75859c;
+        font-size: 12px;
+    }
+
+    .pipeline-panel-footer {
+        margin-top: 20px;
+        padding-top: 17px;
+        border-top: 1px solid #e9eef5;
+        color: #64748b;
+        font-size: 12px;
+    }
+
+    .pipeline-panel-footer i {
+        margin-right: 6px;
+        color: #3478d2;
+    }
+</style>
+
+{% endblock content %}
+
+{% block newsletter %}
+<div class="gt-section-title style-3 mb-0">
+    <h6 class="wow fadeInUp tt-capitalize">Explore the Imaging Workflow</h6>
+    <h2 class="char-animation">See How Processing Becomes Visualization</h2>
+</div>
+<p class="wow fadeInUp" data-wow-delay=".3s">
+    Follow the complete journey from imaging input to AI-assisted
+    anatomical processing and 3D exploration.
+</p>
+<div class="gt-cta-btn wow fadeInUp" data-wow-delay=".5s">
+    <a href="{% url 'website:workflow' %}" class="gt-theme-btn style-3 bg-header">
+        View Workflow
+    </a>
+    <a href="{% url 'website:visualization' %}" class="gt-theme-btn style-3">
+        Explore Visualization
+    </a>
+</div>
+{% endblock newsletter %}

@@ -12,6 +12,7 @@
         >
     </div>
 
+
     <!-- Call To Action -->
     <div class="gt-cta-section-3 before-white">
         <div class="container">
@@ -20,7 +21,6 @@
                 class="gt-cta-wrapper-3 bg-cover"
                 style="background-image: url('{% static 'website/img/home-3/cta-bg.jpg' %}');"
             >
-
                 <div class="row align-items-center gy-4">
 
                     <div class="col-lg-8">
@@ -29,27 +29,25 @@
                         </h2>
 
                         <p class="text-white mb-0">
-                            Discover AI-assisted processing,
-                            interactive 3D anatomy visualization,
-                            and spatial medical imaging.
+                            Connect imaging workflows, AI-assisted processing
+                            and interactive 3D anatomy visualization in one
+                            professional workspace.
                         </p>
                     </div>
 
                     <div class="col-lg-4 text-lg-end">
-                        <a
-                            href="{% url 'account_signup' %}"
-                            class="gt-theme-btn"
-                        >
-                            Get Started
+                        <a href="{% url 'account_signup' %}" class="gt-theme-btn">
+                            Create Your Workspace
                             <i class="fa-solid fa-arrow-right"></i>
                         </a>
                     </div>
 
                 </div>
-
             </div>
+
         </div>
     </div>
+
 
     <!-- Footer Widgets -->
     <div class="container">
@@ -58,9 +56,8 @@
 
             <div class="row justify-content-between">
 
-                <!-- About -->
+                <!-- About MedSpatial -->
                 <div class="col-xxl-4 col-xl-6 col-lg-6 col-md-8 col-sm-12">
-
                     <div class="gt-footer-widget-items">
 
                         <div class="gt-widget-head">
@@ -68,25 +65,22 @@
                         </div>
 
                         <div class="gt-footer-content">
-
                             <p>
                                 MedSpatial is an AI-assisted medical imaging
                                 and spatial anatomy visualization platform.
-                                It brings medical imaging workflows,
-                                CT processing, anatomical segmentation,
-                                and interactive 3D visualization together
-                                in one integrated environment.
+                                It brings imaging study workflows, CT processing,
+                                anatomical segmentation and interactive 3D
+                                visualization together in one integrated
+                                environment.
                             </p>
-
                         </div>
 
                     </div>
-
                 </div>
 
-                <!-- Platform -->
-                <div class="col-xxl-2 col-xl-3 col-lg-3 col-md-4 col-sm-6">
 
+                <!-- Platform Links -->
+                <div class="col-xxl-2 col-xl-3 col-lg-3 col-md-4 col-sm-6">
                     <div class="gt-footer-widget-items">
 
                         <div class="gt-widget-head">
@@ -94,40 +88,37 @@
                         </div>
 
                         <ul class="gt-list-area">
-
                             <li>
-                                <a href="{% url 'website:home' %}#capabilities">
+                                <a href="{% url 'website:platform' %}">
                                     Overview
                                 </a>
                             </li>
 
                             <li>
-                                <a href="{% url 'website:home' %}#imaging">
+                                <a href="{% url 'website:imaging' %}">
                                     Medical Imaging
                                 </a>
                             </li>
 
                             <li>
-                                <a href="{% url 'website:home' %}#visualization">
-                                    3D Visualization
+                                <a href="{% url 'website:processing' %}">
+                                    AI Processing
                                 </a>
                             </li>
 
                             <li>
-                                <a href="{% url 'website:home' %}#workflow">
-                                    Workflow
+                                <a href="{% url 'website:visualization' %}">
+                                    3D Visualization
                                 </a>
                             </li>
-
                         </ul>
 
                     </div>
-
                 </div>
 
-                <!-- Explore -->
-                <div class="col-xxl-2 col-xl-3 col-lg-3 col-md-4 col-sm-6">
 
+                <!-- Explore Links -->
+                <div class="col-xxl-2 col-xl-3 col-lg-3 col-md-4 col-sm-6">
                     <div class="gt-footer-widget-items">
 
                         <div class="gt-widget-head">
@@ -135,34 +126,37 @@
                         </div>
 
                         <ul class="gt-list-area">
-
                             <li>
-                                <a href="{% url 'website:home' %}#audience">
-                                    Medical Professionals
+                                <a href="{% url 'website:workflow' %}">
+                                    Imaging Workflow
                                 </a>
                             </li>
 
                             <li>
-                                <a href="{% url 'website:home' %}#audience">
-                                    Medical Education
+                                <a href="{% url 'website:audience' %}">
+                                    Who It's For
                                 </a>
                             </li>
 
                             <li>
-                                <a href="{% url 'website:home' %}#responsible-ai">
+                                <a href="{% url 'website:about' %}">
+                                    About MedSpatial
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{% url 'website:responsible_ai' %}">
                                     Responsible AI
                                 </a>
                             </li>
-
                         </ul>
 
                     </div>
-
                 </div>
 
-                <!-- Account -->
-                <div class="col-xxl-3 col-xl-6 col-lg-6 col-md-8 ps-xxl-5">
 
+                <!-- Account Links -->
+                <div class="col-xxl-3 col-xl-6 col-lg-6 col-md-8 ps-xxl-5">
                     <div class="gt-footer-widget-items">
 
                         <div class="gt-widget-head">
@@ -170,7 +164,6 @@
                         </div>
 
                         <ul class="gt-list-area">
-
                             <li>
                                 <a href="{% url 'account_login' %}">
                                     Sign In
@@ -183,15 +176,19 @@
                                 </a>
                             </li>
 
+                            <li>
+                                <a href="{% url 'website:contact' %}">
+                                    Contact
+                                </a>
+                            </li>
                         </ul>
 
                     </div>
-
                 </div>
 
             </div>
-
         </div>
+
 
         <!-- Footer Bottom -->
         <div class="gt-footer-bottom-3">
@@ -208,7 +205,7 @@
             </a>
 
             <p>
-                Copyright MedSpatial © {% now "Y" %}
+                Copyright MedSpatial &copy; {% now "Y" %}
             </p>
 
             <div class="gt-social-icon d-flex align-items-center style-home-3">

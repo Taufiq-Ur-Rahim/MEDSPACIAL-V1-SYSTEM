@@ -1,562 +1,506 @@
+
 {% extends 'website/base.html' %}
 {% load static %}
-{% load core_tags %}
+
 {% block content %}
-    <style>
-        .gt-hero-4 {
-            padding: 100px 0 0;
-        }
 
-        h2 {
-            color: black
-        }
-
-        .gt-feature-box-items h3 {
-            color: black
-
-        }
-    </style>
     <div class="gt-breadcrumb-wrapper bg-cover"
          style="background-image: url('{% static 'website/img/breadcrumb-bg.jpg' %}');">
         <div class="container">
             <div class="gt-page-heading">
                 <div class="gt-breadcrumb-sub-title">
-                    <h1 class="wow fadeInUp" data-wow-delay=".3s"
-                        style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">About
-                        <span>Us</span></h1>
+                    <h1 class="wow fadeInUp" data-wow-delay=".3s">
+                        About <span>MedSpatial</span>
+                    </h1>
                 </div>
-                <ul class="gt-breadcrumb-items wow fadeInUp" data-wow-delay=".5s"
-                    style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+
+                <ul class="gt-breadcrumb-items wow fadeInUp" data-wow-delay=".5s">
                     <li>
-                        <a href="#">
-                            Home
-                        </a>
+                        <a href="{% url 'website:home' %}">Home</a>
                     </li>
                     <li>
                         <i class="fa-solid fa-chevron-right"></i>
                     </li>
-                    <li>
-                        About Us
-                    </li>
+                    <li>About MedSpatial</li>
                 </ul>
             </div>
         </div>
     </div>
-    <div class="gt-brand-section section-padding pb-0">
+
+    <!-- Platform Introduction -->
+    <section class="gt-about-section fix section-padding">
         <div class="container">
-            <div class="gt-brand-wrapper">
-                <h5 class="color-3 pt-0 char-animation">TRUSTED BY&nbsp;<b>15,000+</b>&nbsp;HEALTHCARE PROVIDERS</h5>
-                <div class="swiper gt-brand-slider swiper-initialized swiper-horizontal swiper-pointer-events">
-                    <div class="swiper-wrapper" id="swiper-wrapper-ebd5cf11212a58a7" aria-live="off"
-                         style="transform: translate3d(-1652px, 0px, 0px); transition-duration: 0ms;">
-                        <div class="swiper-slide swiper-slide-duplicate swiper-slide-duplicate-prev"
-                             data-swiper-slide-index="0" role="group" aria-label="1 / 6"
-                             style="width: 206px; margin-right: 30px;">
-                            <div class="gt-brand-image text-center hover-2">
-                                <img src="{% static 'website/img/home-1/brand/brand-01.png' %}" alt="img">
-                            </div>
-                        </div>
-                        <div class="swiper-slide swiper-slide-duplicate swiper-slide-duplicate-active"
-                             data-swiper-slide-index="1" role="group" aria-label="2 / 6"
-                             style="width: 206px; margin-right: 30px;">
-                            <div class="gt-brand-image text-center hover-2">
-                                <img src="{% static 'website/img/home-1/brand/brand-02.png' %}" alt="img">
-                            </div>
-                        </div>
-                        <div class="swiper-slide swiper-slide-duplicate swiper-slide-duplicate-next"
-                             data-swiper-slide-index="2" role="group" aria-label="3 / 6"
-                             style="width: 206px; margin-right: 30px;">
-                            <div class="gt-brand-image text-center hover-2">
-                                <img src="{% static 'website/img/home-1/brand/brand-03.png' %}" alt="img">
-                            </div>
-                        </div>
-                        <div class="swiper-slide swiper-slide-duplicate" data-swiper-slide-index="3" role="group"
-                             aria-label="4 / 6" style="width: 206px; margin-right: 30px;">
-                            <div class="gt-brand-image text-center hover-2">
-                                <img src="{% static 'website/img/home-1/brand/brand-04.png' %}" alt="img">
-                            </div>
-                        </div>
-                        <div class="swiper-slide swiper-slide-duplicate" data-swiper-slide-index="4" role="group"
-                             aria-label="5 / 6" style="width: 206px; margin-right: 30px;">
-                            <div class="gt-brand-image text-center hover-2">
-                                <img src="{% static 'website/img/home-1/brand/brand-05.png' %}" alt="img">
-                            </div>
-                        </div>
-                        <div class="swiper-slide swiper-slide-duplicate" data-swiper-slide-index="5" role="group"
-                             aria-label="6 / 6" style="width: 206px; margin-right: 30px;">
-                            <div class="gt-brand-image text-center hover-2">
-                                <img src="{% static 'website/img/home-1/brand/brand-06.png' %}" alt="img">
-                            </div>
-                        </div>
-                        <div class="swiper-slide swiper-slide-prev" data-swiper-slide-index="0" role="group"
-                             aria-label="1 / 6" style="width: 206px; margin-right: 30px;">
-                            <div class="gt-brand-image text-center hover-2">
-                                <img src="{% static 'website/img/home-1/brand/brand-01.png' %}" alt="img">
-                            </div>
-                        </div>
-                        <div class="swiper-slide swiper-slide-active" data-swiper-slide-index="1" role="group"
-                             aria-label="2 / 6" style="width: 206px; margin-right: 30px;">
-                            <div class="gt-brand-image text-center hover-2">
-                                <img src="{% static 'website/img/home-1/brand/brand-02.png' %}" alt="img">
-                            </div>
-                        </div>
-                        <div class="swiper-slide swiper-slide-next" data-swiper-slide-index="2" role="group"
-                             aria-label="3 / 6" style="width: 206px; margin-right: 30px;">
-                            <div class="gt-brand-image text-center hover-2">
-                                <img src="{% static 'website/img/home-1/brand/brand-03.png' %}" alt="img">
-                            </div>
-                        </div>
-                        <div class="swiper-slide" data-swiper-slide-index="3" role="group" aria-label="4 / 6"
-                             style="width: 206px; margin-right: 30px;">
-                            <div class="gt-brand-image text-center hover-2">
-                                <img src="{% static 'website/img/home-1/brand/brand-04.png' %}" alt="img">
-                            </div>
-                        </div>
-                        <div class="swiper-slide" data-swiper-slide-index="4" role="group" aria-label="5 / 6"
-                             style="width: 206px; margin-right: 30px;">
-                            <div class="gt-brand-image text-center hover-2">
-                                <img src="{% static 'website/img/home-1/brand/brand-05.png' %}" alt="img">
-                            </div>
-                        </div>
-                        <div class="swiper-slide" data-swiper-slide-index="5" role="group" aria-label="6 / 6"
-                             style="width: 206px; margin-right: 30px;">
-                            <div class="gt-brand-image text-center hover-2">
-                                <img src="{% static 'website/img/home-1/brand/brand-06.png' %}" alt="img">
-                            </div>
-                        </div>
-                        <div class="swiper-slide swiper-slide-duplicate swiper-slide-duplicate-prev"
-                             data-swiper-slide-index="0" role="group" aria-label="1 / 6"
-                             style="width: 206px; margin-right: 30px;">
-                            <div class="gt-brand-image text-center hover-2">
-                                <img src="{% static 'website/img/home-1/brand/brand-01.png' %}" alt="img">
-                            </div>
-                        </div>
-                        <div class="swiper-slide swiper-slide-duplicate swiper-slide-duplicate-active"
-                             data-swiper-slide-index="1" role="group" aria-label="2 / 6"
-                             style="width: 206px; margin-right: 30px;">
-                            <div class="gt-brand-image text-center hover-2">
-                                <img src="{% static 'website/img/home-1/brand/brand-02.png' %}" alt="img">
-                            </div>
-                        </div>
-                        <div class="swiper-slide swiper-slide-duplicate swiper-slide-duplicate-next"
-                             data-swiper-slide-index="2" role="group" aria-label="3 / 6"
-                             style="width: 206px; margin-right: 30px;">
-                            <div class="gt-brand-image text-center hover-2">
-                                <img src="{% static 'website/img/home-1/brand/brand-03.png' %}" alt="img">
-                            </div>
-                        </div>
-                        <div class="swiper-slide swiper-slide-duplicate" data-swiper-slide-index="3" role="group"
-                             aria-label="4 / 6" style="width: 206px; margin-right: 30px;">
-                            <div class="gt-brand-image text-center hover-2">
-                                <img src="{% static 'website/img/home-1/brand/brand-04.png' %}" alt="img">
-                            </div>
-                        </div>
-                        <div class="swiper-slide swiper-slide-duplicate" data-swiper-slide-index="4" role="group"
-                             aria-label="5 / 6" style="width: 206px; margin-right: 30px;">
-                            <div class="gt-brand-image text-center hover-2">
-                                <img src="{% static 'website/img/home-1/brand/brand-05.png' %}" alt="img">
-                            </div>
-                        </div>
-                        <div class="swiper-slide swiper-slide-duplicate" data-swiper-slide-index="5" role="group"
-                             aria-label="6 / 6" style="width: 206px; margin-right: 30px;">
-                            <div class="gt-brand-image text-center hover-2">
-                                <img src="{% static 'website/img/home-1/brand/brand-06.png' %}" alt="img">
-                            </div>
-                        </div>
-                    </div>
-                    <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span></div>
-            </div>
-        </div>
-    </div>
-    <section class="gt-about-section fix section-padding pt-0">
-        <div class="container">
-            <div class="gt-about-wrapper-3 section-padding pb-0">
+            <div class="gt-about-wrapper-3">
+
                 <div class="clicp-shape">
-                    <img src="{% static 'website/img/new-add/clip-path.png' %}" alt="img">
+                    <img src="{% static 'website/img/new-add/clip-path.png' %}"
+                         alt=""
+                         aria-hidden="true">
                 </div>
-                <div class="row g-4">
+
+                <div class="row g-4 align-items-center">
+
                     <div class="col-xl-6">
                         <div class="gt-about-content">
+
                             <div class="gt-section-title style-3 mb-0">
-                                <h6 class="tt-capitalize wow fadeInUp"
-                                    style="visibility: visible; animation-name: fadeInUp;">Why Zenara</h6>
+                                <h6 class="tt-capitalize wow fadeInUp">
+                                    About the Platform
+                                </h6>
+
                                 <h2 class="char-animation">
-                                    Transform healthcare delivery with seamless technology
+                                    See Beyond the Scan. Understand Anatomy in 3D.
                                 </h2>
                             </div>
-                            <p class="gt-text wow fadeInUp" data-wow-delay=".3s"
-                               style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">
-                                Zenara unites Telemedicine, Telepharmacy, EHR, EMR, and Medical Billing into one secure cloud platform—empowering providers to deliver better care and streamline operations. Our integrated approach eliminates workflow fragmentation and enhances patient outcomes.
+
+                            <p class="gt-text wow fadeInUp" data-wow-delay=".3s">
+                                MedSpatial is an AI-assisted medical imaging
+                                and spatial anatomy visualization platform
+                                designed to connect conventional 2D medical
+                                imaging with interactive three-dimensional
+                                anatomical exploration.
                             </p>
-                            <ul class="gt-list-items wow fadeInUp" data-wow-delay=".5s"
-                                style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+
+                            <p class="gt-text wow fadeInUp" data-wow-delay=".4s">
+                                The platform aims to provide an integrated
+                                environment where medical imaging studies
+                                can be managed, visualized, processed with
+                                AI-assisted tools, and explored through
+                                interactive 3D anatomical models.
+                            </p>
+
+                            <ul class="gt-list-items wow fadeInUp" data-wow-delay=".5s">
+
                                 <li>
                                     <span class="gt-circle-box"></span>
                                     <div class="gt-content">
-                                        <h4>All-in-One Healthcare Platform</h4>
+                                        <h4>Unified Imaging Workspace</h4>
                                         <span>
-                                            Automate your clinical, administrative, and billing workflows in one unified system. Eliminate data silos and enable seamless care coordination across your organization.
+                                            Manage imaging studies and access
+                                            their associated medical images
+                                            through an organized workspace.
                                         </span>
                                     </div>
                                 </li>
+
                                 <li>
                                     <span class="gt-circle-box"></span>
                                     <div class="gt-content">
-                                        <h4>Secure & Compliant</h4>
+                                        <h4>AI-Assisted Anatomical Processing</h4>
                                         <span>
-                                            Built with HIPAA, GDPR, and EPCS compliance at our core. Enterprise-grade security with full audit trails and data encryption to protect patient information.
+                                            Apply AI-assisted processing
+                                            workflows to support anatomical
+                                            segmentation and visualization.
                                         </span>
                                     </div>
                                 </li>
+
                                 <li>
                                     <span class="gt-circle-box"></span>
                                     <div class="gt-content">
-                                        <h4>Future-Ready Technology</h4>
+                                        <h4>Interactive 3D Exploration</h4>
                                         <span>
-                                            Cloud-based, interoperable platform with HL7/FHIR APIs that integrates with your existing systems and scales with your practice's growth.
+                                            Explore anatomical structures
+                                            through three-dimensional models,
+                                            spatial interaction, and measurements.
                                         </span>
                                     </div>
                                 </li>
+
                             </ul>
+
+                            <div class="gt-btn-all mt-4 wow fadeInUp" data-wow-delay=".7s">
+                                <a href="{% url 'website:platform' %}"
+                                   class="gt-theme-btn style-3">
+                                    Explore the Platform
+                                </a>
+                            </div>
+
                         </div>
                     </div>
+
                     <div class="col-xl-6">
                         <div class="gt-about-image agn-choose-5-img">
 
-                            <div class="crm-imagewow wow fadeInRight" data-wow-delay=".3s"
-                                 style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInRight;">
-                                <img src="{% static 'website/img/why-zenara.png' %}" alt="">
+                            <div class="gt-feature-box-items-3">
+
+                                <div class="icon">
+                                    <i class="fa-solid fa-x-ray"></i>
+                                </div>
+
+                                <div class="content">
+                                    <h3>Medical Imaging</h3>
+                                    <p>
+                                        A structured environment for
+                                        medical imaging studies and
+                                        image visualization.
+                                    </p>
+                                </div>
+
                             </div>
+
+                            <div class="gt-feature-box-items-3 mt-4">
+
+                                <div class="icon">
+                                    <i class="fa-solid fa-brain"></i>
+                                </div>
+
+                                <div class="content">
+                                    <h3>AI-Assisted Processing</h3>
+                                    <p>
+                                        AI-assisted anatomical processing
+                                        to support image interpretation
+                                        and visualization workflows.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <div class="gt-feature-box-items-3 mt-4">
+
+                                <div class="icon">
+                                    <i class="fa-solid fa-cubes"></i>
+                                </div>
+
+                                <div class="content">
+                                    <h3>3D Spatial Anatomy</h3>
+                                    <p>
+                                        Interactive exploration of
+                                        anatomical structures in
+                                        three-dimensional space.
+                                    </p>
+                                </div>
+
+                            </div>
+
                         </div>
                     </div>
+
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- Platform Focus -->
     <section class="gt-feature-section-3 fix section-padding pt-0">
+
         <div class="gt-feature-focus-wrapper section-padding">
+
             <div class="container">
-                <div class="row g-4">
+                <div class="row g-4 align-items-center">
+
                     <div class="col-lg-6">
                         <div class="gt-feature-image">
-                            <img src="{% static 'website/img/streamlined.png' %}" alt="img"
-                                 class="appear_left">
+
                             <div class="bg-shape">
-                                <img src="{% static 'website/img/home-3/focus-bg.png' %}" alt="img">
+                                <img src="{% static 'website/img/home-3/focus-bg.png' %}"
+                                     alt=""
+                                     aria-hidden="true">
                             </div>
+
+                            <div class="gt-feature-box-items-3">
+                                <div class="icon">
+                                    <i class="fa-solid fa-layer-group"></i>
+                                </div>
+                                <div class="content">
+                                    <h3>2D Medical Imaging</h3>
+                                    <p>
+                                        Review and navigate medical
+                                        image slices.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="gt-feature-box-items-3 mt-4">
+                                <div class="icon">
+                                    <i class="fa-solid fa-cube"></i>
+                                </div>
+                                <div class="content">
+                                    <h3>3D Reconstruction</h3>
+                                    <p>
+                                        Transform volumetric imaging
+                                        data into interactive
+                                        anatomical representations.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="gt-feature-box-items-3 mt-4">
+                                <div class="icon">
+                                    <i class="fa-solid fa-ruler-combined"></i>
+                                </div>
+                                <div class="content">
+                                    <h3>Spatial Measurements</h3>
+                                    <p>
+                                        Support anatomical exploration
+                                        with spatial measurement tools.
+                                    </p>
+                                </div>
+                            </div>
+
                         </div>
                     </div>
+
                     <div class="col-lg-6">
+
                         <div class="gt-feature-content">
+
                             <div class="gt-section-title style-3 mb-0">
-                                <h6 class="text-white tt-capitalize wow fadeInUp"
-                                    style="visibility: visible; animation-name: fadeInUp;">Smarter Healthcare Automation</h6>
+                                <h6 class="text-white tt-capitalize wow fadeInUp">
+                                    Our Direction
+                                </h6>
+
                                 <h2 class="text-white char-animation">
-                                    Automate administrative tasks, focus on patient care
+                                    Bringing Medical Images Into an Interactive 3D Environment
                                 </h2>
                             </div>
-                            <div class="gt-counter-items">
-                                <div class="gt-counter wow fadeInUp" data-wow-delay=".3s"
-                                     style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">
-                                    <h2>
-                                        <span class="gt-count">40</span> %
-                                    </h2>
-                                    <p>Reduction in Administrative Time</p>
-                                </div>
-                                <div class="gt-counter wow fadeInUp" data-wow-delay=".5s"
-                                     style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
-                                    <h2>
-                                        <span class="gt-count">35</span> %
-                                    </h2>
-                                    <p>Fewer Claim Denials</p>
-                                </div>
-                            </div>
-                            <p class="text text-white wow fadeInUp" data-wow-delay=".7s"
-                               style="visibility: visible; animation-delay: 0.7s; animation-name: fadeInUp;">
-                                Zenara's intelligent automation handles scheduling, documentation, billing, and prescription management—freeing your team to focus on what matters most: delivering exceptional patient care. Our platform reduces errors, saves time, and increases practice revenue.
+
+                            <p class="text text-white wow fadeInUp"
+                               data-wow-delay=".3s">
+                                Medical imaging contains valuable anatomical
+                                information. MedSpatial is designed to make
+                                that information easier to explore by
+                                combining conventional image viewing,
+                                AI-assisted processing, and spatial
+                                visualization.
                             </p>
-                            <div class="gt-btn-all wow fadeInUp" data-wow-delay=".9s"
-                                 style="visibility: visible; animation-delay: 0.9s; animation-name: fadeInUp;">
-                                <a href="" class="gt-theme-btn style-3">get started</a>
-                                <a href="{% url 'website:request_demo' %}" class="gt-theme-btn style-3 style-border">view demo</a>
+
+                            <p class="text text-white wow fadeInUp"
+                               data-wow-delay=".5s">
+                                The platform's development begins with
+                                CT-based volumetric processing and
+                                visualization, while keeping its architecture
+                                extensible for additional imaging modalities
+                                and future AI capabilities.
+                            </p>
+
+                            <div class="gt-btn-all wow fadeInUp"
+                                 data-wow-delay=".7s">
+
+                                <a href="{% url 'website:imaging' %}"
+                                   class="gt-theme-btn style-3">
+                                    Explore Medical Imaging
+                                </a>
+
+                                <a href="{% url 'website:visualization' %}"
+                                   class="gt-theme-btn style-3 style-border">
+                                    3D Visualization
+                                </a>
+
                             </div>
+
                         </div>
+
                     </div>
                 </div>
             </div>
         </div>
     </section>
-    <section class="testimonial-section-5 section-padding fix " style="padding: 0px 0px 100px 0px">
+
+    <!-- Imaging Modalities -->
+    <section class="gt-service-section-3 fix section-padding">
         <div class="container">
-            <div class="testimonial-wrapper-5">
-                <div class="gt-section-title-area">
-                    <div class="gt-section-title style-5">
-                        <div class="sub-title wow fadeInUp" style="visibility: visible; animation-name: fadeInUp;">
-                            <h6 class="tt-capitalize">Testimonials</h6>
+
+            <div class="gt-section-title-area">
+                <div class="gt-section-title style-3">
+                    <h6 class="tt-capitalize wow fadeInUp">
+                        Imaging Scope
+                    </h6>
+
+                    <h2 class="char-animation">
+                        Designed Around Medical Imaging
+                    </h2>
+                </div>
+
+                <p class="wow fadeInUp" data-wow-delay=".3s">
+                    MedSpatial follows a staged imaging approach,
+                    beginning with CT volumetric processing and
+                    expanding toward additional modalities.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".3s">
+                    <div class="gt-feature-box-items-3 h-100">
+                        <div class="icon">
+                            <i class="fa-solid fa-layer-group"></i>
                         </div>
+
+                        <div class="content">
+                            <h3>CT Imaging</h3>
+                            <p>
+                                The primary imaging focus for volumetric
+                                processing, AI-assisted anatomical
+                                segmentation, and 3D visualization.
+                            </p>
+                            <span class="badge bg-light text-dark mt-3">
+                                Primary Focus
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".5s">
+                    <div class="gt-feature-box-items-3 h-100">
+                        <div class="icon">
+                            <i class="fa-solid fa-x-ray"></i>
+                        </div>
+
+                        <div class="content">
+                            <h3>X-ray Imaging</h3>
+                            <p>
+                                A secondary imaging modality for
+                                conventional 2D medical image
+                                visualization and future capabilities.
+                            </p>
+                            <span class="badge bg-light text-dark mt-3">
+                                Secondary Focus
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".7s">
+                    <div class="gt-feature-box-items-3 h-100">
+                        <div class="icon">
+                            <i class="fa-solid fa-magnet"></i>
+                        </div>
+
+                        <div class="content">
+                            <h3>MRI Imaging</h3>
+                            <p>
+                                An intended future extension, using
+                                the platform's modular imaging
+                                architecture.
+                            </p>
+                            <span class="badge bg-light text-dark mt-3">
+                                Future Scope
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Responsible AI -->
+    <section class="gt-why-section-3 fix section-padding pt-0">
+        <div class="container">
+
+            <div class="row g-4 align-items-center">
+
+                <div class="col-lg-6">
+                    <div class="gt-section-title style-3">
+                        <h6 class="tt-capitalize wow fadeInUp">
+                            Responsible Technology
+                        </h6>
+
                         <h2 class="char-animation">
-                            What our healthcare partners <br> say about Zenara
+                            AI Assistance With Professional Oversight
                         </h2>
                     </div>
-                    <p class="wow fadeInUp" data-wow-delay=".5s"
-                       style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
-                        Healthcare providers across specialties trust Zenara to streamline their operations <br> and enhance patient care. Here's what our community has to say about their experience <br> with our integrated healthcare platform.
+
+                    <p class="wow fadeInUp" data-wow-delay=".3s">
+                        MedSpatial is intended to support medical
+                        imaging workflows and anatomical understanding.
+                        Its AI-assisted features are designed to provide
+                        supportive processing and visualization outputs,
+                        not independent medical diagnoses.
                     </p>
+
+                    <p class="wow fadeInUp" data-wow-delay=".5s">
+                        AI-generated results should be reviewed and
+                        interpreted by qualified professionals within
+                        the appropriate clinical or educational context.
+                    </p>
+
+                    <div class="gt-btn-all mt-4 wow fadeInUp" data-wow-delay=".7s">
+                        <a href="{% url 'website:responsible_ai' %}"
+                           class="gt-theme-btn style-3">
+                            Responsible AI Approach
+                        </a>
+                    </div>
                 </div>
-                <div class="row">
-                    <div class="col-xl-2 col-lg-4">
-                        <div class="testimonial-left-5 wow fadeInUp" data-wow-delay=".3s"
-                             style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">
-                            <div class="client-img">
-                                <img src="/static/website/img/testimonial/10.png" alt="img">
-                                <div class="content">
-                                    <div class="star">
-                                        <i class="fa-solid fa-star"></i>
-                                        <i class="fa-solid fa-star"></i>
-                                        <i class="fa-solid fa-star"></i>
-                                        <i class="fa-solid fa-star"></i>
-                                        <i class="fa-solid fa-star"></i>
-                                    </div>
-                                    <p>15k+(Healthcare Providers)</p>
-                                </div>
-                            </div>
-                            <div class="array-button style-5 wow fadeInUp" data-wow-delay=".5s"
-                                 style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
-                                <button class="array-prev" tabindex="0" aria-label="Next slide"
-                                        aria-controls="swiper-wrapper-10e04421f4a12c10d9"><i
-                                        class="fa-regular fa-arrow-left-long"></i></button>
-                                <button class="array-next" tabindex="0" aria-label="Previous slide"
-                                        aria-controls="swiper-wrapper-10e04421f4a12c10d9"><i
-                                        class="fa-regular fa-arrow-right-long"></i></button>
-                            </div>
+
+                <div class="col-lg-6">
+                    <div class="gt-feature-box-items-3">
+                        <div class="icon">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                        <div class="content">
+                            <h3>Professional Review</h3>
+                            <p>
+                                AI-assisted outputs are intended
+                                for review by qualified users.
+                            </p>
                         </div>
                     </div>
-                    <div class="col-xl-10 col-lg-8">
-                        <div class="swiper testimonial-slider-5 swiper-initialized swiper-horizontal swiper-pointer-events swiper-backface-hidden">
-                            <div class="swiper-wrapper" id="swiper-wrapper-10e04421f4a12c10d9" aria-live="off"
-                                 style="transform: translate3d(-2362px, 0px, 0px); transition-duration: 2000ms;">
-                                <div class="swiper-slide swiper-slide-duplicate" data-swiper-slide-index="0"
-                                     role="group" aria-label="1 / 2" style="width: 560.5px; margin-right: 30px;">
-                                    <div class="testimonial-box-items-5">
-                                        <div class="icon">
-                                            <img src="/static/website/img/testimonial/icon.png" alt="img">
-                                        </div>
-                                        <div class="testimonial-img">
-                                            <img src="/static/website/img/testimonial/01.png" alt="img">
-                                            <div class="shape-img">
-                                                <img src="/static/website/img/testimonial/shape.png" alt="img">
-                                            </div>
-                                        </div>
-                                        <div class="content">
-                                            <div class="client-info">
-                                                <div class="star">
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                </div>
-                                                <h5>Dr. Sarah Johnson</h5>
-                                                <span>Family Medicine Physician</span>
-                                            </div>
-                                            <p>
-                                                "Zenara transformed our practice completely. The seamless integration between telemedicine, EMR, and billing has cut our administrative workload in half. Our patients love the convenience of virtual visits and online prescription refills."
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="swiper-slide swiper-slide-duplicate swiper-slide-duplicate-prev"
-                                     data-swiper-slide-index="1" role="group" aria-label="2 / 2"
-                                     style="width: 560.5px; margin-right: 30px;">
-                                    <div class="testimonial-box-items-5">
-                                        <div class="icon">
-                                            <img src="/static/website/img/testimonial/icon.png" alt="img">
-                                        </div>
-                                        <div class="testimonial-img">
-                                            <img src="/static/website/img/testimonial/02.png" alt="img">
-                                            <div class="shape-img">
-                                                <img src="/static/website/img/testimonial/shape.png" alt="img">
-                                            </div>
-                                        </div>
-                                        <div class="content">
-                                            <div class="client-info">
-                                                <div class="star">
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                </div>
-                                                <h5>Michael Roberts</h5>
-                                                <span>Practice Administrator</span>
-                                            </div>
-                                            <p>
-                                                "The billing module alone has been worth the investment. We've reduced claim denials by 35% and accelerated our collections process. The real-time reporting gives us visibility into our revenue cycle that we never had before."
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
 
+                    <div class="gt-feature-box-items-3 mt-4">
+                        <div class="icon">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <div class="content">
+                            <h3>Visual Understanding</h3>
+                            <p>
+                                Support the exploration of image data
+                                and anatomical structures.
+                            </p>
+                        </div>
+                    </div>
 
-                                <div class="swiper-slide swiper-slide-duplicate-active" data-swiper-slide-index="0"
-                                     role="group" aria-label="1 / 2" style="width: 560.5px; margin-right: 30px;">
-                                    <div class="testimonial-box-items-5">
-                                        <div class="icon">
-                                            <img src="/static/website/img/testimonial/icon.png" alt="img">
-                                        </div>
-                                        <div class="testimonial-img">
-                                            <img src="/static/website/img/testimonial/01.png" alt="img">
-                                            <div class="shape-img">
-                                                <img src="/static/website/img/testimonial/shape.png" alt="img">
-                                            </div>
-                                        </div>
-                                        <div class="content">
-                                            <div class="client-info">
-                                                <div class="star">
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                </div>
-                                                <h5>Dr. Sarah Johnson</h5>
-                                                <span>Family Medicine Physician</span>
-                                            </div>
-                                            <p>
-                                                "Zenara transformed our practice completely. The seamless integration between telemedicine, EMR, and billing has cut our administrative workload in half. Our patients love the convenience of virtual visits and online prescription refills."
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="swiper-slide swiper-slide-prev swiper-slide-duplicate-next"
-                                     data-swiper-slide-index="1" role="group" aria-label="2 / 2"
-                                     style="width: 560.5px; margin-right: 30px;">
-                                    <div class="testimonial-box-items-5">
-                                        <div class="icon">
-                                            <img src="/static/website/img/testimonial/icon.png" alt="img">
-                                        </div>
-                                        <div class="testimonial-img">
-                                            <img src="/static/website/img/testimonial/02.png" alt="img">
-                                            <div class="shape-img">
-                                                <img src="/static/website/img/testimonial/shape.png" alt="img">
-                                            </div>
-                                        </div>
-                                        <div class="content">
-                                            <div class="client-info">
-                                                <div class="star">
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                </div>
-                                                <h5>Michael Roberts</h5>
-                                                <span>Practice Administrator</span>
-                                            </div>
-                                            <p>
-                                                "The billing module alone has been worth the investment. We've reduced claim denials by 35% and accelerated our collections process. The real-time reporting gives us visibility into our revenue cycle that we never had before."
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-
-
-                                <div class="swiper-slide swiper-slide-duplicate swiper-slide-active"
-                                     data-swiper-slide-index="0" role="group" aria-label="1 / 2"
-                                     style="width: 560.5px; margin-right: 30px;">
-                                    <div class="testimonial-box-items-5">
-                                        <div class="icon">
-                                            <img src="/static/website/img/testimonial/icon.png" alt="img">
-                                        </div>
-                                        <div class="testimonial-img">
-                                            <img src="/static/website/img/testimonial/01.png" alt="img">
-                                            <div class="shape-img">
-                                                <img src="/static/website/img/testimonial/shape.png" alt="img">
-                                            </div>
-                                        </div>
-                                        <div class="content">
-                                            <div class="client-info">
-                                                <div class="star">
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                </div>
-                                                <h5>Dr. Sarah Johnson</h5>
-                                                <span>Family Medicine Physician</span>
-                                            </div>
-                                            <p>
-                                                "Zenara transformed our practice completely. The seamless integration between telemedicine, EMR, and billing has cut our administrative workload in half. Our patients love the convenience of virtual visits and online prescription refills."
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="swiper-slide swiper-slide-duplicate swiper-slide-next swiper-slide-duplicate-prev"
-                                     data-swiper-slide-index="1" role="group" aria-label="2 / 2"
-                                     style="width: 560.5px; margin-right: 30px;">
-                                    <div class="testimonial-box-items-5">
-                                        <div class="icon">
-                                            <img src="/static/website/img/testimonial/icon.png" alt="img">
-                                        </div>
-                                        <div class="testimonial-img">
-                                            <img src="/static/website/img/testimonial/02.png" alt="img">
-                                            <div class="shape-img">
-                                                <img src="/static/website/img/testimonial/shape.png" alt="img">
-                                            </div>
-                                        </div>
-                                        <div class="content">
-                                            <div class="client-info">
-                                                <div class="star">
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                </div>
-                                                <h5>Michael Roberts</h5>
-                                                <span>Practice Administrator</span>
-                                            </div>
-                                            <p>
-                                                "The billing module alone has been worth the investment. We've reduced claim denials by 35% and accelerated our collections process. The real-time reporting gives us visibility into our revenue cycle that we never had before."
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span><span
-                                class="swiper-notification" aria-live="assertive" aria-atomic="true"></span></div>
+                    <div class="gt-feature-box-items-3 mt-4">
+                        <div class="icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <div class="content">
+                            <h3>Responsible Use</h3>
+                            <p>
+                                Keep AI assistance within its intended
+                                supportive role.
+                            </p>
+                        </div>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
+
 {% endblock content %}
 
 
-
-
 {% block newsletter %}
-    <div class="gt-section-title style-3 mb-0">
-        <h6 class="wow fadeInUp tt-capitalize"
-            style="visibility: visible; animation-name: fadeInUp;">connect with us</h6>
-        <h2 class="char-animation">
-           Join the Zenara Community
 
+    <div class="gt-section-title style-3 mb-0">
+        <h6 class="wow fadeInUp tt-capitalize">
+            Discover MedSpatial
+        </h6>
+
+        <h2 class="char-animation">
+            Explore Medical Imaging From a New Perspective
         </h2>
     </div>
-    <p class="wow fadeInUp" data-wow-delay=".3s"
-       style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;"> Become part of our mission to transform healthcare through innovative technology and compassionate service.</p>
-    <div class="gt-cta-btn wow fadeInUp" data-wow-delay=".5s"
-         style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
-        <a href="{% url 'website:request_demo' %}" class="gt-theme-btn style-3 bg-header">Request a Demo</a>
-        <a href="{% url 'website:contact' %}" class="gt-theme-btn style-3">Contact Us</a>
+
+    <p class="wow fadeInUp" data-wow-delay=".3s">
+        Discover the platform's approach to medical imaging,
+        AI-assisted processing, and interactive 3D anatomy visualization.
+    </p>
+
+    <div class="gt-cta-btn wow fadeInUp" data-wow-delay=".5s">
+
+        <a href="{% url 'website:platform' %}"
+           class="gt-theme-btn style-3 bg-header">
+            Explore Platform
+        </a>
+
+        <a href="{% url 'website:contact' %}"
+           class="gt-theme-btn style-3">
+            Contact Us
+        </a>
+
     </div>
-    <ul class="wow fadeInUp" data-wow-delay=".7s"
-        style="visibility: visible; animation-delay: 0.7s; animation-name: fadeInUp;">
-        <li>
-            <i class="fa-regular fa-circle-check"></i>
-            14-day free trial
-        </li>
-    </ul>
-{% endblock %}
+
+{% endblock newsletter %}

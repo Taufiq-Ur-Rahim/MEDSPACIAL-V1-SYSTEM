@@ -1,3 +1,4 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -5,11 +6,15 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <meta name="author" content="MedSpatial">
     <meta name="description" content="{% block meta_description %}MedSpatial brings medical imaging workflows, AI-assisted CT processing and spatial anatomy visualization into one platform.{% endblock meta_description %}">
+
     <title>{% block title %}MedSpatial | Medical Imaging and 3D Anatomy{% endblock title %}</title>
 
     <link rel="shortcut icon" href="{% static 'website/img/icon.png' %}">
+
+    <!-- Theme Stylesheets -->
     <link rel="stylesheet" href="{% static 'website/css/bootstrap.min.css' %}">
     <link rel="stylesheet" href="{% static 'website/css/all.min.css' %}">
     <link rel="stylesheet" href="{% static 'website/css/animate.css' %}">
@@ -19,15 +24,23 @@
     <link rel="stylesheet" href="{% static 'website/css/nice-select.css' %}">
     <link rel="stylesheet" href="{% static 'website/css/flaticon.css' %}">
     <link rel="stylesheet" href="{% static 'website/css/main.css' %}">
+
     {% block extra_css %}{% endblock extra_css %}
 </head>
+
 <body class="body-bg-2">
-    <!-- GT Back To Top Start -->
-    <button id="gt-back-top" class="gt-back-to-top color-3" type="button" aria-label="Back to top">
+
+    <!-- Back To Top -->
+    <button
+        id="gt-back-top"
+        class="gt-back-to-top color-3"
+        type="button"
+        aria-label="Back to top"
+    >
         <i class="fa-solid fa-arrow-up"></i>
     </button>
 
-    <!-- GT Mouse Cursor Start -->
+    <!-- Custom Cursor -->
     <div class="mouseCursor cursor-outer color-3"></div>
     <div class="mouseCursor cursor-inner color-3"></div>
 
@@ -36,39 +49,65 @@
         <div class="offcanvas__info style-3">
             <div class="offcanvas__wrapper">
                 <div class="offcanvas__content">
+
                     <div class="offcanvas__top mb-5 d-flex justify-content-between align-items-center">
                         <div class="offcanvas__logo">
                             <a href="{% url 'website:home' %}">
-                                <img src="{% static 'website/img/logo/theme-logo-2.svg' %}" alt="MedSpatial">
+                                <img
+                                    src="{% static 'website/img/logo.png' %}"
+                                    alt="MedSpatial"
+                                >
                             </a>
                         </div>
+
                         <div class="offcanvas__close">
-                            <button type="button" aria-label="Close menu"><i class="fas fa-times"></i></button>
+                            <button type="button" aria-label="Close menu">
+                                <i class="fas fa-times"></i>
+                            </button>
                         </div>
                     </div>
-                    <p class="text d-none d-xl-block">Explore medical imaging studies, AI-assisted processing and spatial anatomy visualization with MedSpatial.</p>
+
+                    <p class="text d-none d-xl-block">
+                        Explore medical imaging studies, AI-assisted processing
+                        and spatial anatomy visualization with MedSpatial.
+                    </p>
+
                     <div class="mobile-menu style-2 fix mb-3"></div>
+
                     <div class="offcanvas__contact pt-5">
-                        <a href="{% url 'account_signup' %}" class="gt-theme-btn">Create an account</a>
+                        <a href="{% url 'account_signup' %}" class="gt-theme-btn">
+                            Create an account
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
                     </div>
+
                 </div>
             </div>
         </div>
     </div>
+
     <div class="offcanvas__overlay"></div>
 
+    <!-- Website Header -->
     {% include 'website/include/header.html' %}
 
+    <!-- Main Website Content -->
     <div id="smooth-wrapper">
         <div id="smooth-content">
-            {% block content %}{% endblock content %}
 
+            <main id="main-content">
+                {% block content %}{% endblock content %}
+            </main>
+
+            <!-- Website Footer -->
             {% include 'website/include/footer.html' %}
+
         </div>
     </div>
 
     <!-- Theme JavaScript -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
     <script src="{% static 'website/js/viewport.jquery.js' %}"></script>
     <script src="{% static 'website/js/bootstrap.bundle.min.js' %}"></script>
     <script src="{% static 'website/js/jquery.nice-select.min.js' %}"></script>
@@ -80,6 +119,8 @@
     <script src="{% static 'website/js/jquery.magnific-popup.min.js' %}"></script>
     <script src="{% static 'website/js/wow.min.js' %}"></script>
     <script src="{% static 'website/js/main.js' %}"></script>
+
     {% block extra_js %}{% endblock extra_js %}
+
 </body>
 </html>

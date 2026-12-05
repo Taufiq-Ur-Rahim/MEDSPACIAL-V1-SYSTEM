@@ -1,0 +1,820 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="gt-breadcrumb-wrapper bg-cover"
+     style="background-image: url('{% static 'website/img/breadcrumb-bg.jpg' %}');">
+    <div class="container">
+        <div class="gt-page-heading">
+            <div class="gt-breadcrumb-sub-title">
+                <h1 class="wow fadeInUp" data-wow-delay=".3s">
+                    Medical <span>Imaging</span>
+                </h1>
+            </div>
+            <ul class="gt-breadcrumb-items wow fadeInUp" data-wow-delay=".5s">
+                <li><a href="{% url 'website:home' %}">Home</a></li>
+                <li><i class="fa-solid fa-chevron-right"></i></li>
+                <li>Medical Imaging</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<section class="gt-hero-section gt-hero-3 fix" style="padding: 90px 0;">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="gt-hero-content">
+                    <h6 class="wow fadeInUp tt-capitalize">Medical Imaging Foundation</h6>
+                    <h1 class="char-animation">
+                        A Unified Starting Point for Medical Image Exploration
+                    </h1>
+                    <p class="wow fadeInUp" data-wow-delay=".3s">
+                        MedSpatial is designed to bring medical imaging data
+                        into a connected environment for image review,
+                        AI-assisted processing, and spatial anatomical
+                        visualization.
+                    </p>
+                    <p class="wow fadeInUp" data-wow-delay=".4s">
+                        The current development focus is CT imaging, with
+                        additional modality support planned as the platform
+                        evolves.
+                    </p>
+                    <div class="wow fadeInUp" data-wow-delay=".5s">
+                        <a href="{% url 'website:workflow' %}" class="gt-theme-btn me-2">
+                            Explore Workflow
+                        </a>
+                        <a href="{% url 'website:processing' %}" class="gt-theme-btn style-3">
+                            AI Processing
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="medspatial-imaging-hero">
+                    <div class="imaging-hero-top">
+                        <div>
+                            <small>MEDSPATIAL</small>
+                            <h3>Imaging Workspace</h3>
+                        </div>
+                        <i class="fa-solid fa-x-ray"></i>
+                    </div>
+
+                    <div class="imaging-hero-screen">
+                        <div class="imaging-screen-sidebar">
+                            <span class="sidebar-line active"></span>
+                            <span class="sidebar-line"></span>
+                            <span class="sidebar-line"></span>
+                            <span class="sidebar-line"></span>
+                        </div>
+
+                        <div class="imaging-screen-main">
+                            <div class="imaging-screen-label">
+                                <span>CT IMAGE VIEW</span>
+                                <i class="fa-solid fa-expand"></i>
+                            </div>
+                            <div class="imaging-scan-placeholder">
+                                <div class="scan-outer"></div>
+                                <div class="scan-middle"></div>
+                                <div class="scan-inner"></div>
+                                <div class="scan-center"></div>
+                            </div>
+                            <div class="imaging-screen-controls">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="imaging-hero-bottom">
+                        <span><i class="fa-solid fa-layer-group"></i> Image Series</span>
+                        <span><i class="fa-solid fa-sliders"></i> Image Review</span>
+                        <span><i class="fa-solid fa-cube"></i> 3D Ready</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="service-section-2 fix section-padding">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8 text-center">
+                <div class="gt-section-title style-3">
+                    <h6 class="wow fadeInUp tt-capitalize">Imaging Modalities</h6>
+                    <h2 class="char-animation">Designed Around Medical Imaging Data</h2>
+                    <p class="wow fadeInUp" data-wow-delay=".3s">
+                        MedSpatial's imaging roadmap prioritizes volumetric
+                        imaging and provides a foundation for extending the
+                        platform to additional modalities.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="medspatial-modality-card modality-primary">
+                    <div class="modality-card-top">
+                        <span class="modality-status">PRIMARY FOCUS</span>
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+
+                    <div class="modality-illustration ct-illustration">
+                        <div class="ct-ring ct-ring-one"></div>
+                        <div class="ct-ring ct-ring-two"></div>
+                        <div class="ct-ring ct-ring-three"></div>
+                        <div class="ct-center"></div>
+                    </div>
+
+                    <h3>Computed Tomography (CT)</h3>
+                    <p>
+                        CT is the primary modality for MedSpatial's current
+                        AI-assisted volumetric processing and anatomical
+                        visualization workflow.
+                    </p>
+
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> DICOM study organization</li>
+                        <li><i class="fa-solid fa-check"></i> 2D slice exploration</li>
+                        <li><i class="fa-solid fa-check"></i> AI-assisted segmentation</li>
+                        <li><i class="fa-solid fa-check"></i> 3D anatomical visualization</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="medspatial-modality-card modality-secondary">
+                    <div class="modality-card-top">
+                        <span class="modality-status">SECONDARY AREA</span>
+                        <i class="fa-solid fa-image"></i>
+                    </div>
+
+                    <div class="modality-illustration xray-illustration">
+                        <div class="xray-frame">
+                            <i class="fa-solid fa-bone"></i>
+                        </div>
+                    </div>
+
+                    <h3>X-Ray Imaging</h3>
+                    <p>
+                        X-ray is included as a secondary imaging area, providing
+                        a foundation for image viewing and future AI-assisted
+                        analysis workflows.
+                    </p>
+
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> 2D image-oriented workflow</li>
+                        <li><i class="fa-solid fa-check"></i> Image inspection</li>
+                        <li><i class="fa-solid fa-check"></i> Future AI-assisted analysis</li>
+                        <li><i class="fa-solid fa-check"></i> Modality-specific expansion</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="medspatial-modality-card modality-future">
+                    <div class="modality-card-top">
+                        <span class="modality-status">FUTURE EXPANSION</span>
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+
+                    <div class="modality-illustration mri-illustration">
+                        <div class="mri-ring mri-ring-one"></div>
+                        <div class="mri-ring mri-ring-two"></div>
+                        <div class="mri-center">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                    </div>
+
+                    <h3>Magnetic Resonance Imaging (MRI)</h3>
+                    <p>
+                        MRI is a planned future modality. The platform architecture
+                        is intended to accommodate modality-specific processing
+                        as development expands.
+                    </p>
+
+                    <ul>
+                        <li><i class="fa-solid fa-clock"></i> Planned modality support</li>
+                        <li><i class="fa-solid fa-clock"></i> Future image processing</li>
+                        <li><i class="fa-solid fa-clock"></i> Future AI pipeline integration</li>
+                        <li><i class="fa-solid fa-clock"></i> Reusable platform architecture</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="gt-feature-section-3 fix section-padding">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="gt-section-title style-3">
+                    <h6 class="wow fadeInUp tt-capitalize">DICOM-Based Imaging Workflow</h6>
+                    <h2 class="char-animation">Keep Imaging Data Organized and Accessible</h2>
+                </div>
+
+                <p class="wow fadeInUp" data-wow-delay=".3s">
+                    Medical imaging studies can contain multiple series
+                    and image instances. MedSpatial is designed to organize
+                    this imaging information and connect it with the platform's
+                    viewing and processing workflow.
+                </p>
+
+                <ul class="gt-list-items wow fadeInUp" data-wow-delay=".5s">
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Imaging study management
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Series and image instance organization
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        2D image review
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Connection to AI processing and 3D visualization
+                    </li>
+                </ul>
+
+                <a href="{% url 'website:workflow' %}" class="gt-theme-btn mt-3">
+                    View the Complete Workflow
+                </a>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="medspatial-dicom-panel">
+                    <div class="dicom-panel-header">
+                        <div>
+                            <small>IMAGING DATA STRUCTURE</small>
+                            <h3>Study Organization</h3>
+                        </div>
+                        <i class="fa-solid fa-folder-tree"></i>
+                    </div>
+
+                    <div class="dicom-tree-item dicom-tree-study">
+                        <i class="fa-solid fa-folder-open"></i>
+                        <div>
+                            <strong>Imaging Study</strong>
+                            <small>Study-level information</small>
+                        </div>
+                    </div>
+
+                    <div class="dicom-tree-branch">
+                        <div class="dicom-tree-item">
+                            <i class="fa-solid fa-folder"></i>
+                            <div>
+                                <strong>Imaging Series</strong>
+                                <small>Series-level organization</small>
+                            </div>
+                        </div>
+
+                        <div class="dicom-tree-branch dicom-tree-nested">
+                            <div class="dicom-tree-item">
+                                <i class="fa-solid fa-file-image"></i>
+                                <div>
+                                    <strong>Image Instance</strong>
+                                    <small>Individual imaging data</small>
+                                </div>
+                            </div>
+
+                            <div class="dicom-tree-item">
+                                <i class="fa-solid fa-file-image"></i>
+                                <div>
+                                    <strong>Image Instance</strong>
+                                    <small>Individual imaging data</small>
+                                </div>
+                            </div>
+
+                            <div class="dicom-tree-item">
+                                <i class="fa-solid fa-file-image"></i>
+                                <div>
+                                    <strong>Image Instance</strong>
+                                    <small>Individual imaging data</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dicom-panel-footer">
+                        <i class="fa-solid fa-link"></i>
+                        Connected to viewing and processing workflows
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="gt-technology-section fix section-padding pt-0">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="gt-technology-box-items fix bg-cover"
+                     style="background-image: url('{% static 'website/img/home-2/technology-bg.jpg' %}');">
+                    <div class="content">
+                        <div class="gt-section-title style-2 mb-0">
+                            <h6 class="wow fadeInUp tt-capitalize">From Images to Anatomy</h6>
+                            <h2 class="text-white char-animation">
+                                More Than Image Storage
+                            </h2>
+                        </div>
+                        <p class="wow fadeInUp" data-wow-delay=".3s">
+                            MedSpatial connects imaging data with AI-assisted
+                            processing and interactive anatomical visualization,
+                            creating a broader environment for image exploration.
+                        </p>
+                        <a href="{% url 'website:visualization' %}" class="gt-theme-btn style-4 mt-3">
+                            Explore Visualization
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="gt-technology-box-items fix bg-cover"
+                     style="background-image: url('{% static 'website/img/home-2/technology-bg.jpg' %}');">
+                    <div class="content">
+                        <div class="gt-section-title style-2 mb-0">
+                            <h6 class="wow fadeInUp tt-capitalize">AI-Assisted Processing</h6>
+                            <h2 class="text-white char-animation">
+                                Connect Imaging With AI
+                            </h2>
+                        </div>
+                        <p class="wow fadeInUp" data-wow-delay=".3s">
+                            Supported imaging data can move through configured
+                            processing pipelines to produce outputs for review
+                            and subsequent visualization.
+                        </p>
+                        <a href="{% url 'website:processing' %}" class="gt-theme-btn style-4 mt-3">
+                            Explore Processing
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .medspatial-imaging-hero {
+        padding: 25px;
+        border-radius: 20px;
+        background: linear-gradient(145deg, #101d38, #1c4278);
+        box-shadow: 0 20px 55px rgba(16, 31, 61, .2);
+        color: #fff;
+    }
+
+    .imaging-hero-top,
+    .imaging-hero-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .imaging-hero-top {
+        padding-bottom: 18px;
+        border-bottom: 1px solid rgba(255,255,255,.15);
+    }
+
+    .imaging-hero-top small {
+        color: #a8c8f4;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+    }
+
+    .imaging-hero-top h3 {
+        margin: 5px 0 0;
+        color: #fff;
+        font-size: 19px;
+    }
+
+    .imaging-hero-top > i {
+        color: #7db5ff;
+        font-size: 28px;
+    }
+
+    .imaging-hero-screen {
+        display: flex;
+        min-height: 280px;
+        margin: 20px 0;
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,.13);
+        border-radius: 13px;
+        background: #0b162b;
+    }
+
+    .imaging-screen-sidebar {
+        width: 48px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 17px;
+        padding: 20px 10px;
+        border-right: 1px solid rgba(255,255,255,.1);
+    }
+
+    .sidebar-line {
+        width: 23px;
+        height: 23px;
+        border-radius: 7px;
+        background: rgba(124, 167, 225, .2);
+    }
+
+    .sidebar-line.active {
+        background: #3b82d8;
+    }
+
+    .imaging-screen-main {
+        flex: 1;
+        min-width: 0;
+        padding: 15px;
+    }
+
+    .imaging-screen-label {
+        display: flex;
+        justify-content: space-between;
+        color: #a8c8f4;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .imaging-scan-placeholder {
+        position: relative;
+        height: 190px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .scan-outer,
+    .scan-middle,
+    .scan-inner {
+        position: absolute;
+        border: 2px solid rgba(133, 184, 255, .65);
+        border-radius: 50%;
+    }
+
+    .scan-outer {
+        width: 150px;
+        height: 165px;
+        transform: rotate(20deg);
+    }
+
+    .scan-middle {
+        width: 112px;
+        height: 135px;
+        border-color: rgba(100, 224, 192, .7);
+        transform: rotate(-20deg);
+    }
+
+    .scan-inner {
+        width: 75px;
+        height: 95px;
+        border-color: rgba(255,255,255,.45);
+    }
+
+    .scan-center {
+        width: 37px;
+        height: 37px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #c4e1ff, #4a80bb);
+        box-shadow: 0 0 25px rgba(95, 160, 238, .5);
+    }
+
+    .imaging-screen-controls {
+        display: flex;
+        gap: 6px;
+        justify-content: center;
+    }
+
+    .imaging-screen-controls span {
+        width: 20px;
+        height: 4px;
+        border-radius: 5px;
+        background: #547ba9;
+    }
+
+    .imaging-screen-controls span:first-child {
+        background: #69d9bd;
+    }
+
+    .imaging-hero-bottom {
+        flex-wrap: wrap;
+        color: #c6d9f3;
+        font-size: 11px;
+    }
+
+    .imaging-hero-bottom i {
+        margin-right: 5px;
+        color: #69d9bd;
+    }
+
+    .medspatial-modality-card {
+        height: 100%;
+        padding: 28px;
+        border: 1px solid #e7edf5;
+        border-radius: 17px;
+        background: #fff;
+        box-shadow: 0 10px 32px rgba(20, 48, 90, .06);
+        transition: all .3s ease;
+    }
+
+    .medspatial-modality-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 42px rgba(20, 48, 90, .12);
+    }
+
+    .modality-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .modality-status {
+        padding: 7px 10px;
+        border-radius: 20px;
+        background: #edf4ff;
+        color: #2868c4;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .6px;
+    }
+
+    .modality-card-top > i {
+        color: #3978c8;
+        font-size: 23px;
+    }
+
+    .modality-illustration {
+        position: relative;
+        height: 185px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 18px 0;
+        overflow: hidden;
+        border-radius: 13px;
+        background: #101f3b;
+    }
+
+    .ct-ring {
+        position: absolute;
+        border: 2px solid rgba(136, 186, 255, .7);
+        border-radius: 50%;
+    }
+
+    .ct-ring-one {
+        width: 125px;
+        height: 145px;
+        transform: rotate(20deg);
+    }
+
+    .ct-ring-two {
+        width: 100px;
+        height: 120px;
+        border-color: rgba(99, 224, 190, .7);
+        transform: rotate(-20deg);
+    }
+
+    .ct-ring-three {
+        width: 70px;
+        height: 85px;
+        border-color: rgba(255,255,255,.5);
+    }
+
+    .ct-center {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background: #9ccaff;
+        box-shadow: 0 0 25px rgba(100, 165, 245, .6);
+    }
+
+    .xray-frame {
+        width: 110px;
+        height: 140px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid rgba(145, 190, 255, .55);
+        border-radius: 12px;
+        color: #b5d8ff;
+        font-size: 65px;
+    }
+
+    .mri-ring {
+        position: absolute;
+        border: 2px solid rgba(136, 186, 255, .65);
+        border-radius: 50%;
+    }
+
+    .mri-ring-one {
+        width: 140px;
+        height: 140px;
+    }
+
+    .mri-ring-two {
+        width: 105px;
+        height: 105px;
+        border-color: rgba(99, 224, 190, .7);
+    }
+
+    .mri-center {
+        width: 65px;
+        height: 65px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #315d98;
+        color: #c4e1ff;
+        font-size: 28px;
+    }
+
+    .medspatial-modality-card h3 {
+        margin-bottom: 12px;
+        color: #172b4d;
+        font-size: 21px;
+    }
+
+    .medspatial-modality-card p {
+        min-height: 105px;
+        color: #64748b;
+        line-height: 1.7;
+    }
+
+    .medspatial-modality-card ul {
+        margin: 18px 0 0;
+        padding: 17px 0 0;
+        border-top: 1px solid #edf1f6;
+        list-style: none;
+    }
+
+    .medspatial-modality-card li {
+        margin-bottom: 10px;
+        color: #52647c;
+        font-size: 13px;
+    }
+
+    .medspatial-modality-card li i {
+        margin-right: 8px;
+        color: #3983cf;
+    }
+
+    .modality-future .modality-status {
+        background: #f3f0ff;
+        color: #7655b7;
+    }
+
+    .modality-future .modality-card-top > i {
+        color: #7655b7;
+    }
+
+    .medspatial-dicom-panel {
+        padding: 28px;
+        border: 1px solid #e6edf5;
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 15px 40px rgba(20, 48, 90, .09);
+    }
+
+    .dicom-panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 25px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #e9eef5;
+    }
+
+    .dicom-panel-header small {
+        color: #6483b2;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .dicom-panel-header h3 {
+        margin: 7px 0 0;
+        color: #172b4d;
+        font-size: 21px;
+    }
+
+    .dicom-panel-header > i {
+        color: #3478d2;
+        font-size: 28px;
+    }
+
+    .dicom-tree-item {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        margin-bottom: 12px;
+        padding: 14px;
+        border: 1px solid #eaf0f7;
+        border-radius: 10px;
+        background: #fbfdff;
+    }
+
+    .dicom-tree-item > i {
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9px;
+        background: #edf4ff;
+        color: #3478d2;
+        font-size: 16px;
+    }
+
+    .dicom-tree-item strong,
+    .dicom-tree-item small {
+        display: block;
+    }
+
+    .dicom-tree-item strong {
+        color: #203858;
+        font-size: 13px;
+    }
+
+    .dicom-tree-item small {
+        margin-top: 4px;
+        color: #75859c;
+        font-size: 11px;
+    }
+
+    .dicom-tree-branch {
+        margin-left: 25px;
+        padding-left: 17px;
+        border-left: 2px solid #dce8f6;
+    }
+
+    .dicom-tree-nested {
+        margin-left: 18px;
+    }
+
+    .dicom-panel-footer {
+        margin-top: 20px;
+        padding-top: 17px;
+        border-top: 1px solid #e9eef5;
+        color: #64748b;
+        font-size: 12px;
+    }
+
+    .dicom-panel-footer i {
+        margin-right: 6px;
+        color: #3478d2;
+    }
+
+    @media (max-width: 575px) {
+        .medspatial-imaging-hero,
+        .medspatial-dicom-panel {
+            padding: 18px;
+        }
+
+        .medspatial-modality-card {
+            padding: 22px;
+        }
+
+        .medspatial-modality-card p {
+            min-height: auto;
+        }
+    }
+</style>
+
+{% endblock content %}
+
+{% block newsletter %}
+<div class="gt-section-title style-3 mb-0">
+    <h6 class="wow fadeInUp tt-capitalize">Explore MedSpatial</h6>
+    <h2 class="char-animation">Connect Medical Imaging With Spatial Understanding</h2>
+</div>
+<p class="wow fadeInUp" data-wow-delay=".3s">
+    Discover the platform workflow, AI-assisted processing, and
+    interactive 3D visualization built around medical imaging data.
+</p>
+<div class="gt-cta-btn wow fadeInUp" data-wow-delay=".5s">
+    <a href="{% url 'website:workflow' %}" class="gt-theme-btn style-3 bg-header">
+        Explore Workflow
+    </a>
+    <a href="{% url 'website:contact' %}" class="gt-theme-btn style-3">
+        Contact Us
+    </a>
+</div>
+{% endblock newsletter %}

@@ -1,317 +1,519 @@
-{% extends 'website/base.html' %} {% load static %} {% load core_tags %} {% block content %}
-<style>
-    .gt-hero-3::before {
-        height: calc(100% - 9px);
-    }
-</style>
-<section class="gt-hero-section gt-hero-3" style="padding: 100px 0; background: rgba(248,249,250,0);">
+
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Page Breadcrumb -->
+<div class="gt-breadcrumb-wrapper bg-cover"
+     style="background-image: url('{% static 'website/img/breadcrumb-bg.jpg' %}');">
     <div class="container">
-        <div class="row align-items-center">
+        <div class="gt-page-heading">
+            <div class="gt-breadcrumb-sub-title">
+                <h1 class="wow fadeInUp" data-wow-delay=".3s">
+                    The MedSpatial <span>Platform</span>
+                </h1>
+            </div>
+
+            <ul class="gt-breadcrumb-items wow fadeInUp" data-wow-delay=".5s">
+                <li>
+                    <a href="{% url 'website:home' %}">Home</a>
+                </li>
+                <li>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </li>
+                <li>Platform</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Platform Hero -->
+<section class="gt-hero-section gt-hero-3 fix"
+         style="padding: 100px 0;">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
             <div class="col-lg-6">
                 <div class="gt-hero-content">
-                    <h1 class="char-animation">
-                        One Platform. Every Tool You Need.
-                    </h1>
+                    <div class="gt-section-title style-3">
+                        <h6 class="wow fadeInUp tt-capitalize">
+                            AI-Assisted Medical Imaging
+                        </h6>
+
+                        <h1 class="char-animation">
+                            See Beyond the Scan. Understand Anatomy in 3D.
+                        </h1>
+                    </div>
+
                     <p class="wow fadeInUp" data-wow-delay=".3s">
-                        Zenara delivers a complete suite of healthcare software designed to work seamlessly together—or as standalone modules tailored to your needs. Whether you're managing patient care, prescriptions, records, or revenue, Zenara gives you the tools to do it
-                        all in one secure cloud-based platform.
+                        MedSpatial is an AI-assisted medical imaging and
+                        spatial anatomy visualization platform that connects
+                        medical image management, 2D visualization,
+                        AI-assisted processing, and interactive 3D anatomy
+                        exploration in one environment.
                     </p>
-                    <div class="wow fadeInUp" data-wow-delay=".5s">
-                        <a href="#" class="gt-theme-btn me-3">
-                                Request a Demo
-                            </a>
-                        <a href="#" class="gt-theme-btn style-3">
-                                Start Free Trial
-                            </a>
+
+                    <div class="wow fadeInUp mt-4" data-wow-delay=".5s">
+                        <a href="{% url 'website:imaging' %}"
+                           class="gt-theme-btn me-3">
+                            Explore Imaging
+                        </a>
+
+                        <a href="{% url 'website:visualization' %}"
+                           class="gt-theme-btn style-3">
+                            Explore 3D Visualization
+                        </a>
                     </div>
                 </div>
             </div>
+
             <div class="col-lg-6">
                 <div class="gt-hero-image">
-                    <img src="{% static 'website/img/laptop.png' %}" alt="Zenara Platform Dashboard">
+                    <img src="{% static 'website/img/laptop.png' %}"
+                         alt="MedSpatial medical imaging platform illustration">
                 </div>
             </div>
+
         </div>
     </div>
 </section>
 
-<section class="service-section-2 fix section-padding pb-0">
-    <div class="container p-5">
-        <div class="row justify-content-center mb-60">
-            <div class="col-lg-8 text-center">
+<!-- Platform Capabilities -->
+<section class="service-section-2 fix section-padding">
+    <div class="container">
+
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-9 text-center">
                 <div class="gt-section-title style-3">
-                    <h6 class="wow fadeInUp tt-capitalize" style="color: #124aff;">Complete Healthcare Suite</h6>
+                    <h6 class="wow fadeInUp tt-capitalize">
+                        Platform Capabilities
+                    </h6>
+
                     <h2 class="char-animation">
-                        Zenara Full Suite: The All-in-One Experience
+                        A Connected Medical Imaging Environment
                     </h2>
+
                     <p class="wow fadeInUp" data-wow-delay=".3s">
-                        Run your entire practice with a single, connected system. Zenara's full suite includes Telemedicine, Telepharmacy, EHR, EMR, and Medical Billing—integrated for a smooth, end-to-end workflow.
+                        MedSpatial brings together the core stages of a
+                        medical imaging workflow, from managing imaging
+                        studies to exploring AI-assisted anatomical
+                        representations and preparing review outputs.
                     </p>
                 </div>
             </div>
         </div>
-        <style>
-            .service-single-card {
-                height: 100%;
-                display: flex;
-                flex-direction: column;
-                justify-content: space-between;
-                padding: 30px 25px;
-                border-radius: 16px;
-                background: #fff;
-                text-align: left;
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-                transition: all 0.3s ease;
-                border: 1px solid rgba(18, 74, 255, 0.1);
-                position: relative;
-                overflow: hidden;
-            }
-            
-            .service-single-card::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: 0;
-                right: 0;
-                height: 4px;
-                background: linear-gradient(90deg, #124aff, #5e87ff);
-                transform: scaleX(0);
-                transition: transform 0.3s ease;
-            }
-            
-            .service-single-card:hover {
-                transform: translateY(-5px);
-                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
-            }
-            
-            .service-single-card:hover::before {
-                transform: scaleX(1);
-            }
-            
-            .service-single-card .content {
-                flex-grow: 1;
-                margin-bottom: 20px;
-            }
-            
-            .service-single-card h3 {
-                font-size: 22px;
-                font-weight: 700;
-                margin-bottom: 15px;
-                color: #1a365d;
-            }
-            
-            .service-single-card h3 a {
-                color: #1a365d;
-                text-decoration: none;
-                transition: color 0.3s ease;
-            }
-            
-            .service-single-card:hover h3 a {
-                color: #124aff;
-            }
-            
-            .service-single-card p {
-                color: #64748b;
-                line-height: 1.6;
-                margin-bottom: 20px;
-                font-size: 15px;
-            }
-            
-            .arrow-btn {
-                display: inline-flex;
-                align-items: center;
-                color: #124aff;
-                text-decoration: none;
-                font-weight: 600;
-                font-size: 14px;
-                transition: all 0.3s ease;
-            }
-            
-            .arrow-btn i {
-                margin-left: 8px;
-                transition: transform 0.3s ease;
-            }
-            
-            .service-single-card:hover .arrow-btn {
-                color: #124aff;
-            }
-            
-            .service-single-card:hover .arrow-btn i {
-                transform: translateX(4px);
-            }
-            /* Different accent colors for each card */
-            
-            .service-single-card:nth-child(1)::before {
-                background: linear-gradient(90deg, #124aff, #5e87ff);
-            }
-            
-            .service-single-card:nth-child(2)::before {
-                background: linear-gradient(90deg, #00b894, #00d8a4);
-            }
-            
-            .service-single-card:nth-child(3)::before {
-                background: linear-gradient(90deg, #fd7e14, #ff9b42);
-            }
-            
-            .service-single-card:nth-child(4)::before {
-                background: linear-gradient(90deg, #6f42c1, #8c68cd);
-            }
-            
-            .service-single-card:nth-child(5)::before {
-                background: linear-gradient(90deg, #e83e8c, #ed6ba6);
-            }
-            
-            .service-single-card:nth-child(6)::before {
-                background: linear-gradient(90deg, #20c997, #3dd5ac);
-            }
-        </style>
-        <div class="row g-4 p-4">
+
+        <div class="row g-4">
+
+            <!-- Capability 1 -->
             <div class="col-xl-4 col-lg-6 col-md-6">
-                <div class="service-single-card wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="icon-bg">
-                        <img src="{% static 'website/img/wasif/TeleMedicine/vcmsdb.png' %}" alt="Patient Engagement" style="width:80px; margin-left: 120px;">
-                    </div>
-                    <div class="content">
-                        <h3><a href="{% url 'website:telemedicine' %}">Telemedicine</a></h3>
-                        <p>Deliver secure virtual visits, manage patient queues, and extend care beyond the office with high-definition video consultations and integrated scheduling.</p>
-                    </div>
-                    <a href="{% url 'website:telemedicine' %}" class="arrow-btn">Explore Module <i
-                                class="fa-solid fa-arrow-right"></i></a>
-                </div>
-            </div>
-            <div class="col-xl-4 col-lg-6 col-md-6">
-                <div class="service-single-card wow fadeInUp" data-wow-delay="0.2s">
+                <div class="service-single-card wow fadeInUp"
+                     data-wow-delay=".1s">
                     <div class="icon mb-3">
-                        <img src="{% static 'website/img/wasif/telepharmacy/Core%20Features%20of%20Zenara%20Telepharmacy%20(1).png' %}" alt="Electronic Prescribing" style="width:80px; display:block; margin:0 auto;">
+                        <i class="fa-solid fa-folder-open fa-2x"></i>
                     </div>
+
                     <div class="content">
-                        <h3><a href="{% url 'website:telepharmacy' %}">Telepharmacy</a></h3>
-                        <p>Connect providers, pharmacists, and patients with real-time prescription management, medication tracking, and automated refill workflows.</p>
+                        <h3>Medical Image Management</h3>
+                        <p>
+                            Organize imaging studies and their associated
+                            DICOM data through a structured system for
+                            accessing and managing medical imaging records.
+                        </p>
                     </div>
-                    <a href="{% url 'website:telepharmacy' %}" class="arrow-btn">Explore Module <i
-                                class="fa-solid fa-arrow-right"></i></a>
+
+                    <a href="{% url 'website:imaging' %}"
+                       class="arrow-btn">
+                        Explore Imaging
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
                 </div>
             </div>
+
+            <!-- Capability 2 -->
             <div class="col-xl-4 col-lg-6 col-md-6">
-                <div class="service-single-card wow fadeInUp" data-wow-delay="0.3s">
-                    <div class="icon-bg">
-                        <img src="{% static 'website/img/ehr/patient_verification.png' %}" alt="Patient Engagement" style="width:80px; margin-left:120px;">
+                <div class="service-single-card wow fadeInUp"
+                     data-wow-delay=".2s">
+                    <div class="icon mb-3">
+                        <i class="fa-solid fa-layer-group fa-2x"></i>
                     </div>
+
                     <div class="content">
-                        <h3><a href="{% url 'website:ehr' %}">Electronic Health Records</a></h3>
-                        <p>Maintain comprehensive, interoperable health records with advanced charting tools, lab integrations, and complete patient history management.</p>
+                        <h3>2D Medical Image Visualization</h3>
+                        <p>
+                            Inspect medical imaging data through
+                            two-dimensional viewing workflows that help
+                            users navigate and understand individual
+                            image slices.
+                        </p>
                     </div>
-                    <a href="{% url 'website:ehr' %}" class="arrow-btn">Explore Module <i class="fa-solid fa-arrow-right"></i></a>
+
+                    <a href="{% url 'website:imaging' %}"
+                       class="arrow-btn">
+                        Explore 2D Imaging
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
                 </div>
             </div>
+
+            <!-- Capability 3 -->
             <div class="col-xl-4 col-lg-6 col-md-6">
-                <div class="service-single-card wow fadeInUp" data-wow-delay="0.4s">
-                    <div class="icon-bg">
-                        <img src="{% static 'website/img/icons/engagment.png' %}" alt="Patient Engagement" style="width:90px; margin-left:120px;">
+                <div class="service-single-card wow fadeInUp"
+                     data-wow-delay=".3s">
+                    <div class="icon mb-3">
+                        <i class="fa-solid fa-brain fa-2x"></i>
                     </div>
+
                     <div class="content">
-                        <h3><a href="{% url 'website:emr' %}">Electronic Medical Records</a></h3>
-                        <p>Streamline daily encounters with intuitive charting, customizable templates, and seamless documentation that integrates with all practice workflows.</p>
+                        <h3>AI-Assisted Processing</h3>
+                        <p>
+                            Apply supported AI processing pipelines for
+                            anatomical segmentation and localization to
+                            assist the interpretation and exploration
+                            of medical imaging data.
+                        </p>
                     </div>
-                    <a href="{% url 'website:emr' %}" class="arrow-btn">Explore Module <i class="fa-solid fa-arrow-right"></i></a>
+
+                    <a href="{% url 'website:processing' %}"
+                       class="arrow-btn">
+                        Explore AI Processing
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
                 </div>
             </div>
+
+            <!-- Capability 4 -->
             <div class="col-xl-4 col-lg-6 col-md-6">
-                <div class="service-single-card wow fadeInUp" data-wow-delay="0.5s">
-                    <div class="icon-bg">
-                        <img src="{% static 'website/img/wasif/Medical-Billing/Efficient Patient Encounters – Simplified Documentation (2).png' %}" alt="Real-Time Updates" style="width:70px; margin-left:120px;">
+                <div class="service-single-card wow fadeInUp"
+                     data-wow-delay=".4s">
+                    <div class="icon mb-3">
+                        <i class="fa-solid fa-cube fa-2x"></i>
                     </div>
+
                     <div class="content">
-                        <h3><a href="{% url 'website:medical_billing' %}">Medical Billing</a></h3>
-                        <p>Automate claims submission, track payments, reduce denials, and optimize revenue cycle management with intelligent billing tools.</p>
+                        <h3>3D Anatomy Visualization</h3>
+                        <p>
+                            Explore three-dimensional anatomical
+                            representations generated from supported
+                            imaging and processing workflows using
+                            interactive spatial visualization.
+                        </p>
                     </div>
-                    <a href="{% url 'website:medical_billing' %}" class="arrow-btn">Explore Module <i class="fa-solid fa-arrow-right"></i></a>
+
+                    <a href="{% url 'website:visualization' %}"
+                       class="arrow-btn">
+                        Explore 3D Visualization
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
                 </div>
             </div>
+
+            <!-- Capability 5 -->
             <div class="col-xl-4 col-lg-6 col-md-6">
-                <div class="service-single-card wow fadeInUp" data-wow-delay="0.6s">
-                    <div class="icon-bg ">
-                        <img src="{% static 'website/img/wasif/Full-Suite/shmud.png' %}" alt="Smart Charting " style="width:80px; margin-left:120px;">
+                <div class="service-single-card wow fadeInUp"
+                     data-wow-delay=".5s">
+                    <div class="icon mb-3">
+                        <i class="fa-solid fa-ruler-combined fa-2x"></i>
                     </div>
+
                     <div class="content">
-                        <h3><a href="{% url 'website:all-in-one-suite' %}">Complete Platform</a></h3>
-                        <p>Experience the power of all modules working together seamlessly for comprehensive practice management and superior patient care delivery.</p>
+                        <h3>Spatial Measurements and Review</h3>
+                        <p>
+                            Support anatomical inspection through spatial
+                            measurements, annotations, findings, and
+                            review-oriented workflows.
+                        </p>
                     </div>
-                    <a href="{% url 'website:all-in-one-suite' %}" class="arrow-btn">Explore Platform <i
-                                class="fa-solid fa-arrow-right"></i></a>
+
+                    <a href="{% url 'website:workflow' %}"
+                       class="arrow-btn">
+                        Explore Workflow
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
                 </div>
             </div>
+
+            <!-- Capability 6 -->
+            <div class="col-xl-4 col-lg-6 col-md-6">
+                <div class="service-single-card wow fadeInUp"
+                     data-wow-delay=".6s">
+                    <div class="icon mb-3">
+                        <i class="fa-solid fa-graduation-cap fa-2x"></i>
+                    </div>
+
+                    <div class="content">
+                        <h3>Medical Education</h3>
+                        <p>
+                            Support anatomy learning through interactive
+                            3D models, visual exploration, educational
+                            activities, and structured learning experiences.
+                        </p>
+                    </div>
+
+                    <a href="{% url 'website:audience' %}"
+                       class="arrow-btn">
+                        Discover Learning Use Cases
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
         </div>
     </div>
 </section>
-<section class="gt-feature-section-3 fix section-padding" style="background: rgb(22 71 225 / 81%);">
+
+<!-- Platform Workflow / Integration -->
+<section class="gt-feature-section-3 fix section-padding"
+         style="background: rgb(22 71 225 / 90%);">
     <div class="container">
         <div class="gt-software-integration-wrapper">
-            <div class="row align-items-center">
+            <div class="row align-items-center g-5">
+
                 <div class="col-xxl-6 col-xl-6 col-lg-5">
-                    <img src="{% static 'website/img/streamline1.svg' %}" style="width:650px;">
+                    <img src="{% static 'website/img/streamline1.svg' %}"
+                         alt="Connected medical imaging workflow"
+                         style="width: 100%;">
                 </div>
+
                 <div class="col-xxl-6 col-xl-6 col-lg-7">
                     <div class="gt-software-integration-content">
+
                         <div class="gt-section-title style-4 mb-0">
-                            <h6 class="wow fadeInUp tt-capitalize" style="color: rgb(255, 255, 255); visibility: visible; animation-name: fadeInUp;">
-                                Why Choose the Zenara Suite
+                            <h6 class="wow fadeInUp tt-capitalize text-white">
+                                Connected Workflow
                             </h6>
+
                             <h2 class="text-white">
-                                The Zenara Advantage
+                                From Medical Images to Spatial Understanding
                             </h2>
                         </div>
-                        <p class="software-text wow text-white fadeInUp" data-wow-delay=".3s" style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">
-                            Discover how Zenara transforms healthcare operations with end-to-end integration, lower costs, and better outcomes for both providers and patients.
+
+                        <p class="software-text wow text-white fadeInUp"
+                           data-wow-delay=".3s">
+                            The platform is designed to connect imaging
+                            management, AI-assisted processing, visualization,
+                            and professional review rather than treating
+                            each stage as an isolated tool.
                         </p>
-                        <div class="gt-list-items text-white wow fadeInUp" data-wow-delay=".5s" style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+
+                        <div class="gt-list-items text-white wow fadeInUp"
+                             data-wow-delay=".5s">
                             <ul>
                                 <li class="text-white">
-                                    <i class="fa-solid fa-circle-check"></i> End-to-End Integration → From first appointment to final payment
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Structured medical imaging management
                                 </li>
+
                                 <li class="text-white">
-                                    <i class="fa-solid fa-circle-check"></i> Cost Savings → No need to manage multiple vendors or licenses
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    2D image inspection and navigation
                                 </li>
+
                                 <li class="text-white">
-                                    <i class="fa-solid fa-circle-check"></i> Better Outcomes → Providers see complete patient information
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    AI-assisted anatomical processing
                                 </li>
                             </ul>
+
                             <ul>
                                 <li class="text-white">
-                                    <i class="fa-solid fa-circle-check"></i> Patient Satisfaction → Fewer delays, more transparency
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Interactive 3D anatomy exploration
                                 </li>
+
                                 <li class="text-white">
-                                    <i class="fa-solid fa-circle-check"></i> Future-Ready → Cloud-based, secure, scalable
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Spatial measurements and annotations
+                                </li>
+
+                                <li class="text-white">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Review and reporting support
                                 </li>
                             </ul>
                         </div>
-                        <a href="{% url 'website:why-zenara' %}" class="gt-theme-btn style-4 wow fadeInUp" data-wow-delay=".7s" style="visibility: visible; animation-delay: 0.7s; animation-name: fadeInUp;">
-                                Learn More
-                            </a>
+
+                        <a href="{% url 'website:workflow' %}"
+                           class="gt-theme-btn style-4 wow fadeInUp"
+                           data-wow-delay=".7s">
+                            Explore the Workflow
+                        </a>
+
                     </div>
                 </div>
 
             </div>
         </div>
-
     </div>
 </section>
 
-{% endblock content %} {% block newsletter %}
+<!-- Imaging Roadmap -->
+<section class="gt-about-section fix section-padding">
+    <div class="container">
+        <div class="gt-about-wrapper-3 section-padding pb-0">
+
+            <div class="row g-4 align-items-center">
+
+                <div class="col-xl-6">
+                    <div class="gt-about-content">
+                        <div class="gt-section-title style-3 mb-0">
+                            <h6 class="tt-capitalize wow fadeInUp">
+                                Imaging Scope
+                            </h6>
+
+                            <h2 class="char-animation">
+                                A Modality-Focused Architecture
+                            </h2>
+                        </div>
+
+                        <p class="gt-text wow fadeInUp"
+                           data-wow-delay=".3s">
+                            MedSpatial is being developed with CT imaging
+                            as its primary focus. The platform's processing
+                            architecture is intended to support additional
+                            imaging modalities as their workflows are
+                            implemented and validated.
+                        </p>
+
+                        <ul class="gt-list-items wow fadeInUp"
+                            data-wow-delay=".5s">
+
+                            <li>
+                                <span class="gt-circle-box"></span>
+                                <div class="gt-content">
+                                    <h4>CT Imaging — Primary Focus</h4>
+                                    <span>
+                                        Volumetric imaging workflows and
+                                        AI-assisted anatomical segmentation
+                                        form the current development focus.
+                                    </span>
+                                </div>
+                            </li>
+
+                            <li>
+                                <span class="gt-circle-box"></span>
+                                <div class="gt-content">
+                                    <h4>X-Ray Imaging — Secondary</h4>
+                                    <span>
+                                        Two-dimensional X-ray imaging is
+                                        included as a secondary modality
+                                        within the platform's broader scope.
+                                    </span>
+                                </div>
+                            </li>
+
+                            <li>
+                                <span class="gt-circle-box"></span>
+                                <div class="gt-content">
+                                    <h4>MRI Imaging — Future Direction</h4>
+                                    <span>
+                                        MRI support is planned for a later
+                                        development phase using the platform's
+                                        extensible imaging architecture.
+                                    </span>
+                                </div>
+                            </li>
+
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-xl-6">
+                    <div class="gt-about-image agn-choose-5-img">
+                        <div class="crm-imagewow wow fadeInRight"
+                             data-wow-delay=".3s">
+                            <img src="{% static 'website/img/why-zenara.png' %}"
+                                 alt="Medical imaging and anatomy visualization">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Responsible AI -->
+<section class="gt-feature-section-3 fix section-padding">
+    <div class="container">
+        <div class="row align-items-center g-4">
+
+            <div class="col-lg-6">
+                <div class="gt-feature-image">
+                    <img src="{% static 'website/img/streamlined.png' %}"
+                         alt="Responsible medical technology illustration"
+                         class="appear_left">
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="gt-feature-content">
+                    <div class="gt-section-title style-3 mb-0">
+                        <h6 class="tt-capitalize wow fadeInUp">
+                            Responsible AI
+                        </h6>
+
+                        <h2 class="char-animation">
+                            AI Assistance With Professional Oversight
+                        </h2>
+                    </div>
+
+                    <p class="wow fadeInUp" data-wow-delay=".3s">
+                        MedSpatial is designed to provide AI-assisted
+                        processing and visualization support. AI-generated
+                        segmentation, measurements, and other outputs are
+                        intended to assist review and exploration.
+                    </p>
+
+                    <p class="wow fadeInUp" data-wow-delay=".5s">
+                        The platform does not present AI output as an
+                        independent medical diagnosis. Qualified healthcare
+                        professionals remain responsible for clinical
+                        interpretation and decisions.
+                    </p>
+
+                    <div class="gt-btn-all wow fadeInUp" data-wow-delay=".7s">
+                        <a href="{% url 'website:responsible_ai' %}"
+                           class="gt-theme-btn style-3">
+                            Responsible AI Principles
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock content %}
+
+
+{% block newsletter %}
 <div class="gt-section-title style-3 mb-0">
-    <h6 class="wow fadeInUp tt-capitalize" style="visibility: visible; animation-name: fadeInUp;">connect with us</h6>
+    <h6 class="wow fadeInUp tt-capitalize">
+        Discover MedSpatial
+    </h6>
+
     <h2 class="char-animation">
-        One Platform. Endless Possibilities.
+        Explore Medical Imaging in a New Dimension
     </h2>
 </div>
-<p class="wow fadeInUp" data-wow-delay=".3s" style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;"> Whether you choose a single module or the full suite, Zenara makes it simple to deliver care, manage operations, and grow your practice.</p>
-<div class="gt-cta-btn wow fadeInUp" data-wow-delay=".5s" style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
-    <a href="{% url 'website:contact' %}" class="gt-theme-btn style-3 bg-header">Request a Demo</a>
-    <a href="{% url 'website:request_demo' %}" class="gt-theme-btn style-3">Start Free Trial</a>
+
+<p class="wow fadeInUp" data-wow-delay=".3s">
+    Learn how MedSpatial connects medical image management,
+    AI-assisted processing, and interactive 3D anatomy visualization.
+</p>
+
+<div class="gt-cta-btn wow fadeInUp" data-wow-delay=".5s">
+    <a href="{% url 'website:workflow' %}"
+       class="gt-theme-btn style-3 bg-header">
+        View Platform Workflow
+    </a>
+
+    <a href="{% url 'website:contact' %}"
+       class="gt-theme-btn style-3">
+        Contact Us
+    </a>
 </div>
-<ul class="wow fadeInUp" data-wow-delay=".7s" style="visibility: visible; animation-delay: 0.7s; animation-name: fadeInUp;">
-    <li>
-        <i class="fa-regular fa-circle-check"></i> 14-day free trial
-    </li>
-</ul>
-{% endblock %}
+{% endblock newsletter %}

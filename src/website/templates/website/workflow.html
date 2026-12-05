@@ -1,0 +1,402 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="gt-breadcrumb-wrapper bg-cover"
+     style="background-image: url('{% static 'website/img/breadcrumb-bg.jpg' %}');">
+    <div class="container">
+        <div class="gt-page-heading">
+            <div class="gt-breadcrumb-sub-title">
+                <h1 class="wow fadeInUp" data-wow-delay=".3s">
+                    Platform <span>Workflow</span>
+                </h1>
+            </div>
+            <ul class="gt-breadcrumb-items wow fadeInUp" data-wow-delay=".5s">
+                <li><a href="{% url 'website:home' %}">Home</a></li>
+                <li><i class="fa-solid fa-chevron-right"></i></li>
+                <li>Workflow</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<section class="gt-feature-benefit-section section-padding">
+    <div class="container">
+        <div class="gt-section-title style-3 text-center">
+            <h6 class="wow fadeInUp tt-capitalize">From Scan to Spatial View</h6>
+            <h2 class="char-animation">A Connected Medical Imaging Workflow</h2>
+            <p class="mt-3 wow fadeInUp" data-wow-delay=".3s">
+                MedSpatial organizes the imaging journey into connected stages,
+                helping users move from medical image data to AI-assisted anatomical
+                results and interactive 3D exploration.
+            </p>
+        </div>
+
+        <div class="medspatial-workflow-line mt-5">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="medspatial-workflow-card">
+                        <span class="medspatial-step-number">01</span>
+                        <div class="medspatial-workflow-icon">
+                            <i class="fa-solid fa-file-medical"></i>
+                        </div>
+                        <h3>Import Imaging Data</h3>
+                        <p>
+                            Start by organizing a medical imaging study and its
+                            associated imaging series. The platform's primary
+                            workflow is designed around CT imaging data.
+                        </p>
+                        <a href="{% url 'website:imaging' %}" class="arrow-btn">
+                            Explore Imaging <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="medspatial-workflow-card">
+                        <span class="medspatial-step-number">02</span>
+                        <div class="medspatial-workflow-icon">
+                            <i class="fa-solid fa-images"></i>
+                        </div>
+                        <h3>Review 2D Images</h3>
+                        <p>
+                            Navigate through image slices and inspect the study
+                            in a 2D viewing environment before starting
+                            anatomical processing.
+                        </p>
+                        <a href="{% url 'website:visualization' %}" class="arrow-btn">
+                            Explore Visualization <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="medspatial-workflow-card">
+                        <span class="medspatial-step-number">03</span>
+                        <div class="medspatial-workflow-icon">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <h3>Run AI Processing</h3>
+                        <p>
+                            Submit supported imaging data to the configured
+                            processing pipeline for AI-assisted anatomical
+                            segmentation and related processing tasks.
+                        </p>
+                        <a href="{% url 'website:processing' %}" class="arrow-btn">
+                            Explore Processing <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="medspatial-workflow-card">
+                        <span class="medspatial-step-number">04</span>
+                        <div class="medspatial-workflow-icon">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                        </div>
+                        <h3>Review Processing Results</h3>
+                        <p>
+                            Inspect the generated processing outputs and
+                            review available anatomical segmentation results
+                            before using them for further exploration.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="medspatial-workflow-card">
+                        <span class="medspatial-step-number">05</span>
+                        <div class="medspatial-workflow-icon">
+                            <i class="fa-solid fa-cube"></i>
+                        </div>
+                        <h3>Explore 3D Anatomy</h3>
+                        <p>
+                            View supported anatomical structures as interactive
+                            3D models and explore their spatial relationships
+                            using the visualization workspace.
+                        </p>
+                        <a href="{% url 'website:visualization' %}" class="arrow-btn">
+                            Explore 3D Views <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="medspatial-workflow-card">
+                        <span class="medspatial-step-number">06</span>
+                        <div class="medspatial-workflow-icon">
+                            <i class="fa-solid fa-ruler-combined"></i>
+                        </div>
+                        <h3>Measure and Document</h3>
+                        <p>
+                            Use supported measurement and annotation tools
+                            to document observations and prepare structured
+                            imaging-related records.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="gt-feature-section-3 fix section-padding">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="gt-section-title style-3">
+                    <h6 class="wow fadeInUp tt-capitalize">A Connected Experience</h6>
+                    <h2 class="char-animation">Keep Every Stage Connected</h2>
+                </div>
+                <p class="wow fadeInUp" data-wow-delay=".3s">
+                    The workflow connects imaging data, processing jobs,
+                    generated artifacts, and visualization into a structured
+                    experience. Users can move between stages while keeping
+                    the relevant study context in view.
+                </p>
+
+                <ul class="gt-list-items wow fadeInUp" data-wow-delay=".5s">
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Imaging studies and series organization
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        2D image review before processing
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Trackable AI processing workflow
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Interactive 3D model exploration
+                    </li>
+                </ul>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="medspatial-workflow-summary">
+                    <div class="medspatial-summary-heading">
+                        <i class="fa-solid fa-diagram-project"></i>
+                        <span>MEDSPATIAL WORKFLOW</span>
+                    </div>
+
+                    <div class="medspatial-summary-item">
+                        <span class="summary-icon"><i class="fa-solid fa-folder-open"></i></span>
+                        <div>
+                            <strong>Imaging Study</strong>
+                            <small>Study and series data</small>
+                        </div>
+                        <span class="summary-number">01</span>
+                    </div>
+
+                    <div class="medspatial-summary-connector"></div>
+
+                    <div class="medspatial-summary-item">
+                        <span class="summary-icon"><i class="fa-solid fa-display"></i></span>
+                        <div>
+                            <strong>2D Review</strong>
+                            <small>Slice-based inspection</small>
+                        </div>
+                        <span class="summary-number">02</span>
+                    </div>
+
+                    <div class="medspatial-summary-connector"></div>
+
+                    <div class="medspatial-summary-item">
+                        <span class="summary-icon"><i class="fa-solid fa-brain"></i></span>
+                        <div>
+                            <strong>AI Processing</strong>
+                            <small>Segmentation and outputs</small>
+                        </div>
+                        <span class="summary-number">03</span>
+                    </div>
+
+                    <div class="medspatial-summary-connector"></div>
+
+                    <div class="medspatial-summary-item">
+                        <span class="summary-icon"><i class="fa-solid fa-cube"></i></span>
+                        <div>
+                            <strong>3D Visualization</strong>
+                            <small>Spatial anatomical exploration</small>
+                        </div>
+                        <span class="summary-number">04</span>
+                    </div>
+
+                    <div class="medspatial-summary-connector"></div>
+
+                    <div class="medspatial-summary-item">
+                        <span class="summary-icon"><i class="fa-solid fa-file-lines"></i></span>
+                        <div>
+                            <strong>Documentation</strong>
+                            <small>Measurements and records</small>
+                        </div>
+                        <span class="summary-number">05</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .medspatial-workflow-card {
+        position: relative;
+        height: 100%;
+        min-height: 320px;
+        padding: 35px 30px;
+        border: 1px solid #e7edf5;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 10px 35px rgba(20, 48, 90, .06);
+        transition: all .3s ease;
+    }
+
+    .medspatial-workflow-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 18px 40px rgba(20, 48, 90, .12);
+    }
+
+    .medspatial-step-number {
+        position: absolute;
+        top: 22px;
+        right: 25px;
+        color: #dce5f3;
+        font-size: 34px;
+        font-weight: 800;
+    }
+
+    .medspatial-workflow-icon {
+        width: 65px;
+        height: 65px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 25px;
+        border-radius: 15px;
+        background: #edf4ff;
+        color: #2463c9;
+        font-size: 25px;
+    }
+
+    .medspatial-workflow-card h3 {
+        margin-bottom: 13px;
+        color: #172b4d;
+        font-size: 21px;
+    }
+
+    .medspatial-workflow-card p {
+        color: #64748b;
+        line-height: 1.75;
+    }
+
+    .medspatial-workflow-card .arrow-btn {
+        color: #2463c9;
+        font-weight: 600;
+    }
+
+    .medspatial-workflow-summary {
+        padding: 30px;
+        border-radius: 20px;
+        background: #101f3d;
+        box-shadow: 0 20px 50px rgba(16, 31, 61, .16);
+    }
+
+    .medspatial-summary-heading {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 25px;
+        color: #b9d3ff;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .medspatial-summary-heading i {
+        color: #64d9bd;
+        font-size: 20px;
+    }
+
+    .medspatial-summary-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px;
+        border: 1px solid rgba(255,255,255,.1);
+        border-radius: 12px;
+        background: rgba(255,255,255,.06);
+        color: #fff;
+    }
+
+    .medspatial-summary-item .summary-icon {
+        width: 42px;
+        height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background: rgba(94, 153, 255, .2);
+        color: #91c1ff;
+        font-size: 18px;
+    }
+
+    .medspatial-summary-item strong,
+    .medspatial-summary-item small {
+        display: block;
+    }
+
+    .medspatial-summary-item strong {
+        font-size: 14px;
+    }
+
+    .medspatial-summary-item small {
+        margin-top: 4px;
+        color: #aabbd5;
+        font-size: 12px;
+    }
+
+    .medspatial-summary-number,
+    .summary-number {
+        margin-left: auto;
+        color: #8298b9;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .medspatial-summary-connector {
+        width: 2px;
+        height: 15px;
+        margin-left: 35px;
+        background: #5274a7;
+    }
+
+    @media (max-width: 575px) {
+        .medspatial-workflow-summary {
+            padding: 20px;
+        }
+    }
+</style>
+
+{% endblock content %}
+
+{% block newsletter %}
+<div class="gt-section-title style-3 mb-0">
+    <h6 class="wow fadeInUp tt-capitalize">Discover the Platform</h6>
+    <h2 class="char-animation">Explore the Technology Behind the Workflow</h2>
+</div>
+<p class="wow fadeInUp" data-wow-delay=".3s">
+    Learn how MedSpatial handles imaging data, AI-assisted processing,
+    and interactive anatomical visualization.
+</p>
+<div class="gt-cta-btn wow fadeInUp" data-wow-delay=".5s">
+    <a href="{% url 'website:processing' %}" class="gt-theme-btn style-3 bg-header">
+        AI Processing
+    </a>
+    <a href="{% url 'website:visualization' %}" class="gt-theme-btn style-3">
+        3D Visualization
+    </a>
+</div>
+{% endblock newsletter %}

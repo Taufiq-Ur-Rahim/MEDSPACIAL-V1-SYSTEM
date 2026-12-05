@@ -11,11 +11,13 @@
             </span>
 
             <a href="{% url 'account_login' %}">
-                Sign In <i class="fa-solid fa-arrow-right"></i>
+                Sign In
+                <i class="fa-solid fa-arrow-right"></i>
             </a>
         </p>
     </div>
 </div>
+
 
 <!-- Main Header -->
 <header id="header-sticky" class="header-3">
@@ -35,7 +37,8 @@
                     </a>
                 </div>
 
-                <!-- Navigation -->
+
+                <!-- Desktop Navigation -->
                 <div class="mean__menu-wrapper">
                     <div class="main-menu">
                         <nav id="mobile-menu" aria-label="Main navigation">
@@ -43,75 +46,66 @@
 
                                 <!-- Platform -->
                                 <li>
-                                    <a href="{% url 'website:home' %}#capabilities">
+                                    <a href="{% url 'website:platform' %}">
                                         Platform
                                     </a>
 
                                     <ul class="submenu">
                                         <li>
-                                            <a href="{% url 'website:home' %}#capabilities">
+                                            <a href="{% url 'website:platform' %}">
                                                 Platform Overview
                                             </a>
                                         </li>
 
                                         <li>
-                                            <a href="{% url 'website:home' %}#imaging">
+                                            <a href="{% url 'website:imaging' %}">
                                                 Medical Imaging
                                             </a>
                                         </li>
 
                                         <li>
-                                            <a href="{% url 'website:home' %}#visualization">
-                                                3D Anatomy Visualization
+                                            <a href="{% url 'website:processing' %}">
+                                                AI-Processing
                                             </a>
                                         </li>
 
                                         <li>
-                                            <a href="{% url 'website:home' %}#responsible-ai">
-                                                AI-Assisted Processing
+                                            <a href="{% url 'website:visualization' %}">
+                                                3D-Visualization
                                             </a>
                                         </li>
                                     </ul>
                                 </li>
 
-                                <!-- Solutions -->
+
+                                <!-- Workflow -->
                                 <li>
-                                    <a href="{% url 'website:home' %}#workflow">
-                                        Solutions
-                                    </a>
-
-                                    <ul class="submenu">
-                                        <li>
-                                            <a href="{% url 'website:home' %}#workflow">
-                                                Imaging Workflow
-                                            </a>
-                                        </li>
-
-                                        <li>
-                                            <a href="{% url 'website:home' %}#visualization">
-                                                Spatial Exploration
-                                            </a>
-                                        </li>
-
-                                        <li>
-                                            <a href="{% url 'website:home' %}#audience">
-                                                Medical Education
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-
-                                <!-- Technology -->
-                                <li>
-                                    <a href="{% url 'website:home' %}#responsible-ai">
-                                        Technology
+                                    <a href="{% url 'website:workflow' %}">
+                                        Workflow
                                     </a>
                                 </li>
+
+
+                                <!-- Who It Is For -->
+                                <li>
+                                    <a href="{% url 'website:audience' %}">
+                                        Who It's For
+                                    </a>
+                                </li>
+
 
                                 <!-- About -->
                                 <li>
-                                    <a href="{% url 'website:home' %}#audience">
-                                        About MedSpatial
+                                    <a href="{% url 'website:about' %}">
+                                        About
+                                    </a>
+                                </li>
+
+
+                                <!-- Responsible AI -->
+                                <li>
+                                    <a href="{% url 'website:responsible_ai' %}">
+                                        Responsible AI
                                     </a>
                                 </li>
 
@@ -120,11 +114,11 @@
                     </div>
                 </div>
 
+
                 <!-- Header Actions -->
                 <div class="header-right d-flex justify-content-end align-items-center">
 
                     <div class="header-button">
-
                         <a
                             href="{% url 'account_login' %}"
                             class="gt-theme-btn me-2 style-3"
@@ -139,7 +133,6 @@
                             Get Started
                             <i class="fa-solid fa-arrow-right"></i>
                         </a>
-
                     </div>
 
                     <!-- Mobile Hamburger -->

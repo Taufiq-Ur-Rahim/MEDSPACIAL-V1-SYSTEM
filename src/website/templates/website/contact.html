@@ -1,157 +1,310 @@
+
 {% extends 'website/base.html' %}
 {% load static %}
+
 {% block content %}
-    <style>
-    body{
-        background-color: #ffffff;
-    }
-    </style>
+
     <div class="gt-breadcrumb-wrapper bg-cover"
          style="background-image: url('{% static 'website/img/breadcrumb-bg.jpg' %}');">
         <div class="container">
             <div class="gt-page-heading">
                 <div class="gt-breadcrumb-sub-title">
-                    <h1 class="wow fadeInUp" data-wow-delay=".3s"
-                        style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">Contact
-                        <span>Us</span></h1>
+                    <h1 class="wow fadeInUp" data-wow-delay=".3s">
+                        Contact <span>MedSpatial</span>
+                    </h1>
                 </div>
-                <ul class="gt-breadcrumb-items wow fadeInUp" data-wow-delay=".5s"
-                    style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+
+                <ul class="gt-breadcrumb-items wow fadeInUp" data-wow-delay=".5s">
                     <li>
-                        <a href="#">
-                            Home
-                        </a>
+                        <a href="{% url 'website:home' %}">Home</a>
                     </li>
                     <li>
                         <i class="fa-solid fa-chevron-right"></i>
                     </li>
-                    <li>
-                        About Us
-                    </li>
+                    <li>Contact</li>
                 </ul>
             </div>
         </div>
     </div>
+
+    <!-- Contact Introduction -->
     <section class="contact-info-section fix section-padding">
         <div class="container">
+
+            <div class="gt-section-title style-3 text-center mb-5">
+                <h6 class="tt-capitalize wow fadeInUp">
+                    Get in Touch
+                </h6>
+                <h2 class="char-animation">
+                    Let's Explore Medical Imaging Together
+                </h2>
+                <p class="wow fadeInUp mt-3" data-wow-delay=".3s">
+                    Have questions about MedSpatial, its medical imaging
+                    workflow, or its AI-assisted visualization capabilities?
+                    Learn more about the platform and its intended applications.
+                </p>
+            </div>
+
             <div class="row g-4">
+
                 <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".3s">
                     <div class="contact-info-items text-center active">
                         <div class="icon">
-                            <i class="fa-solid fa-location-dot"></i>
+                            <i class="fa-solid fa-cube"></i>
                         </div>
                         <div class="content">
-                            <h3>Headquarters</h3>
+                            <h3>Platform Information</h3>
                             <p>
-                                1234 Healthcare Way, Suite 500<br>
-                                Baltimore, MD 21201
+                                Explore the platform's medical imaging,
+                                AI-assisted processing, and 3D anatomy
+                                visualization capabilities.
                             </p>
+                            <a href="{% url 'website:platform' %}">
+                                Explore Platform
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
                         </div>
                     </div>
                 </div>
+
                 <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".5s">
                     <div class="contact-info-items text-center">
                         <div class="icon">
-                            <i class="fa-solid fa-envelope"></i>
+                            <i class="fa-solid fa-user-doctor"></i>
                         </div>
                         <div class="content">
-                            <h3><a href="mailto:support@zenarahealth.com">support@zenarahealth.com</a></h3>
-                            <p>Email us anytime, our support team is ready to assist you.</p>
+                            <h3>Medical & Academic Use</h3>
+                            <p>
+                                Discover how medical professionals, students,
+                                and educators can explore imaging data and
+                                spatial anatomy.
+                            </p>
+                            <a href="{% url 'website:audience' %}">
+                                Explore Applications
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
                         </div>
                     </div>
                 </div>
+
                 <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".7s">
                     <div class="contact-info-items text-center">
                         <div class="icon">
-                            <i class="fa-solid fa-phone-volume"></i>
+                            <i class="fa-solid fa-shield-halved"></i>
                         </div>
                         <div class="content">
-                            <h3><a href="tel:XXX-XXX-XXXX">(XXX) XXX-XXXX</a></h3>
-                            <p>Call us for quick support or inquiries.</p>
+                            <h3>Responsible AI</h3>
+                            <p>
+                                Understand the role and limitations of
+                                AI-assisted analysis in medical imaging
+                                and professional review.
+                            </p>
+                            <a href="{% url 'website:responsible_ai' %}">
+                                Learn About Responsible AI
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
                         </div>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
+
+    <!-- Contact / Platform Information -->
     <section class="contact-section-33 fix section-padding pt-0">
         <div class="container">
             <div class="contact-wrapper-2">
                 <div class="row g-4 align-items-center">
+
                     <div class="col-lg-6">
-                        <div class="map-items">
-                            <div class="googpemap">
-                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6678.7619084840835!2d144.9618311901502!3d-37.81450084255415!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad642b4758afc1d%3A0x3119cc820fdfc62e!2sEnvato!5e0!3m2!1sen!2sbd!4v1641984054261!5m2!1sen!2sbd"
-                                        style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        <div class="contact-content">
+                            <div class="gt-section-title style-3 mb-4">
+                                <h6 class="tt-capitalize wow fadeInUp">
+                                    About the Platform
+                                </h6>
+                                <h2 class="inner-font fw-700 text-header-color char-animation">
+                                    Better Understanding Starts With Better Visualization
+                                </h2>
+                            </div>
+
+                            <p class="wow fadeInUp" data-wow-delay=".3s">
+                                MedSpatial is an AI-assisted medical imaging
+                                and spatial anatomy visualization platform.
+                                It is designed to help users move from
+                                conventional 2D medical images toward
+                                interactive 3D anatomical understanding.
+                            </p>
+
+                            <p class="wow fadeInUp" data-wow-delay=".5s">
+                                The platform focuses on CT-based volumetric
+                                processing, 2D image visualization,
+                                AI-assisted anatomical segmentation,
+                                3D model exploration, and spatial measurements.
+                            </p>
+
+                            <div class="gt-list-items mt-4 wow fadeInUp" data-wow-delay=".7s">
+
+                                <div class="d-flex align-items-start mb-3">
+                                    <span class="gt-circle-box me-3"></span>
+                                    <div class="gt-content">
+                                        <h4>Medical Imaging</h4>
+                                        <span>
+                                            Organize and explore medical
+                                            imaging studies and their
+                                            associated image series.
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex align-items-start mb-3">
+                                    <span class="gt-circle-box me-3"></span>
+                                    <div class="gt-content">
+                                        <h4>AI-Assisted Processing</h4>
+                                        <span>
+                                            Support anatomical segmentation
+                                            and image-processing workflows.
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex align-items-start">
+                                    <span class="gt-circle-box me-3"></span>
+                                    <div class="gt-content">
+                                        <h4>3D Spatial Visualization</h4>
+                                        <span>
+                                            Explore reconstructed anatomical
+                                            structures through interactive
+                                            visualization.
+                                        </span>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="gt-btn-all mt-4 wow fadeInUp" data-wow-delay=".9s">
+                                <a href="{% url 'website:platform' %}"
+                                   class="gt-theme-btn gt-theme-btn style-3 bg-theme">
+                                    Explore MedSpatial
+                                </a>
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-6">
-                        <div class="contact-content">
-                            <h2 class="inner-font fw-700 text-header-color">Ready to Get Started?</h2>
-                            <p>
 
-                                Contact us with our platform staff for telemedicine, telepharma, and medical billing
-                                 if you need any question or face any issue!
-                            </p>
-                            <form action="contact.php" id="contact-form" method="POST" class="contact-form-items">
-                                <div class="row g-4">
-                                    <div class="col-lg-6 wow fadeInUp" data-wow-delay=".3s"
-                                         style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">
-                                        <div class="form-clt">
-                                            <span>Your name*</span>
-                                            <input type="text" name="name" id="name" placeholder="Your Name">
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-6 wow fadeInUp" data-wow-delay=".5s"
-                                         style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
-                                        <div class="form-clt">
-                                            <span>Your Email*</span>
-                                            <input type="text" name="email" id="email" placeholder="Your Email">
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-12 wow fadeInUp" data-wow-delay=".7s"
-                                         style="visibility: visible; animation-delay: 0.7s; animation-name: fadeInUp;">
-                                        <div class="form-clt">
-                                            <span>Write Message*</span>
-                                            <textarea name="message" id="message"
-                                                      placeholder="Write Message"></textarea>
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-7 wow fadeInUp" data-wow-delay=".9s"
-                                         style="visibility: visible; animation-delay: 0.9s; animation-name: fadeInUp;">
-                                        <a href="{% url 'website:contact' %}" class="gt-theme-btn gt-theme-btn style-3 bg-theme">get A
-                                            demo</a>
-                                    </div>
+                    <div class="col-lg-6">
+                        <div class="gt-feature-focus-wrapper h-100">
+                            <div class="gt-feature-content">
+                                <div class="gt-section-title style-3 mb-4">
+                                    <h6 class="text-white tt-capitalize">
+                                        Our Focus
+                                    </h6>
+                                    <h2 class="text-white char-animation">
+                                        Connecting Medical Imaging With Spatial Anatomy
+                                    </h2>
                                 </div>
-                            </form>
+
+                                <p class="text text-white">
+                                    MedSpatial brings imaging management,
+                                    AI-assisted processing, 3D visualization,
+                                    and educational exploration into a
+                                    unified platform experience.
+                                </p>
+
+                                <div class="row g-3 mt-4">
+
+                                    <div class="col-6">
+                                        <div class="gt-counter-items">
+                                            <div class="gt-counter">
+                                                <h2 class="text-white">
+                                                    <i class="fa-solid fa-layer-group"></i>
+                                                </h2>
+                                                <p class="text-white">
+                                                    2D Imaging
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-6">
+                                        <div class="gt-counter-items">
+                                            <div class="gt-counter">
+                                                <h2 class="text-white">
+                                                    <i class="fa-solid fa-brain"></i>
+                                                </h2>
+                                                <p class="text-white">
+                                                    AI Assistance
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-6">
+                                        <div class="gt-counter-items">
+                                            <div class="gt-counter">
+                                                <h2 class="text-white">
+                                                    <i class="fa-solid fa-cubes"></i>
+                                                </h2>
+                                                <p class="text-white">
+                                                    3D Anatomy
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-6">
+                                        <div class="gt-counter-items">
+                                            <div class="gt-counter">
+                                                <h2 class="text-white">
+                                                    <i class="fa-solid fa-ruler-combined"></i>
+                                                </h2>
+                                                <p class="text-white">
+                                                    Measurements
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
                         </div>
                     </div>
+
                 </div>
             </div>
         </div>
     </section>
+
 {% endblock content %}
 
 
-
 {% block newsletter %}
-    <div class="gt-section-title style-3 mb-0">
-        <h6 class="wow fadeInUp tt-capitalize"
-            style="visibility: visible; animation-name: fadeInUp;">connect with us</h6>
-        <h2 class="char-animation">
-           Join the Zenara Community
 
+    <div class="gt-section-title style-3 mb-0">
+        <h6 class="wow fadeInUp tt-capitalize">
+            Explore the Platform
+        </h6>
+
+        <h2 class="char-animation">
+            Discover Medical Imaging in a New Dimension
         </h2>
     </div>
-    <p class="wow fadeInUp" data-wow-delay=".3s"
-       style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;"> Become part of our mission to transform healthcare through innovative technology and compassionate service.</p>
 
-    <ul class="wow fadeInUp" data-wow-delay=".7s"
-        style="visibility: visible; animation-delay: 0.7s; animation-name: fadeInUp;">
-        <li>
-            <i class="fa-regular fa-circle-check"></i>
-            14-day free trial
-        </li>
-    </ul>
-{% endblock %}
+    <p class="wow fadeInUp" data-wow-delay=".3s">
+        Explore how MedSpatial connects medical imaging,
+        AI-assisted processing, and interactive 3D anatomy
+        visualization in one platform.
+    </p>
+
+    <div class="gt-cta-btn wow fadeInUp" data-wow-delay=".5s">
+        <a href="{% url 'website:platform' %}"
+           class="gt-theme-btn style-3 bg-header">
+            Explore Platform
+        </a>
+
+        <a href="{% url 'website:imaging' %}"
+           class="gt-theme-btn style-3">
+            Medical Imaging
+        </a>
+    </div>
+
+{% endblock newsletter %}
