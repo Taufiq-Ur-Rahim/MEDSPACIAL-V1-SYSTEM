@@ -45,3 +45,8 @@ pyscard>=2.0.0
 
 
 pydicom>=3.0,<4.0
+numpy
+SimpleITK
+scikit-image
+trimesh
+totalsegmentator

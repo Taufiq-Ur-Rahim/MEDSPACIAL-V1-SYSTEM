@@ -1,11 +1,11 @@
-# from django.contrib.auth.models import Permission
-# from django.contrib.contenttypes.models import ContentType
-# from django.db.models.signals import post_save
+# from django.contrib.auth.adapters import Permission
+# from django.contrib.contenttypes.adapters import ContentType
+# from django.db.adapters.signals import post_save
 # from django.dispatch import receiver
 # from src.core.model_lookup import MODEL_CLASS_LOOKUP
-# from src.services.organization.models import Organization
-# from src.services.telepharmacy.models import Pharmacy
-# from src.services.users.models import User
+# from src.services.organization.adapters import Organization
+# from src.services.telepharmacy.adapters import Pharmacy
+# from src.services.users.adapters import User
 #
 # ROLE_MODEL_PERMISSIONS = {
 #     'owner': {

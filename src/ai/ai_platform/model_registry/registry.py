@@ -4,7 +4,7 @@ from ..models import AIModel, AIModelVersion
 
 
 class ModelRegistry:
-    """Database-backed registry for AI models and versions."""
+    """Database-backed registry for AI adapters and versions."""
 
     @staticmethod
     def get_model(key):

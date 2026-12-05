@@ -86,6 +86,7 @@ INSTALLED_APPS = [
 
     # AI PLATFORM
     "src.ai.ai_platform.apps.AIPlatformConfig",
+    "src.ai.imaging_ct.apps.CTImagingConfig",
 
     # SRC.SERVICES APPS
     'src.services.accounts',

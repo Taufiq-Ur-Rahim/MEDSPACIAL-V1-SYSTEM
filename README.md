@@ -122,7 +122,6 @@ MEDSPACIAL-V1-SYSTEM/
 │   │   ├── imaging_mri/
 │   │   ├── disease_detection/
 │   │   └── ai_assistant/
-│   ├── external_api/
 │   └── apps/
 │       ├── stripe/
 │       ├── whisper/
@@ -156,7 +155,6 @@ The structure is the agreed target baseline. The presence of a folder does not i
 | `ai/imaging_mri/` | MRI-specific preprocessing, inference, segmentation, and output handling. |
 | `ai/disease_detection/` | One selected focused organ/disease detection or classification capability. |
 | `ai/ai_assistant/` | Context-aware assistant for doctors, with bounded access to authorized case context and explicit safety limits. |
-| `external_api/` | Boundaries for external APIs and integrations. |
 | `apps/` | Optional integrations only when justified by confirmed requirements. |
 | `templates/`, `static/` | Server-rendered interface templates and static assets. |
 | `media/` | Uploaded DICOM data and derived files, subject to access control and storage policy. |

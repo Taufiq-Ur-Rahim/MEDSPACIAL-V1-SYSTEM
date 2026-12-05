@@ -216,7 +216,7 @@ class CustomListViewMixin(CustomPermissionMixin, ListView):
             row = []
             for field in fields:
                 value = getattr(obj, field, "")
-                # Handle file fields or related models
+                # Handle file fields or related adapters
                 if hasattr(value, 'url'):  # FileField or ImageField
                     value = value.name
                 elif hasattr(value, 'name') or hasattr(value, 'username'):

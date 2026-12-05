@@ -15,7 +15,6 @@ handler500 = handler500
 
 """ INTERNAL REQUIRED APPS ----------------------------------------------------------------------------------------- """
 urlpatterns += [
-    path('', include('src.external_api.urls')),
     path('', include('src.apps.whisper.urls')),
     path("chaining/", include("smart_selects.urls")),
 
