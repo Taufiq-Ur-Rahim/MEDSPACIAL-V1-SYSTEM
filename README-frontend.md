@@ -189,7 +189,7 @@ The global stylesheet is:
 
 The shared JavaScript is:
 
-`static/medspatial/js/app.js`
+`frontend/src/app.js`
 
 ### Main layout
 
@@ -432,7 +432,7 @@ Do not add a second global CSS framework without reviewing its reset and compati
 
 The shared JavaScript file is:
 
-`static/medspatial/js/app.js`
+`frontend/src/app.js`
 
 It is responsible for small global interactions, such as:
 
